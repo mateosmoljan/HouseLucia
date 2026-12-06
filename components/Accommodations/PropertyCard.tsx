@@ -9,6 +9,7 @@ import { SwiperNavButtonsAcommodation } from "./SwiperNavButtonsAcommodation";
 import { PropertyGalleryLib } from "@/lib/property_gallery";
 import { useLocale } from "next-intl";
 import { getAccommodationData } from "@/lib/acommodation";
+import { Link } from "@/navigation";
 
 function PropertyCard() {
   const localeActive = useLocale();
@@ -29,6 +30,7 @@ function PropertyCard() {
                 alt={image.alt}
                 width={559}
                 height={240}
+                sizes="(max-width: 768px) 100vw, 50vw"
                 placeholder="blur"
                 className="object-cover block rounded-t-md h-60 w-full"
               />
@@ -38,9 +40,14 @@ function PropertyCard() {
         <SwiperNavButtonsAcommodation />
       </Swiper>
       <div className="p-3">
-        <h2 className="font-black text-xl font-arbutus">
-          {AccommodationsData.data[0].card_title}
-        </h2>
+        <h3 className="font-black text-xl font-arbutus">
+          <Link
+            href="/house-lucia"
+            className="!text-dark_blue_black hover:!text-yellow"
+          >
+            {AccommodationsData.data[0].card_title}
+          </Link>
+        </h3>
         <p className="text-sm">{AccommodationsData.data[0].card_des}</p>
         <p className="text-sm">
           {AccommodationsData.data[0].card_des2}{" "}

@@ -38,6 +38,7 @@ function PhotogalleriesImages({ handleImageClick }: Props) {
             alt={image.alt}
             width={546}
             height={364}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             placeholder="blur"
             className="overflow-hidden cursor-pointer object-cover rounded-md block w-full h-full hover:opacity-90"
             onClick={() => handleImageClick(index)}

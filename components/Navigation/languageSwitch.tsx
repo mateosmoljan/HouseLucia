@@ -48,7 +48,7 @@ function LanguageSwitch() {
           onChange={handleChange}
           disabled={isPanding}
           displayEmpty
-          inputProps={{ "aria-label": "Without label" }}
+          inputProps={{ "aria-label": "Language" }}
           size="small"
         >
           {languageLabels.map((label) => (

@@ -2,17 +2,31 @@ import ShowcaseGallery from "@/components/Gallery/ShowcaseGallery";
 import ShowcaseGallery2 from "@/components/Gallery/ShowcaseGallery2";
 import NavPath from "@/components/NavPath/NavPath";
 import SendMessage from "@/components/SendMessage/SendMessage";
+import { pageMetadata, ui } from "@/lib/seo";
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
 
-function Photogallery() {
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return pageMetadata(locale, "photogallery");
+}
+
+function Photogallery({ params: { locale } }: { params: { locale: string } }) {
   const t = useTranslations("Titles");
+  const labels = ui(locale);
   return (
     <section className="pt-16 md:pt-14">
       <NavPath />
       <div className="">
-        <h2 className="mt-12 font-ExtraBold text-center text-4xl text-dark_blue_black tracking-wider">
+        <h1 className="mt-12 font-ExtraBold text-center text-4xl text-dark_blue_black tracking-wider">
           {t("Photogallery")}
-        </h2>
+        </h1>
+        <p className="container text-center text-grey1 max-w-3xl mx-auto">
+          {labels.photoIntro}
+        </p>
         <div>
           <div>
             <ShowcaseGallery />

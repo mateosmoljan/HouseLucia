@@ -2,7 +2,17 @@ import IFrameMaps from "@/components/About/iFrameMaps";
 import ContactForm from "@/components/Contact/ContactForm";
 import ContactInfo from "@/components/Contact/ContactInfo";
 import NavPath from "@/components/NavPath/NavPath";
+import { pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
+
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return pageMetadata(locale, "contact");
+}
 
 function Contact() {
   const c = useTranslations("Contact");

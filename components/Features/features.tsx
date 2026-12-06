@@ -52,9 +52,9 @@ function FeaturesComponent({ handleClose }: Props) {
         </div>
         <div className="overflow-y-scroll h-[98%] w-full p-6">
           <div className="flex flex-col gap-4">
-            <h1 className="font-titleBold text-2xl text-dark_blue_black mb-4">
+            <h2 className="font-titleBold text-2xl text-dark_blue_black mb-4">
               {FeaturesTitleData.data[0].title2}
-            </h1>
+            </h2>
             <div>
               <h2 className="font-titleBold text-xl text-dark_blue_black mb-3">
                 {FeaturesTitleData.data[0].title3}
@@ -64,7 +64,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} quality={100} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -82,7 +82,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -101,6 +101,7 @@ function FeaturesComponent({ handleClose }: Props) {
                 <Image
                   src={FeaturesData.data[10].icon}
                   alt={FeaturesData.data[10].icon_alt}
+                  sizes="32px"
                 />
                 <li className={`py-4 flex flex-col justify-center`}>
                   {FeaturesData.data[10].titles}
@@ -116,7 +117,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -134,7 +135,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -152,7 +153,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -171,6 +172,7 @@ function FeaturesComponent({ handleClose }: Props) {
                 <Image
                   src={FeaturesData.data[24].icon}
                   alt={FeaturesData.data[24].icon_alt}
+                  sizes="32px"
                 />
                 <li className={`py-4 flex flex-col justify-center`}>
                   {FeaturesData.data[24].titles}
@@ -186,7 +188,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -205,6 +207,7 @@ function FeaturesComponent({ handleClose }: Props) {
                 <Image
                   src={FeaturesData.data[36].icon}
                   alt={FeaturesData.data[36].icon_alt}
+                  sizes="32px"
                 />
                 <li className={`py-4 flex flex-col justify-center`}>
                   {FeaturesData.data[36].titles}
@@ -224,7 +227,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -242,7 +245,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 
@@ -260,7 +263,7 @@ function FeaturesComponent({ handleClose }: Props) {
                   key={index}
                   className={`flex gap-3 items-center border-b-[1px] border-[#e5e7eb]`}
                 >
-                  <Image src={item.icon} alt={item.icon_alt} />
+                  <Image src={item.icon} alt={item.icon_alt} sizes="32px" />
                   <li className={`py-4 flex flex-col justify-center`}>
                     {item.titles}
 

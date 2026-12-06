@@ -1,6 +1,6 @@
 {
   "Titles": {
-    "homepage_title": "House Lucia - Istria",
+    "homepage_title": "House Lucia — villa con piscina a Vodnjan",
     "Villa_Panorama": "Casa Vacanze Lucia",
     "Villa_Map_Location": "Posizione sulla mappa",
     "Availability_Calendar": "Calendario disponibilità",
@@ -41,8 +41,8 @@
   },
   "About": {
     "title": "Panoramica",
-    "des": "Situata in un sobborgo croato, questa villa ispirata alla Toscana emana eleganza. Il tetto in terracotta e il giardino lussureggiante riflettono il fascino italiano. Divisa in due appartamenti, ciascuno di essi crea un'atmosfera calda e accogliente.",
-    "des2": "All'esterno, si trova una piscina immacolata circondata da un paesaggio mediterraneo. Questa villa combina perfettamente un'estetica senza tempo con il comfort moderno, offrendo un'oasi di pace nei sobborghi croati.",
+    "des": "House Lucia è una villa con piscina privata a Vodnjan, in Istria, vicino a Pola e alle isole Brioni. La casa ispirata alla Toscana ha un tetto in terracotta e un giardino lussureggiante, ed è divisa in due appartamenti.",
+    "des2": "All'esterno la piscina si trova in un giardino mediterraneo. Gli ospiti possono usare anche jacuzzi, sauna, barbecue, biciclette, PlayStation e un trampolino. La villa ospita fino a 12 persone, con parcheggio gratuito in loco e Wi-Fi.",
     "the_space": {
       "title": "Lo spazio",
       "des": "Al primo piano di questa villa croata, il primo appartamento emana comfort e stile. Dispone di quattro camere da letto spaziose, ognuna delle quali offre un rifugio accogliente. Due bagni ben attrezzati garantiscono comfort e privacy. Il cuore della casa è una grande cucina, progettata per piaceri culinari e momenti di convivialità. Una splendida terrazza si affaccia sulle incantevoli isole Brioni, creando uno scenario mozzafiato per cene all'aperto e momenti di relax.",
@@ -63,7 +63,6 @@
       ]
     }
   },
-
   "Distances": {
     "title": "Distanze dalla House Lucia",
     "button": "Mostra Mappa",
@@ -127,10 +126,15 @@
     }
   },
   "Categorization": {
-    "title": ["Categorizzazione", "Capacità", "Dimensioni", "Giardino"]
+    "title": [
+      "Categorizzazione",
+      "Capacità",
+      "Dimensioni",
+      "Giardino"
+    ]
   },
   "Villa_Description": {
-    "des": "Situata in un sobborgo croato, questa villa ispirata alla Toscana emana eleganza. Il suo tetto in terracotta e il giardino lussureggiante riflettono il fascino italiano. Divisa in due appartamenti, ciascuno crea un'atmosfera calda e accogliente. All'esterno c'è una piscina immacolata circondata da un paesaggio mediterraneo. Questa villa combina senza soluzione di continuità estetica senza tempo con comfort moderni, offrendo un'oasi di pace nei sobborghi croati.",
+    "des": "House Lucia è una villa con piscina privata a Vodnjan, in Istria, vicino a Pola e alle isole Brioni. Questa villa ispirata alla Toscana emana eleganza. Il suo tetto in terracotta e il giardino lussureggiante riflettono il fascino italiano. Divisa in due appartamenti, ciascuno crea un'atmosfera calda e accogliente. All'esterno c'è una piscina immacolata circondata da un paesaggio mediterraneo. Questa villa combina senza soluzione di continuità estetica senza tempo con comfort moderni, offrendo un'oasi di pace nei sobborghi croati.",
     "subtitle": "Lo Spazio",
     "des2": "Al primo piano di questa villa croata, il primo appartamento emana comfort e stile. Dispone di quattro camere da letto spaziose, ognuna delle quali offre un rifugio accogliente. Due bagni ben attrezzati garantiscono comodità e privacy. Il cuore della casa è una grande cucina, progettata per piaceri culinari e riunioni. Una splendida terrazza si affaccia sulle incantevoli Isole Brijuni, offrendo uno scenario mozzafiato per cene all'aperto e relax. Al contrario, il secondo appartamento vanta un design moderno al piano inferiore. Con due eleganti camere da letto, offre un'esperienza di vita contemporanea. Un ampio bagno e un WC aggiuntivo soddisfano le esigenze pratiche. Il soggiorno spazioso è il punto focale, offrendo un'area ampia e aperta per l'intrattenimento e la vita moderna. Questo appartamento irradia un'estetica contemporanea e minimalista, creando un'atmosfera elegante e accogliente per i suoi residenti.",
     "subtitle2": "Accesso degli ospiti",
@@ -253,7 +257,7 @@
     "title": "Listino prezzi",
     "subtitle": "*Il prezzo si riferisce al periodo di 1 notti in Euro",
     "list": {
-      "des": "Il prezzo della vostra vacanza privata dipende dalla stagione, dalla durata del soggiorno e dal numero di ospiti. Offriamo opzioni flessibili per aiutarvi a trovare la soluzione perfetta per le vostre esigenze.",
+      "des": "House Lucia a Vodnjan. Il prezzo della vostra vacanza privata dipende dalla stagione, dalla durata del soggiorno e dal numero di ospiti. Offriamo opzioni flessibili per aiutarvi a trovare la soluzione perfetta per le vostre esigenze.",
       "inner_list": {
         "item1": "Prezzo per notte: A partire da 190 € (a seconda della stagione)",
         "item2": "Sconti per soggiorni più lunghi: Tariffe speciali per prenotazioni settimanali e mensili",
@@ -309,7 +313,6 @@
     "des2": "Potete raggiungere la villa in auto o in taxi. Il parcheggio è gratuito e disponibile in loco.",
     "subtitle": "Attrazioni nelle vicinanze"
   },
-
   "PriceTable": {
     "title": "Periodo",
     "title2": "Prezzo*",

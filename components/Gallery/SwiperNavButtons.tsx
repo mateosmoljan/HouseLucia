@@ -7,6 +7,8 @@ export function NextArrow(props: any) {
   return (
     <>
       <button
+        type="button"
+        aria-label="Next photo"
         className="h-full block absolute right-0 top-0 text-4xl z-10"
         onClick={onClick}
       >
@@ -26,6 +28,8 @@ export function PrevArrow(props: any) {
   return (
     <>
       <button
+        type="button"
+        aria-label="Previous photo"
         className="h-full absolute block top-0 text-4xl left-0 z-40"
         onClick={onClick}
       >

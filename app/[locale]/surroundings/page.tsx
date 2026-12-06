@@ -3,8 +3,18 @@ import NavPath from "@/components/NavPath/NavPath";
 import SendMessage from "@/components/SendMessage/SendMessage";
 import { getEnvironsData } from "@/lib/environs";
 import { getLocationsData } from "@/lib/LocationToVisit";
+import { pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
 import { useLocale } from "next-intl";
 import Image from "next/image";
+
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return pageMetadata(locale, "surroundings");
+}
 
 function Environs() {
   const localeActive = useLocale();
@@ -26,9 +36,11 @@ function Environs() {
           <p className="">
             <Image
               src="/assets/images/sun.png"
-              alt="Grb Istre"
+              alt=""
               width={150}
               height={150}
+              sizes="150px"
+              aria-hidden="true"
               className="aspect-square float-left"
             />
             {EnvironsData.data[0].des}

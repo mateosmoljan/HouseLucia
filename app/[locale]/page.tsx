@@ -1,28 +1,48 @@
 import About from "@/components/About/About";
-import Acommodation from "@/components/Accommodations/Accommodation";
-import Distances from "@/components/About/Distances";
 import HeadSwiper from "@/components/HeadSwiper/HeadSwiper";
-import Photogalleries from "@/components/Gallery/Photogalleries";
 import SendMessage from "@/components/SendMessage/SendMessage";
-import TouristGuide from "@/components/TouristGuide/TouristGuide";
 import React from "react";
 import NavPath from "@/components/NavPath/NavPath";
+import Faq from "@/components/site/Faq";
+import { pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+import dynamic from "next/dynamic";
 
-function Home() {
+const Distances = dynamic(() => import("@/components/About/Distances"));
+const Acommodation = dynamic(
+  () => import("@/components/Accommodations/Accommodation")
+);
+const Photogalleries = dynamic(
+  () => import("@/components/Gallery/Photogalleries")
+);
+const TouristGuide = dynamic(
+  () => import("@/components/TouristGuide/TouristGuide")
+);
+
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return pageMetadata(locale, "home");
+}
+
+function Home({ params: { locale } }: { params: { locale: string } }) {
   return (
     <div>
       <HeadSwiper />
-      <main>
+      <div>
         <NavPath homePage={true} />
         <About />
         <Distances />
         <Acommodation />
         <Photogalleries />
         <TouristGuide />
+        <Faq locale={locale} />
         <div className="mb-24">
           <SendMessage />
         </div>
-      </main>
+      </div>
     </div>
   );
 }

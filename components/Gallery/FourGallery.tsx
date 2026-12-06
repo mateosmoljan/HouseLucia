@@ -67,6 +67,7 @@ function FourGallery({ mapButton, range }: Props) {
                     <Image
                       src={image.src}
                       alt={image.alt}
+                      sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
                       placeholder="blur"
                       className="relative cursor-pointer object-cover h-full rounded-md block w-full hover:opacity-90 aspect-video md:aspect-square"
                       onClick={() =>

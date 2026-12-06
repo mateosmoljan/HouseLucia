@@ -151,14 +151,14 @@ const Calendar = ({
       : "";
   return (
     <section className={`calendar ${layoutClassName}`} data-testid="calendar">
-      <h2 className=" text-4xl text-dark_blue_black mb-4">Villa Panorama</h2>
+      <h2 className=" text-4xl text-dark_blue_black mb-4">House Lucia</h2>
       <div className="wrap overflow-hidden">
         {!shouldRender.controls && !shouldRender.currentYear ? null : (
           <div className="controlWrap">
             {shouldRender.currentYear && (
-              <h1 className="currentYear" data-testid="currentYear">
+              <p className="currentYear" data-testid="currentYear">
                 {activeYear}
-              </h1>
+              </p>
             )}
 
             {shouldRender.controls && <Controls {...configControls} />}

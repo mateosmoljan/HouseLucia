@@ -1,6 +1,6 @@
 {
   "Titles": {
-    "homepage_title": "House Lucia - Istra",
+    "homepage_title": "House Lucia — vila s bazenom u Vodnjanu",
     "Villa_Panorama": "Holiday Home Lucia",
     "Villa_Map_Location": "Lokacija na karti",
     "Availability_Calendar": "Kalendar dostupnosti",
@@ -41,8 +41,8 @@
   },
   "About": {
     "title": "Pregled",
-    "des": "Smještena u hrvatskom predgrađu, ova toskanski nadahnuta vila odiše elegancijom. Terakota krov i bujni vrt odražavaju talijanski šarm. Vila je podijeljena na dva stana, a svaki od njih stvara topao i privlačan ambijent.",
-    "des2": "Vani se nalazi privatni bazen okružen mediteranskim krajolikom. Ova vila besprijekorno spaja bezvremensku estetiku sa suvremenom udobnošću, pružajući mirnu oazu.",
+    "des": "House Lucia je kuća za odmor s privatnim bazenom u Vodnjanu, u Istri, blizu Pule i Brijunskih otoka. Toskanski nadahnuta kuća ima krov od terakote i bujni vrt te je podijeljena na dva stana.",
+    "des2": "Vani je bazen smješten u mediteranskom vrtu. Gostima su na raspolaganju i jacuzzi, sauna, roštilj, bicikli, PlayStation i trampolin. Kuća prima do 12 osoba, uz besplatan parking na imanju i Wi-Fi.",
     "the_space": {
       "title": "Prostor",
       "des": "Na prvom katu ove hrvatske vile, prvi stan odiše udobnošću i stilom. U njemu se nalaze četiri prostrane spavaće sobe, od kojih svaka pruža ugodno utočište. Dvije dobro opremljene kupaonice osiguravaju praktičnost i privatnost. Srce stana je velika kuhinja, savršeno opremljena za kulinarske užitke i obiteljska okupljanja. Prekrasna terasa s pogledom na očaravajuće otoke Brijune pruža predivnu pozadinu za objedovanje i opuštanje na otvorenom.",
@@ -63,7 +63,6 @@
       ]
     }
   },
-
   "Distances": {
     "title": "Udaljenosti od House Lucia",
     "button": "Prikaži Mapu",
@@ -82,7 +81,6 @@
       "Zračna luka"
     ]
   },
-
   "Acommodation": {
     "subtitle": "Smještaj",
     "title": "Nudimo vam 1 Vilu",
@@ -91,7 +89,6 @@
     "card_des2": "Cijena od",
     "card_des3": "po noći"
   },
-
   "Photogalleries": {
     "subtitle": "Fotogalerije",
     "title": "Odaberite fotografije iz House Lucia",
@@ -129,10 +126,15 @@
     }
   },
   "Categorization": {
-    "title": ["Kategorizacija", "Kapacitet", "Veličina", "Vrt"]
+    "title": [
+      "Kategorizacija",
+      "Kapacitet",
+      "Veličina",
+      "Vrt"
+    ]
   },
   "Villa_Description": {
-    "des": "Smještena u predgrađu Hrvatske, ova vila inspirirana Toskanom odiše elegancijom. Njen krov od terakote i bujni vrt odražavaju talijanski šarm. Podijeljena u dva apartmana, svaki od njih stvara toplu i dobrodošlicu atmosferu. Ispod vani se nalazi besprijekoran bazen okružen mediteranskim krajolikom. Ova vila besprijekorno spaja bezvremensku estetiku s modernim komforom, nudeći mirnu oazu u hrvatskim predgrađima.",
+    "des": "House Lucia je kuća za odmor s privatnim bazenom u Vodnjanu, u Istri, blizu Pule i Brijunskih otoka. Ova vila inspirirana Toskanom odiše elegancijom. Njen krov od terakote i bujni vrt odražavaju talijanski šarm. Podijeljena u dva apartmana, svaki od njih stvara toplu i dobrodošlicu atmosferu. Ispod vani se nalazi besprijekoran bazen okružen mediteranskim krajolikom. Ova vila besprijekorno spaja bezvremensku estetiku s modernim komforom, nudeći mirnu oazu u hrvatskim predgrađima.",
     "subtitle": "Prostor",
     "des2": "Na prvom katu ove hrvatske vile, prvi apartman odiše udobnošću i stilom. Sadrži četiri prostrane spavaće sobe, od kojih svaka nudi udoban kutak za opuštanje. Dva dobro opremljena kupaonice osiguravaju udobnost i privatnost. Srce doma je velika kuhinja, dizajnirana za kulinarske užitke i okupljanja. Prekrasna terasa pruža pogled na očaravajuće Brijunske otoke, pružajući zadivljujući ambijent za obrok na otvorenom i opuštanje. S druge strane, drugi apartman može se pohvaliti modernim dizajnom na nižoj etaži. S dvije elegantne spavaće sobe, nudi suvremeno iskustvo života. Prostrana kupaonica i dodatni WC zadovoljavaju praktične potrebe. Prostrani dnevni boravak je središnja točka, nudeći prostran i otvoren prostor za zabavu i suvremeni način života. Ovaj apartman zrači suvremenom i minimalističkom estetikom, stvarajući elegantnu i gostoljubivu atmosferu za svoje stanovnike.",
     "subtitle2": "Pristup gostima",
@@ -256,7 +258,7 @@
     "title": "Cjenik",
     "subtitle": "*Cijena se odnosi na period od 1 noćenja u eurima",
     "list": {
-      "des": "Cijena vašeg privatnog odmora ovisi o sezoni, duljini boravka i broju gostiju. Nudimo fleksibilne opcije kako biste mogli pronaći idealan aranžman koji odgovara vašim potrebama.",
+      "des": "House Lucia u Vodnjanu. Cijena vašeg privatnog odmora ovisi o sezoni, duljini boravka i broju gostiju. Nudimo fleksibilne opcije kako biste mogli pronaći idealan aranžman koji odgovara vašim potrebama.",
       "inner_list": {
         "item1": "Cijena po noćenju: Već od 190 € (ovisno o sezoni)",
         "item2": "Popusti za duži boravak: Posebne cijene za tjedne i mjesečne rezervacije",

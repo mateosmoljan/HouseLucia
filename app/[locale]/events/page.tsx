@@ -4,6 +4,16 @@ import React from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import Markdown from "react-markdown";
+import { pageMetadata } from "@/lib/seo";
+import type { Metadata } from "next";
+
+export async function generateMetadata({
+  params: { locale },
+}: {
+  params: { locale: string };
+}): Promise<Metadata> {
+  return pageMetadata(locale, "events");
+}
 
 import oldTimer_House from "@/public/assets/images/oldTimer_House.jpg";
 import oldTimer from "@/public/assets/images/oldTimer.jpg";
@@ -33,9 +43,9 @@ const EventPackages = () => {
     <section className="pt-16 md:pt-14 min-h-screen mb-36 ">
       <NavPath />
       <div className="max-w-6xl mx-auto  mt-12 mb-10 px-4">
-        <h2 className=" mb-6 text-center mt-12 font-ExtraBold text-4xl text-dark_blue_black tracking-wider">
+        <h1 className=" mb-6 text-center mt-12 font-ExtraBold text-4xl text-dark_blue_black tracking-wider">
           {a("title")}
-        </h2>
+        </h1>
         <p className="text-gray-600 mb-12 text-center">
           <Markdown>{a("subtitle")}</Markdown>
         </p>
@@ -110,8 +120,9 @@ const EventPackages = () => {
                     src={image.src}
                     alt={image.alt}
                     className="rounded-lg w-full h-auto object-cover"
-                    width={500} // Adjust based on your largest image width
-                    height={300} // Adjust based on your largest image height
+                    width={500}
+                    height={300}
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
               ))}
@@ -127,6 +138,7 @@ const EventPackages = () => {
                     className="rounded-lg w-full h-auto object-cover"
                     width={500}
                     height={300}
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
               ))}
@@ -142,6 +154,7 @@ const EventPackages = () => {
                     className="rounded-lg w-full h-auto object-cover"
                     width={500}
                     height={300}
+                    sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
               ))}
