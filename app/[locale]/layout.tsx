@@ -8,6 +8,8 @@ import GoogleAnalytics from "@/components/GoogleAnalytics/GoogleAnalitics";
 import JsonLd from "@/components/site/JsonLd";
 import InquiryBar from "@/components/site/InquiryBar";
 import { siteUrl, ui } from "@/lib/seo";
+import { NextIntlClientProvider } from "next-intl";
+import { getMessages } from "next-intl/server";
 
 const arbutus = Arbutus_Slab({
   subsets: ["latin"],
@@ -48,7 +50,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
   params: { locale },
 }: {
@@ -56,26 +58,29 @@ export default function RootLayout({
   params: { locale: string };
 }) {
   const labels = ui(locale);
+  const messages = await getMessages();
 
   return (
     <html lang={locale}>
       <body
         className={`${poppins.variable} font-poppins ${arbutus.variable} font-arbutus min-h-screen flex flex-col`}
       >
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-dark_blue_black"
-        >
-          {labels.skip}
-        </a>
-        <JsonLd />
-        <Navbar />
-        <main id="content" className="flex-1">
-          {children}
-        </main>
-        <Footer />
-        <InquiryBar />
-        <GoogleAnalytics />
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          <a
+            href="#content"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-dark_blue_black"
+          >
+            {labels.skip}
+          </a>
+          <JsonLd />
+          <Navbar />
+          <main id="content" className="flex-1">
+            {children}
+          </main>
+          <Footer />
+          <InquiryBar />
+          <GoogleAnalytics />
+        </NextIntlClientProvider>
       </body>
     </html>
   );
