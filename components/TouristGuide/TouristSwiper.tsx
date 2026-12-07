@@ -7,10 +7,36 @@ import Image from "next/image";
 import { NextArrow, PrevArrow } from "./SwiperNavButtonsGuide";
 import { Link } from "@/navigation";
 import { useLocale } from "next-intl";
+import { useEffect, useRef } from "react";
 
 function TouristSwiper() {
   const localeActive = useLocale();
   const PhotogalleriesData = getTouristGuideData(localeActive);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+
+    const syncHiddenSlides = () => {
+      root.querySelectorAll(".slick-slide").forEach((slide) => {
+        const hidden = slide.getAttribute("aria-hidden") === "true";
+        slide.querySelectorAll<HTMLElement>("a, button").forEach((el) => {
+          if (hidden) el.setAttribute("tabindex", "-1");
+          else el.removeAttribute("tabindex");
+        });
+      });
+    };
+
+    syncHiddenSlides();
+    const observer = new MutationObserver(syncHiddenSlides);
+    observer.observe(root, {
+      attributes: true,
+      subtree: true,
+      attributeFilter: ["aria-hidden", "class"],
+    });
+    return () => observer.disconnect();
+  }, []);
 
   const settings = {
     dots: false,
@@ -47,7 +73,7 @@ function TouristSwiper() {
 
   return (
     <>
-      <div className="tourist-guide max-w-full">
+      <div ref={rootRef} className="tourist-guide max-w-full">
         <Slider {...settings}>
           {PhotogalleriesData.data.slice(0, 6).map((image, index) => (
             <div key={index} className="xl:h-80 h-96">
@@ -58,9 +84,9 @@ function TouristSwiper() {
                 <Image
                   src={image.src}
                   alt={image.alt}
+                  sizes="(max-width: 768px) 80vw, 33vw"
                   placeholder="blur"
                   className="object-cover  h-full w-full rounded-md"
-                  loading="lazy"
                 />
               </Link>
               <div className="absolute text-left p-4 bottom-0 z-10 flex flex-col gap-2">

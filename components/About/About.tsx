@@ -1,4 +1,6 @@
 import { getLocationsData } from "@/lib/LocationToVisit";
+import { ui } from "@/lib/seo";
+import { Link } from "@/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import Markdown from "react-markdown";
 
@@ -27,6 +29,16 @@ function About() {
           <br />
           <h2 className="font-ExtraBold text-lg">{a("guest_access.title")}</h2>
           <p>{a("guest_access.des")}</p>
+          <nav
+            aria-label={ui(localeActive).exploreLabel}
+            className="flex flex-wrap gap-x-5 gap-y-2 pt-6"
+          >
+            {ui(localeActive).explore.map((item) => (
+              <Link key={item.href} href={item.href} className="underline font-semibold">
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
         <div className="pt-5">
           <h2 className="font-ExtraBold">{a("locations.title")}</h2>

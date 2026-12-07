@@ -1,6 +1,6 @@
 {
   "Titles": {
-    "homepage_title": "House Lucia - Istria",
+    "homepage_title": "House Lucia — villa con piscina a Vodnjan",
     "Villa_Panorama": "Casa Vacanze Lucia",
     "Villa_Map_Location": "Posizione sulla mappa",
     "Availability_Calendar": "Calendario disponibilità",
@@ -41,8 +41,8 @@
   },
   "About": {
     "title": "Panoramica",
-    "des": "Situata in un sobborgo croato, questa villa ispirata alla Toscana emana eleganza. Il tetto in terracotta e il giardino lussureggiante riflettono il fascino italiano. Divisa in due appartamenti, ciascuno di essi crea un'atmosfera calda e accogliente.",
-    "des2": "All'esterno, si trova una piscina immacolata circondata da un paesaggio mediterraneo. Questa villa combina perfettamente un'estetica senza tempo con il comfort moderno, offrendo un'oasi di pace nei sobborghi croati.",
+    "des": "House Lucia è una villa con piscina privata a Vodnjan, in Istria, vicino a Pola e alle isole Brioni. La casa ispirata alla Toscana ha un tetto in terracotta e un giardino lussureggiante, ed è divisa in due appartamenti.",
+    "des2": "All'esterno la piscina si trova in un giardino mediterraneo. Gli ospiti possono usare anche jacuzzi, sauna, barbecue, biciclette, PlayStation e un trampolino. La villa ospita fino a 12 persone, con parcheggio gratuito in loco e Wi-Fi.",
     "the_space": {
       "title": "Lo spazio",
       "des": "Al primo piano di questa villa croata, il primo appartamento emana comfort e stile. Dispone di quattro camere da letto spaziose, ognuna delle quali offre un rifugio accogliente. Due bagni ben attrezzati garantiscono comfort e privacy. Il cuore della casa è una grande cucina, progettata per piaceri culinari e momenti di convivialità. Una splendida terrazza si affaccia sulle incantevoli isole Brioni, creando uno scenario mozzafiato per cene all'aperto e momenti di relax.",
@@ -63,7 +63,6 @@
       ]
     }
   },
-
   "Distances": {
     "title": "Distanze dalla House Lucia",
     "button": "Mostra Mappa",
@@ -127,10 +126,15 @@
     }
   },
   "Categorization": {
-    "title": ["Categorizzazione", "Capacità", "Dimensioni", "Giardino"]
+    "title": [
+      "Categorizzazione",
+      "Capacità",
+      "Dimensioni",
+      "Giardino"
+    ]
   },
   "Villa_Description": {
-    "des": "Situata in un sobborgo croato, questa villa ispirata alla Toscana emana eleganza. Il suo tetto in terracotta e il giardino lussureggiante riflettono il fascino italiano. Divisa in due appartamenti, ciascuno crea un'atmosfera calda e accogliente. All'esterno c'è una piscina immacolata circondata da un paesaggio mediterraneo. Questa villa combina senza soluzione di continuità estetica senza tempo con comfort moderni, offrendo un'oasi di pace nei sobborghi croati.",
+    "des": "House Lucia è una villa con piscina privata a Vodnjan, in Istria, vicino a Pola e alle isole Brioni. Questa villa ispirata alla Toscana emana eleganza. Il suo tetto in terracotta e il giardino lussureggiante riflettono il fascino italiano. Divisa in due appartamenti, ciascuno crea un'atmosfera calda e accogliente. All'esterno c'è una piscina immacolata circondata da un paesaggio mediterraneo. Questa villa combina senza soluzione di continuità estetica senza tempo con comfort moderni, offrendo un'oasi di pace nei sobborghi croati.",
     "subtitle": "Lo Spazio",
     "des2": "Al primo piano di questa villa croata, il primo appartamento emana comfort e stile. Dispone di quattro camere da letto spaziose, ognuna delle quali offre un rifugio accogliente. Due bagni ben attrezzati garantiscono comodità e privacy. Il cuore della casa è una grande cucina, progettata per piaceri culinari e riunioni. Una splendida terrazza si affaccia sulle incantevoli Isole Brijuni, offrendo uno scenario mozzafiato per cene all'aperto e relax. Al contrario, il secondo appartamento vanta un design moderno al piano inferiore. Con due eleganti camere da letto, offre un'esperienza di vita contemporanea. Un ampio bagno e un WC aggiuntivo soddisfano le esigenze pratiche. Il soggiorno spazioso è il punto focale, offrendo un'area ampia e aperta per l'intrattenimento e la vita moderna. Questo appartamento irradia un'estetica contemporanea e minimalista, creando un'atmosfera elegante e accogliente per i suoi residenti.",
     "subtitle2": "Accesso degli ospiti",
@@ -253,7 +257,7 @@
     "title": "Listino prezzi",
     "subtitle": "*Il prezzo si riferisce al periodo di 1 notti in Euro",
     "list": {
-      "des": "Il prezzo della vostra vacanza privata dipende dalla stagione, dalla durata del soggiorno e dal numero di ospiti. Offriamo opzioni flessibili per aiutarvi a trovare la soluzione perfetta per le vostre esigenze.",
+      "des": "House Lucia a Vodnjan. Il prezzo della vostra vacanza privata dipende dalla stagione, dalla durata del soggiorno e dal numero di ospiti. Offriamo opzioni flessibili per aiutarvi a trovare la soluzione perfetta per le vostre esigenze.",
       "inner_list": {
         "item1": "Prezzo per notte: A partire da 190 € (a seconda della stagione)",
         "item2": "Sconti per soggiorni più lunghi: Tariffe speciali per prenotazioni settimanali e mensili",
@@ -309,7 +313,6 @@
     "des2": "Potete raggiungere la villa in auto o in taxi. Il parcheggio è gratuito e disponibile in loco.",
     "subtitle": "Attrazioni nelle vicinanze"
   },
-
   "PriceTable": {
     "title": "Periodo",
     "title2": "Prezzo*",
@@ -362,37 +365,39 @@
     "next": "Avanti"
   },
   "Events": {
-    "title": "I nostri pacchetti per celebrazioni indimenticabili",
-    "subtitle": "Vuoi aggiungere un tocco speciale al tuo evento e creare ricordi che dureranno per sempre?\n\n Abbiamo preparato tre pacchetti accuratamente studiati per soddisfare diverse esigenze e occasioni – dalle decorazioni semplici ed eleganti a esperienze uniche che lasciano senza fiato. Ogni pacchetto include anche il **noleggio della casa**, offrendo la location perfetta per la tua festa e per vivere momenti indimenticabili.",
-    "button": "Richiedi un preventivo",
-    "package_title": "Evento di 1 notte",
-    "p4_title": "Eventi più grandi",
-    "p4_des": "Trasforma la tua occasione speciale in un’esperienza indimenticabile! La nostra casa con ampio spazio esterno è la cornice perfetta per ospitare eventi di grande portata in un’atmosfera unica. Grazie alla possibilità di installare tende, creiamo un ambiente su misura per matrimoni, feste private o eventi aziendali. In collaborazione con il nostro partner di fiducia VISAEM, offriamo soluzioni eleganti e professionali per le tensostrutture, garantendo un evento impeccabile e ricco di emozioni.",
-    "packages": [
-      {
-        "title": "PACCHETTO BASE",
-        "details": [
-          "Perfetto per chi apprezza la semplicità con un tocco di eleganza. La nostra ghirlanda decorativa, curata nei minimi dettagli, valorizzerà lo spazio e creerà un’atmosfera raffinata per qualsiasi occasione.",
-          "Ideale per: feste più piccole, incontri intimi o eventi in cui desideri esaltare la bellezza dei dettagli."
-        ],
-        "price": "600€"
-      },
-      {
-        "title": "PACCHETTO STANDARD",
-        "details": [
-          "Una combinazione di eleganza e allegria! Oltre alla ghirlanda, il pacchetto include palloncini ad elio che aggiungono vivacità e un tocco festoso all’atmosfera. I tuoi ospiti sentiranno l’energia positiva e la festa sarà portata a un livello superiore.",
-          "Ideale per: compleanni, battesimi, eventi aziendali e tutte le occasioni in cui desideri un tocco festivo in più."
-        ],
-        "price": "700€"
-      },
-      {
-        "title": "PACCHETTO PREMIUM",
-        "details": [
-          "Il nostro pacchetto più esclusivo, creato per chi desidera più di una semplice decorazione – vuole vivere un’esperienza. Oltre all’elegante allestimento, l’offerta include un giro esclusivo in auto d’epoca (fino a 1 ora), durante il quale potrai divertirti e scattare foto con il veicolo.",
-          "Ideale per: anniversari, feste, incontri speciali ed eventi che meritano qualcosa di veramente unico."
-        ],
-        "price": "900€"
-      }
+    "title": "Festeggiamenti indimenticabili",
+    "intro": [
+      "Desiderate regalare alla vostra festa un'atmosfera speciale e creare ricordi destinati a durare nel tempo?",
+      "House Lucia è il luogo perfetto per celebrare i momenti più importanti della vita, in un'atmosfera accogliente e in un ambiente elegante.",
+      "La location è ideale per organizzare diverse tipologie di feste ed eventi, tra cui:"
+    ],
+    "occasions": [
+      "Compleanni e anniversari",
+      "Addii al nubilato e al celibato",
+      "Battesimi, cresime e prime comunioni",
+      "Eventi e feste aziendali",
+      "Incontri privati e altre occasioni speciali"
+    ],
+    "vintageTitle": "Un'esperienza esclusiva a bordo di un'auto d'epoca",
+    "vintageBody": "Per rendere la vostra festa ancora più speciale, la nostra offerta include un esclusivo giro a bordo di un'auto d'epoca della durata massima di un'ora. Vivete un'esperienza unica, immortalate i momenti più belli con un servizio fotografico accanto all'auto e aggiungete un tocco di nostalgia e di eleganza senza tempo alla vostra celebrazione.",
+    "largerTitle": "Eventi di più ampia portata in collaborazione con Villa Luxury Ulika",
+    "largerBody": [
+      "Per l'organizzazione di eventi di maggiori dimensioni, House Lucia unisce la propria offerta a quella di Villa Luxury Ulika, creando una location esclusiva che coniuga il fascino rustico con l'eleganza contemporanea, unite dal simbolismo dell'ulivo – emblema di amore, pace e longevità.",
+      "L'ampio spazio verde, impreziosito da un viale di ulivi, offre la cornice ideale per grandi feste di famiglia, matrimoni all'aperto, eventi aziendali e altre occasioni speciali. La possibilità di installare un'elegante tensostruttura amplia ulteriormente le opportunità di organizzazione e personalizzazione degli spazi, adattandoli alle diverse tipologie di eventi."
+    ],
+    "marqueeTitle": "Allestimento di tensostrutture in collaborazione con VISAEM",
+    "marqueeBody": [
+      "L'installazione delle tensostrutture e la fornitura delle relative attrezzature possono essere organizzate in collaborazione con VISAEM, un partner affidabile specializzato in strutture professionali e attrezzature per eventi. Grazie a questa collaborazione garantiamo allestimenti di qualità e in sicurezza, con la possibilità di personalizzare gli spazi secondo i desideri e le esigenze degli organizzatori.",
+      "Che stiate pianificando un elegante matrimonio all'aperto, una grande festa di famiglia o un evento aziendale, House Lucia e Villa Luxury Ulika, grazie alla loro offerta congiunta e alla reciproca collaborazione, offrono una cornice unica per eventi che meritano un'atmosfera davvero speciale."
+    ],
+    "closing": "Un connubio di natura, eleganza e dettagli curati con attenzione – per eventi destinati a rimanere nel cuore.",
+    "button": "Invia richiesta",
+    "imageAlt": [
+      "Casa gialla House Lucia con una tensostruttura trasparente nel cortile di giorno",
+      "Tavolo rotondo apparecchiato con coperture bianche dentro la tensostruttura trasparente",
+      "Tavoli dentro la tensostruttura con lavanda e luci sotto il tetto trasparente",
+      "La tensostruttura trasparente illuminata di rosa accanto a House Lucia di notte",
+      "Mercedes W123 d'epoca blu davanti alla casa gialla"
     ]
   }
 }

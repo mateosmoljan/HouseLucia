@@ -1,6 +1,6 @@
 {
   "Titles": {
-    "homepage_title": "House Lucia - Istra",
+    "homepage_title": "House Lucia — vila s bazenom u Vodnjanu",
     "Villa_Panorama": "Holiday Home Lucia",
     "Villa_Map_Location": "Lokacija na karti",
     "Availability_Calendar": "Kalendar dostupnosti",
@@ -41,8 +41,8 @@
   },
   "About": {
     "title": "Pregled",
-    "des": "Smještena u hrvatskom predgrađu, ova toskanski nadahnuta vila odiše elegancijom. Terakota krov i bujni vrt odražavaju talijanski šarm. Vila je podijeljena na dva stana, a svaki od njih stvara topao i privlačan ambijent.",
-    "des2": "Vani se nalazi privatni bazen okružen mediteranskim krajolikom. Ova vila besprijekorno spaja bezvremensku estetiku sa suvremenom udobnošću, pružajući mirnu oazu.",
+    "des": "House Lucia je kuća za odmor s privatnim bazenom u Vodnjanu, u Istri, blizu Pule i Brijunskih otoka. Toskanski nadahnuta kuća ima krov od terakote i bujni vrt te je podijeljena na dva stana.",
+    "des2": "Vani je bazen smješten u mediteranskom vrtu. Gostima su na raspolaganju i jacuzzi, sauna, roštilj, bicikli, PlayStation i trampolin. Kuća prima do 12 osoba, uz besplatan parking na imanju i Wi-Fi.",
     "the_space": {
       "title": "Prostor",
       "des": "Na prvom katu ove hrvatske vile, prvi stan odiše udobnošću i stilom. U njemu se nalaze četiri prostrane spavaće sobe, od kojih svaka pruža ugodno utočište. Dvije dobro opremljene kupaonice osiguravaju praktičnost i privatnost. Srce stana je velika kuhinja, savršeno opremljena za kulinarske užitke i obiteljska okupljanja. Prekrasna terasa s pogledom na očaravajuće otoke Brijune pruža predivnu pozadinu za objedovanje i opuštanje na otvorenom.",
@@ -63,7 +63,6 @@
       ]
     }
   },
-
   "Distances": {
     "title": "Udaljenosti od House Lucia",
     "button": "Prikaži Mapu",
@@ -82,7 +81,6 @@
       "Zračna luka"
     ]
   },
-
   "Acommodation": {
     "subtitle": "Smještaj",
     "title": "Nudimo vam 1 Vilu",
@@ -91,7 +89,6 @@
     "card_des2": "Cijena od",
     "card_des3": "po noći"
   },
-
   "Photogalleries": {
     "subtitle": "Fotogalerije",
     "title": "Odaberite fotografije iz House Lucia",
@@ -129,10 +126,15 @@
     }
   },
   "Categorization": {
-    "title": ["Kategorizacija", "Kapacitet", "Veličina", "Vrt"]
+    "title": [
+      "Kategorizacija",
+      "Kapacitet",
+      "Veličina",
+      "Vrt"
+    ]
   },
   "Villa_Description": {
-    "des": "Smještena u predgrađu Hrvatske, ova vila inspirirana Toskanom odiše elegancijom. Njen krov od terakote i bujni vrt odražavaju talijanski šarm. Podijeljena u dva apartmana, svaki od njih stvara toplu i dobrodošlicu atmosferu. Ispod vani se nalazi besprijekoran bazen okružen mediteranskim krajolikom. Ova vila besprijekorno spaja bezvremensku estetiku s modernim komforom, nudeći mirnu oazu u hrvatskim predgrađima.",
+    "des": "House Lucia je kuća za odmor s privatnim bazenom u Vodnjanu, u Istri, blizu Pule i Brijunskih otoka. Ova vila inspirirana Toskanom odiše elegancijom. Njen krov od terakote i bujni vrt odražavaju talijanski šarm. Podijeljena u dva apartmana, svaki od njih stvara toplu i dobrodošlicu atmosferu. Ispod vani se nalazi besprijekoran bazen okružen mediteranskim krajolikom. Ova vila besprijekorno spaja bezvremensku estetiku s modernim komforom, nudeći mirnu oazu u hrvatskim predgrađima.",
     "subtitle": "Prostor",
     "des2": "Na prvom katu ove hrvatske vile, prvi apartman odiše udobnošću i stilom. Sadrži četiri prostrane spavaće sobe, od kojih svaka nudi udoban kutak za opuštanje. Dva dobro opremljena kupaonice osiguravaju udobnost i privatnost. Srce doma je velika kuhinja, dizajnirana za kulinarske užitke i okupljanja. Prekrasna terasa pruža pogled na očaravajuće Brijunske otoke, pružajući zadivljujući ambijent za obrok na otvorenom i opuštanje. S druge strane, drugi apartman može se pohvaliti modernim dizajnom na nižoj etaži. S dvije elegantne spavaće sobe, nudi suvremeno iskustvo života. Prostrana kupaonica i dodatni WC zadovoljavaju praktične potrebe. Prostrani dnevni boravak je središnja točka, nudeći prostran i otvoren prostor za zabavu i suvremeni način života. Ovaj apartman zrači suvremenom i minimalističkom estetikom, stvarajući elegantnu i gostoljubivu atmosferu za svoje stanovnike.",
     "subtitle2": "Pristup gostima",
@@ -256,7 +258,7 @@
     "title": "Cjenik",
     "subtitle": "*Cijena se odnosi na period od 1 noćenja u eurima",
     "list": {
-      "des": "Cijena vašeg privatnog odmora ovisi o sezoni, duljini boravka i broju gostiju. Nudimo fleksibilne opcije kako biste mogli pronaći idealan aranžman koji odgovara vašim potrebama.",
+      "des": "House Lucia u Vodnjanu. Cijena vašeg privatnog odmora ovisi o sezoni, duljini boravka i broju gostiju. Nudimo fleksibilne opcije kako biste mogli pronaći idealan aranžman koji odgovara vašim potrebama.",
       "inner_list": {
         "item1": "Cijena po noćenju: Već od 190 € (ovisno o sezoni)",
         "item2": "Popusti za duži boravak: Posebne cijene za tjedne i mjesečne rezervacije",
@@ -363,37 +365,39 @@
     "next": "Dalje"
   },
   "Events": {
-    "title": "Naši paketi za nezaboravne proslave",
-    "subtitle": "Želite li svom događaju dodati poseban šarm i stvoriti uspomene koje će se pamtiti?\n\nPripremili smo tri pažljivo osmišljena paketa koji odgovaraju različitim željama i prigodama – od elegantnih i jednostavnih dekoracija, do jedinstvenih iskustava koja ostavljaju bez daha. U sklopu svakog paketa uključen je i **najam kuće**, čime osiguravamo savršenu lokaciju za vašu proslavu i stvaranje nezaboravnih trenutaka.",
-    "button": "Zatraži ponudu",
-    "package_title": "1 noć event",
-    "p4_title": "Veći eventi",
-    "p4_des": "U mogućnosti smo ponuditi najam kuće s pripadajućom lokacijom koja je idealna za organizaciju većih događanja. Na raspolaganju je dovoljno prostora za postavljanje šatora, što omogućava fleksibilnost u prilagodbi ambijenta različitim prigodama – od obiteljskih proslava do poslovnih evenata. Postavljanje šatora moguće je realizirati u suradnji s VISAEM, pouzdanim partnerom za profesionalne šatorske konstrukcije i prateću opremu, čime osiguravamo kvalitetnu i sigurnu izvedbu svakog događanja.",
-    "packages": [
-      {
-        "title": "OSNOVNI PAKET",
-        "details": [
-          "Za sve one koji cijene jednostavnost s daškom elegancije. Naša pažljivo izrađena dekorativna girlanda uljepšat će vaš prostor i stvoriti profinjenu atmosferu za svaku prigodu.",
-          "Idealno za: manje proslave, intimna okupljanja ili događaje gdje želite naglasiti ljepotu u detaljima."
-        ],
-        "price": "600€"
-      },
-      {
-        "title": "STANDARDNI PAKET",
-        "details": [
-          "Kombinacija elegancije i veselja! Osim girlande, u ovaj paket uključeni su i helij baloni koji prostoru daju razigranost i svečanu notu. Vaši gosti će osjetiti posebnu energiju, a cijela atmosfera bit će podignuta na višu razinu.",
-          "Idealno za: rođendane, krštenja, korporativne proslave i sve događaje gdje želite dodatnu dozu svečanosti."
-        ],
-        "price": "700€"
-      },
-      {
-        "title": "PREMIUM PAKET",
-        "details": [
-          "Naš najposebniji paket stvoren je za one koji žele više od dekoracije – žele iskustvo. Osim elegantnog uređenja prostora, u ponudu je uključena i ekskluzivna vožnja retro oldtimerom (do 1 sat), tijekom koje možete uživati i fotografirati se uz automobil.",
-          "Idealno za: obljetnice, proslave, posebna okupljanja i događaje koji zaslužuju nešto drugačije."
-        ],
-        "price": "900€"
-      }
+    "title": "Nezaboravne proslave",
+    "intro": [
+      "Želite li svojoj proslavi podariti poseban ugođaj i stvoriti uspomene koje će se dugo pamtiti?",
+      "House Lucia savršeno je mjesto za obilježavanje posebnih životnih trenutaka, u ugodnom ambijentu i elegantnom okruženju.",
+      "Prostor je idealan za organizaciju različitih svečanosti i okupljanja, kao što su:"
+    ],
+    "occasions": [
+      "rođendani i obljetnice",
+      "djevojačke i momačke večeri",
+      "krštenja, krizme i prve pričesti",
+      "korporativna druženja i proslave",
+      "privatna okupljanja i druge posebne prigode"
+    ],
+    "vintageTitle": "Poseban doživljaj uz retro oldtimer",
+    "vintageBody": "Kako bi vaša proslava bila još posebnija, u ponudu je uključena i ekskluzivna vožnja retro oldtimerom u trajanju do jednog sata. Uživajte u jedinstvenom iskustvu, zabilježite posebne trenutke fotografiranjem uz automobil i unesite dašak nostalgije i elegancije u svoju proslavu.",
+    "largerTitle": "Veći eventi u suradnji s Villa Luxury Ulika",
+    "largerBody": [
+      "Za organizaciju većih događanja House Lucia udružuje ponudu s Villa Luxury Ulika, stvarajući jedinstvenu lokaciju koja spaja rustikalni šarm i suvremenu eleganciju, povezane simbolikom masline – znakom ljubavi, mira i dugovječnosti.",
+      "Prostrano zeleno dvorište s drvoredom maslina pruža idealan ambijent za organizaciju većih obiteljskih proslava, vjenčanja na otvorenom, poslovnih evenata i drugih svečanih okupljanja. Prostor omogućuje postavljanje elegantnog šatora, čime se dodatno proširuju mogućnosti organizacije i prilagodbe ambijenta različitim prigodama."
+    ],
+    "marqueeTitle": "Organizacija šatora u suradnji s VISAEM",
+    "marqueeBody": [
+      "Postavljanje šatora i osiguravanje prateće opreme moguće je realizirati u suradnji s VISAEM, pouzdanim partnerom specijaliziranim za profesionalne šatorske konstrukcije i opremu. Na taj način osiguravamo kvalitetnu i sigurnu izvedbu događanja, uz mogućnost prilagodbe prostora željama i potrebama organizatora.",
+      "Bilo da planirate elegantno vjenčanje na otvorenom, veliku obiteljsku proslavu ili poslovni event, House Lucia i Villa Luxury Ulika, kroz zajedničku ponudu i suradnju, pružaju jedinstveno okruženje za događanja koja zaslužuju poseban ambijent."
+    ],
+    "closing": "Spoj prirode, elegancije i pažljivo osmišljenih detalja – za događanja koja ostaju u sjećanju.",
+    "button": "Pošalji upit",
+    "imageAlt": [
+      "Žuta kuća House Lucia s prozirnim šatorom u dvorištu danju",
+      "Postavljen okrugli stol s bijelim presvlakama unutar prozirnog šatora",
+      "Stolovi unutar šatora s lavandom i svjetlosnim nizom ispod prozirnog krova",
+      "Prozirni šator osvijetljen rozo uz House Lucia noću",
+      "Plavi Mercedes W123 oldtimer ispred žute kuće"
     ]
   }
 }

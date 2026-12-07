@@ -10,6 +10,8 @@ export const SwiperNavButtons = () => {
   return (
     <>
       <button
+        type="button"
+        aria-label="Previous photo"
         onClick={() => swiper.slidePrev()}
         className="h-screen w-1/5 flex justify-center items-center absolute z-10 top-0 left-0"
       >
@@ -18,6 +20,8 @@ export const SwiperNavButtons = () => {
         </div>
       </button>
       <button
+        type="button"
+        aria-label="Next photo"
         onClick={() => swiper.slideNext()}
         className="h-screen w-1/5 flex justify-center items-center absolute z-10 top-0 right-0"
       >

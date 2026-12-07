@@ -17,9 +17,10 @@ function ContactInfo() {
         <div>
           <ul className="flex flex-col gap-3">
             <li>
-              {/* {ContactData.data[0].address} */}
-              Address:{" "}
-              <span className="font-Bold">Antonio Smareglia 50, Vodnjan</span>
+              <address className="not-italic">
+                Address:{" "}
+                <span className="font-Bold">Antonio Smareglia 50, Vodnjan</span>
+              </address>
             </li>
             {/* <li> */}
             {/* {ContactData.data[0].mobile} */}
@@ -27,11 +28,13 @@ function ContactInfo() {
               <span className="text-yellow font-Bold">+(385) 98 263 136</span>
             </li> */}
             <li>
-              {/* {ContactData.data[0].email_info} */}
               Email:{" "}
-              <span className="font-Bold text-yellow">
+              <a
+                href="mailto:houseluciainfo@gmail.com"
+                className="font-Bold text-yellow"
+              >
                 houseluciainfo@gmail.com
-              </span>
+              </a>
             </li>
             <li>
               {/* {ContactData.data[0].we_speak} */}

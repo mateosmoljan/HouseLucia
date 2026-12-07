@@ -61,9 +61,10 @@ const Navbar = () => {
         <Link href="/" className="flex gap-2 items-center">
           <Image
             src="/assets/images/logo.png"
-            alt="logo"
+            alt="House Lucia"
             width={40}
             height={40}
+            sizes="40px"
             className="object-contain"
           />
           <p className="font-arbutus font-black text-2xl text-yellow">
@@ -106,11 +107,11 @@ const Navbar = () => {
 
         {/* Mobile Navigation */}
         <div className="lg:hidden flex relative" ref={navRef}>
-          <button className=" z-50">
+          <button className=" z-50" type="button">
             <Hamburger
               toggled={open}
               toggle={setOpen}
-              label="Show menu"
+              label={open ? "Close menu" : "Show menu"}
               size={24}
               color="#343a40"
               rounded

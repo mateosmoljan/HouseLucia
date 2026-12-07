@@ -3,7 +3,7 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import Image, { StaticImageData } from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import FullscreenButton from "../About/FullscreenButton";
 import { RxCross2 } from "react-icons/rx";
 import { useGlobalContext } from "./Photogalleries";
@@ -12,84 +12,145 @@ import { NextArrow, PrevArrow } from "./SwiperNavButtons";
 import { useShowcaseGallery2Context } from "./ShowcaseGallery2";
 import { useGalleryContext } from "../PropertyGallery/PropertyGallery";
 import { useFourGalleryContext } from "./FourGallery";
+import { useLocale } from "next-intl";
+import { lightboxLabels } from "@/lib/lightboxLabels";
 
 type Props = {
   initIndex: number;
   library: { src: StaticImageData; alt: string }[];
+  onClose?: () => void;
 };
 
-function Gallery({ initIndex, library }: Props) {
-  const { openFourGalleryContext, setFourGalleryContext } =
-    useFourGalleryContext();
-  const { openIndex, setOpenIndex } = useGlobalContext();
-  const { openIndexPropertyGallery, setOpenIndexPropertyGallery } =
-    usePropertyGalleryContext();
-  const {
-    openIndexShowcaseGallery2Context,
-    setOpenIndexShowcaseGallery2Context,
-  } = useShowcaseGallery2Context();
-  const { openGalleryContext, setOpenGalleryContext } = useGalleryContext();
+function Gallery({ initIndex, library, onClose }: Props) {
+  const locale = useLocale();
+  const labels = lightboxLabels(locale);
+  const { setFourGalleryContext } = useFourGalleryContext();
+  const { setOpenIndex } = useGlobalContext();
+  const { setOpenIndexPropertyGallery } = usePropertyGalleryContext();
+  const { setOpenIndexShowcaseGallery2Context } = useShowcaseGallery2Context();
+  const { setOpenGalleryContext } = useGalleryContext();
   const [currentSlide, setCurrentSlide] = useState<number>(initIndex);
   const totalImages = library.length;
+  const dialogRef = useRef<HTMLElement>(null);
+  const sliderRef = useRef<Slider | null>(null);
+  const onCloseRef = useRef(onClose);
+  const swiped = useRef(false);
+  const touchStartX = useRef<number | null>(null);
+  onCloseRef.current = onClose;
 
   const settings = {
     infinite: true,
     fade: true,
-    speed: 500,
+    speed: 300,
     slidesToShow: 1,
     slidesToScroll: 1,
+    swipe: false,
+    draggable: false,
+    accessibility: false,
     nextArrow: <NextArrow />,
     prevArrow: <PrevArrow />,
     afterChange: (index: number) => setCurrentSlide(index),
-    customPaging: (i: number) => (
-      <div className="w-10 text-white">{/* Empty div for dot */}</div>
-    ),
     initialSlide: initIndex,
   };
 
   function handleClose() {
     if (document.body) {
-      document.body.style.overflowY = "auto";
+      document.body.style.overflowY = "";
     }
     setOpenIndexPropertyGallery(false);
     setOpenIndex(false);
     setOpenIndexShowcaseGallery2Context(false);
     setOpenGalleryContext(false);
     setFourGalleryContext(false);
-    exitFullscreenIfActive();
-  }
-
-  const exitFullscreenIfActive = () => {
     if (document.fullscreenElement) {
       document.exitFullscreen();
     }
-  };
+    onCloseRef.current?.();
+  }
+
+  function showNext() {
+    sliderRef.current?.slickNext();
+  }
+
+  function showPrevious() {
+    sliderRef.current?.slickPrev();
+  }
 
   useEffect(() => {
-    if (document.body) {
-      document.body.style.overflowY = "hidden"; // Disable scrolling
-    }
+    const previousOverflow = document.body.style.overflowY;
+    document.body.style.overflowY = "hidden";
+    dialogRef.current?.focus();
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        handleClose();
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        showNext();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        showPrevious();
+      }
+    };
+
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflowY = previousOverflow;
+    };
+    // Mount-only: the dialog owns keyboard and scroll lock for its lifetime.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const Library = library;
+  function onBackdropClick(event: React.MouseEvent<HTMLElement>) {
+    if (swiped.current) {
+      swiped.current = false;
+      return;
+    }
+    const target = event.target as HTMLElement;
+    if (target.closest("img, button, a")) return;
+    handleClose();
+  }
+
+  function onTouchStart(event: React.TouchEvent) {
+    touchStartX.current = event.changedTouches[0]?.clientX ?? null;
+  }
+
+  function onTouchEnd(event: React.TouchEvent) {
+    if (touchStartX.current == null) return;
+    const dx = (event.changedTouches[0]?.clientX ?? 0) - touchStartX.current;
+    touchStartX.current = null;
+    if (Math.abs(dx) < 40) return;
+    swiped.current = true;
+    if (dx < 0) showNext();
+    else showPrevious();
+  }
 
   return (
-    <section className=" fixed !inset-0 w-screen !h-screen bg-black z-[1000] overflow-y-hidden ">
-      <div className="mx-auto  w-full ">
+    <section
+      ref={dialogRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={labels.dialog}
+      tabIndex={-1}
+      className="fixed !inset-0 w-screen !h-screen bg-black z-[1000] overflow-y-hidden outline-none"
+      onClick={onBackdropClick}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+    >
+      <div className="mx-auto w-full">
         <div className="flex justify-end mr-4 absolute w-full z-[100]">
           <div className="inline-block ml-auto">
-            <div className="rounded-md bg-grey2 flex justify-end items-center gap-2 mt-6 m-4  landscape:mt-3 landscape:m-3 landscape:z-[10000] landscape:flex-col-reverse">
-              <button className="fullscreen-button">
-                <FullscreenButton />
-              </button>
+            <div className="rounded-md bg-grey2 flex justify-end items-center gap-2 mt-6 m-4 landscape:mt-3 landscape:m-3 landscape:z-[10000] landscape:flex-col-reverse">
+              <FullscreenButton />
               <button
+                type="button"
                 onClick={() => handleClose()}
+                aria-label={labels.close}
                 className="text-white cursor-pointer p-2 close-button"
               >
-                <RxCross2
-                  className=" text-2xl text-dark_blue_black hover:scale-150
-                  transition-scale duration-300"
-                />
+                <RxCross2 className="text-2xl text-dark_blue_black hover:scale-150 transition-scale duration-300" />
               </button>
             </div>
           </div>
@@ -101,16 +162,16 @@ function Gallery({ initIndex, library }: Props) {
                 {currentSlide + 1}/{totalImages}
               </div>
             </div>
-            <Slider {...settings}>
-              {Library.map((image, index) => (
+            <Slider ref={sliderRef} {...settings}>
+              {library.map((image, index) => (
                 <div key={index} className="my-auto">
-                  <div className="sm:container !flex !items-center !justify-center relative image_gallery m-auto overflow-hidden">
+                  <div className="flex items-center justify-center relative m-auto overflow-hidden px-12">
                     <Image
                       src={image.src}
                       alt={image.alt}
+                      sizes="100vw"
                       placeholder="blur"
-                      className="object-contain object-center h-[300px] sm:h-[750px] sm:min-h-[500px] sm:min-w-[700px] min-w-full m-auto"
-                      loading="lazy"
+                      className="object-contain max-h-[85vh] max-w-[95vw] w-auto h-auto m-auto"
                     />
                   </div>
                 </div>

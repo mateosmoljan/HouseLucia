@@ -1,6 +1,6 @@
 {
   "Titles": {
-    "homepage_title": "House Lucia - Istrien",
+    "homepage_title": "House Lucia — Villa mit Pool in Vodnjan",
     "Villa_Panorama": "FerienHouse Lucia",
     "Villa_Map_Location": "Standort auf der Karte",
     "Availability_Calendar": "Verfügbarkeitskalender",
@@ -41,8 +41,8 @@
   },
   "About": {
     "title": "Überblick",
-    "des": "Dieses in einem Vorort Kroatiens gelegene, von der Toskana inspirierte Anwesen strahlt Eleganz aus.",
-    "des2": "Das Terrakotta-Dach und der üppige Garten spiegeln den italienischen Charme wider. Aufgeteilt in zwei Wohnungen, schafft jede eine warme und einladende Atmosphäre. Draußen befindet sich ein unberührter Pool, umgeben von einer mediterranen Landschaft. Diese Villa vereint nahtlos zeitlose Ästhetik mit modernem Komfort und bietet eine friedliche Oase im kroatischen Vorort.",
+    "des": "House Lucia ist eine Ferienvilla mit privatem Pool in Vodnjan, Istrien, in der Nähe von Pula und den Brijuni-Inseln. Das toskanisch inspirierte Haus hat ein Terrakottadach und einen üppigen Garten und ist in zwei Wohnungen unterteilt.",
+    "des2": "Draußen liegt der Pool in einem mediterranen Garten. Gästen stehen außerdem Jacuzzi, Sauna, Grill, Fahrräder, eine PlayStation und ein Trampolin zur Verfügung. Die Villa bietet Platz für bis zu 12 Personen, mit kostenlosem Parkplatz auf dem Grundstück und WLAN.",
     "the_space": {
       "title": "Der Raum",
       "des": "Im ersten Stock dieser kroatischen Villa strahlt die erste Wohnung Komfort und Stil aus. Sie verfügt über vier geräumige Schlafzimmer, von denen jedes einen gemütlichen Rückzugsort bietet. Zwei gut ausgestattete Badezimmer sorgen für Komfort und Privatsphäre. Das Herz der Wohnung ist eine große Küche, die für kulinarische Genüsse und gesellige Zusammenkünfte konzipiert wurde. Eine wunderschöne Terrasse mit Blick auf die bezaubernden Brijuni-Inseln bietet eine atemberaubende Kulisse für Mahlzeiten im Freien und Entspannung.",
@@ -63,7 +63,6 @@
       ]
     }
   },
-
   "Distances": {
     "title": "Entfernungen von der House Lucia",
     "button": "Karte anzeigen",
@@ -82,7 +81,6 @@
       "Flughafen"
     ]
   },
-
   "Acommodation": {
     "subtitle": "UNTERKUNFT",
     "title": "Wir bieten Ihnen 1 Villa",
@@ -128,10 +126,15 @@
     }
   },
   "Categorization": {
-    "title": ["Kategorisierung", "Kapazität", "Größe", "Garten"]
+    "title": [
+      "Kategorisierung",
+      "Kapazität",
+      "Größe",
+      "Garten"
+    ]
   },
   "Villa_Description": {
-    "des": "In einem kroatischen Vorort gelegen, strahlt diese von der Toskana inspirierte Villa Eleganz aus. Ihr terrakottafarbenes Dach und der üppige Garten spiegeln den italienischen Charme wider. Die Villa ist in zwei Apartments unterteilt, von denen jedes eine warme und einladende Atmosphäre schafft. Draußen befindet sich ein makelloser Pool, umgeben von einer mediterranen Landschaft. Diese Villa kombiniert nahtlos zeitlose Ästhetik mit modernem Komfort und bietet eine friedliche Oase in den kroatischen Vororten.",
+    "des": "House Lucia ist eine Ferienvilla mit privatem Pool in Vodnjan, Istrien, in der Nähe von Pula und den Brijuni-Inseln. Diese von der Toskana inspirierte Villa strahlt Eleganz aus. Ihr terrakottafarbenes Dach und der üppige Garten spiegeln den italienischen Charme wider. Die Villa ist in zwei Apartments unterteilt, von denen jedes eine warme und einladende Atmosphäre schafft. Draußen befindet sich ein makelloser Pool, umgeben von einer mediterranen Landschaft. Diese Villa kombiniert nahtlos zeitlose Ästhetik mit modernem Komfort und bietet eine friedliche Oase in den kroatischen Vororten.",
     "subtitle": "Der Raum",
     "des2": "Im ersten Stock dieser kroatischen Villa strahlt das erste Apartment Komfort und Stil aus. Es verfügt über vier geräumige Schlafzimmer, von denen jedes einen gemütlichen Rückzugsort bietet. Zwei gut ausgestattete Badezimmer sorgen für Komfort und Privatsphäre. Das Herz des Hauses ist eine große Küche, die für kulinarische Genüsse und Zusammenkünfte konzipiert wurde. Eine schöne Terrasse bietet einen Blick auf die bezaubernden Brijuni-Inseln und bietet einen atemberaubenden Hintergrund für Mahlzeiten im Freien und Entspannung. Im Gegensatz dazu bietet das zweite Apartment ein modernes Design im unteren Stockwerk. Mit zwei eleganten Schlafzimmern bietet es ein zeitgemäßes Wohnerlebnis. Ein großzügig geschnittenes Badezimmer und ein zusätzliches WC decken die praktischen Bedürfnisse ab. Das weitläufige Wohnzimmer ist der Mittelpunkt und bietet einen großzügigen und offenen Bereich für Unterhaltung und modernes Wohnen. Dieses Apartment strahlt eine zeitgenössische und minimalistische Ästhetik aus, die eine stilvolle und einladende Atmosphäre für seine Bewohner schafft.",
     "subtitle2": "Zugang für Gäste",
@@ -255,7 +258,7 @@
     "title": "Preisliste",
     "subtitle": "*Der Preis bezieht sich auf den Zeitraum von 1 Nächten in Euro",
     "list": {
-      "des": "Der Preis für Ihren privaten Urlaub hängt von der Saison, der Aufenthaltsdauer und der Anzahl der Gäste ab. Wir bieten flexible Optionen, damit Sie das perfekte Angebot für Ihre Bedürfnisse finden können.",
+      "des": "House Lucia in Vodnjan. Der Preis für Ihren privaten Urlaub hängt von der Saison, der Aufenthaltsdauer und der Anzahl der Gäste ab. Wir bieten flexible Optionen, damit Sie das perfekte Angebot für Ihre Bedürfnisse finden können.",
       "inner_list": {
         "item1": "Preis pro Nacht: Ab 190 € (je nach Saison)",
         "item2": "Rabatte für längere Aufenthalte: Sonderpreise für wöchentliche und monatliche Buchungen",
@@ -362,37 +365,39 @@
     "next": "Weiter"
   },
   "Events": {
-    "title": "Unsere Pakete für unvergessliche Feiern",
-    "subtitle": "Möchten Sie Ihrer Veranstaltung einen besonderen Charme verleihen und Erinnerungen schaffen, die für immer bleiben?\n\n Wir haben drei sorgfältig gestaltete Pakete vorbereitet, die zu unterschiedlichen Wünschen und Anlässen passen – von eleganten und schlichten Dekorationen bis hin zu einzigartigen Erlebnissen, die den Atem rauben. In jedem Paket ist zudem die **Vermietung des Hauses** enthalten, sodass Sie die perfekte Location für Ihre Feier und unvergessliche Momente erhalten.",
-    "button": "Angebot anfordern",
-    "package_title": "1 Nacht Veranstaltung",
-    "p4_title": "Größere Veranstaltungen",
-    "p4_des": "Machen Sie Ihr besonderes Ereignis zu einem unvergesslichen Erlebnis! Unser Haus mit dem großzügigen Gelände bietet die perfekte Kulisse für größere Veranstaltungen in einzigartiger Atmosphäre. Dank ausreichend Platz für Zelte verwandeln wir die Location in eine maßgeschneiderte Event-Location – sei es für Hochzeiten, Familienfeiern oder Firmenveranstaltungen. Gemeinsam mit unserem verlässlichen Partner VISAEM sorgen wir für elegante und professionelle Zeltlösungen, damit jedes Detail stimmt und Ihr Event rundum gelingt.",
-    "packages": [
-      {
-        "title": "BASISPAKET",
-        "details": [
-          "Perfekt für alle, die Einfachheit mit einem Hauch von Eleganz schätzen. Unsere liebevoll gestaltete Dekorationsgirlande verschönert Ihre Location und schafft eine stilvolle Atmosphäre für jeden Anlass.",
-          "Ideal für: kleinere Feiern, intime Zusammenkünfte oder Veranstaltungen, bei denen Sie die Schönheit im Detail hervorheben möchten."
-        ],
-        "price": "600€"
-      },
-      {
-        "title": "STANDARDPAKET",
-        "details": [
-          "Eine Kombination aus Eleganz und Freude! Neben der Girlande enthält dieses Paket auch Heliumballons, die der Location Verspieltheit und eine festliche Note verleihen. Ihre Gäste werden die besondere Energie spüren, und die gesamte Atmosphäre wird auf ein neues Level gehoben.",
-          "Ideal für: Geburtstage, Taufen, Firmenfeiern und alle Anlässe, bei denen Sie ein zusätzliches festliches Flair wünschen."
-        ],
-        "price": "700€"
-      },
-      {
-        "title": "PREMIUMPAKET",
-        "details": [
-          "Unser exklusivstes Paket, geschaffen für alle, die mehr als nur Dekoration möchten – sie wollen ein Erlebnis. Neben einer eleganten Dekoration umfasst das Angebot auch eine exklusive Oldtimer-Fahrt (bis zu 1 Stunde), bei der Sie den Moment genießen und Erinnerungsfotos mit dem Fahrzeug machen können.",
-          "Ideal für: Jubiläen, Feiern, besondere Zusammenkünfte und Veranstaltungen, die etwas Außergewöhnliches verdienen."
-        ],
-        "price": "900€"
-      }
+    "title": "Unvergessliche Feiern",
+    "intro": [
+      "Möchten Sie Ihrer Feier ein besonderes Ambiente verleihen und Erinnerungen schaffen, die lange in Erinnerung bleiben?",
+      "House Lucia ist der perfekte Ort, um die besonderen Momente des Lebens in einer einladenden Atmosphäre und einem eleganten Ambiente zu feiern.",
+      "Unsere Location eignet sich ideal für verschiedene Feierlichkeiten und Veranstaltungen, darunter:"
+    ],
+    "occasions": [
+      "Geburtstage und Jubiläen",
+      "Junggesellinnen- und Junggesellenabschiede",
+      "Taufen, Firmungen und Erstkommunionen",
+      "Firmenveranstaltungen und Betriebsfeiern",
+      "Private Zusammenkünfte und andere besondere Anlässe"
+    ],
+    "vintageTitle": "Ein besonderes Erlebnis mit einem stilvollen Oldtimer",
+    "vintageBody": "Um Ihre Feier noch außergewöhnlicher zu gestalten, beinhaltet unser Angebot eine exklusive Oldtimerfahrt von bis zu einer Stunde. Genießen Sie ein einzigartiges Erlebnis, halten Sie besondere Momente bei einem Fotoshooting mit dem Oldtimer fest und verleihen Sie Ihrer Feier einen Hauch von Nostalgie und zeitloser Eleganz.",
+    "largerTitle": "Größere Veranstaltungen in Zusammenarbeit mit Villa Luxury Ulika",
+    "largerBody": [
+      "Für die Organisation größerer Veranstaltungen verbindet House Lucia sein Angebot mit dem der Villa Luxury Ulika. So entsteht eine einzigartige Eventlocation, die rustikalen Charme mit moderner Eleganz vereint – verbunden durch die Symbolik des Olivenbaums als Zeichen der Liebe, des Friedens und der Langlebigkeit.",
+      "Das großzügige, grüne Außengelände mit seiner Olivenbaumallee bietet den idealen Rahmen für größere Familienfeiern, Hochzeiten unter freiem Himmel, Firmenveranstaltungen und weitere festliche Anlässe. Die Möglichkeit, ein elegantes Festzelt aufzustellen, eröffnet zusätzliche Gestaltungsmöglichkeiten und erlaubt eine individuelle Anpassung des Ambientes an verschiedene Veranstaltungen."
+    ],
+    "marqueeTitle": "Festzeltlösungen in Zusammenarbeit mit VISAEM",
+    "marqueeBody": [
+      "Die Bereitstellung und der Aufbau von Festzelten sowie der dazugehörigen Ausstattung können in Zusammenarbeit mit VISAEM organisiert werden – einem zuverlässigen Partner, der auf professionelle Zeltkonstruktionen und Veranstaltungsausstattung spezialisiert ist. Dadurch gewährleisten wir eine hochwertige und sichere Umsetzung Ihrer Veranstaltung mit der Möglichkeit, die Räumlichkeiten individuell an die Wünsche und Bedürfnisse der Veranstalter anzupassen.",
+      "Ob Sie eine elegante Hochzeit unter freiem Himmel, eine große Familienfeier oder ein Firmenevent planen – House Lucia und Villa Luxury Ulika bieten Ihnen durch ihr gemeinsames Angebot und ihre Zusammenarbeit einen einzigartigen Rahmen für Veranstaltungen, die ein ganz besonderes Ambiente verdienen."
+    ],
+    "closing": "Eine harmonische Verbindung aus Natur, Eleganz und liebevoll gestalteten Details – für Veranstaltungen, die unvergesslich bleiben.",
+    "button": "Anfrage senden",
+    "imageAlt": [
+      "Gelbes Haus House Lucia mit einem klaren Festzelt im Hof bei Tag",
+      "Gedeckter runder Tisch mit weißen Hussen im klaren Festzelt",
+      "Tische im Festzelt mit Lavendel und Lichterkette unter dem klaren Dach",
+      "Das klare Festzelt nachts rosa beleuchtet neben House Lucia",
+      "Blauer Mercedes W123 Oldtimer vor dem gelben Haus"
     ]
   }
 }

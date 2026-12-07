@@ -34,12 +34,12 @@ function Photogalleries() {
     <section className="Photo">
       <div className="container py-10">
         <div className="w-6xl flex flex-col gap-3 pb-10">
-          <h2 className="text-pink font-semibold uppercase tracking-widest">
+          <p className="text-pink font-semibold uppercase tracking-widest">
             {PhotogalleriesData.data[0].subtitle}
-          </h2>
-          <h1 className="font-bold text-2xl sm:text-3xl text-dark_blue_black">
+          </p>
+          <h2 className="font-bold text-2xl sm:text-3xl text-dark_blue_black">
             {PhotogalleriesData.data[0].title}
-          </h1>
+          </h2>
         </div>
         <AppContext.Provider value={{ openIndex, setOpenIndex }}>
           <PhotogalleriesImages handleImageClick={handleImageClick} />

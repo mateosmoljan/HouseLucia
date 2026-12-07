@@ -1,67 +1,51 @@
 import React from "react";
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { Arbutus_Slab, Poppins } from "next/font/google";
 import Navbar from "@/components/Navigation/Navbar";
 import Footer from "@/components/Footer/Footer";
 import GoogleAnalytics from "@/components/GoogleAnalytics/GoogleAnalitics";
+import JsonLd from "@/components/site/JsonLd";
+import InquiryBar from "@/components/site/InquiryBar";
+import { siteUrl, ui } from "@/lib/seo";
 
 const arbutus = Arbutus_Slab({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-arbutus",
+  display: "swap",
 });
 
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "600", "700", "900"],
   variable: "--font-poppins",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "House Lucia",
-  description:
-    "Welcome to House Lucia, your luxurious accommodation in Istria. Experience breathtaking views, modern amenities, and personalized service. ⭐⭐⭐⭐⭐",
+  metadataBase: new URL(siteUrl),
+  applicationName: "House Lucia",
   icons: {
     icon: "/assets/images/logo.png",
   },
-  generator: "Next.js",
-  applicationName: "Accommodation House Lucia",
-  referrer: "origin-when-cross-origin",
-  keywords: ["Accommodation", "House Lucia", "Istria", "Croatia"],
-  robots: "index, follow",
-  viewport: "width=device-width, initial-scale=1.0",
-  openGraph: {
-    type: "website",
-    title: "Accommodation House Lucia - Istria",
-    description:
-      "Welcome to House Lucia, your luxurious accommodation in Istria. Experience breathtaking views, modern amenities, and personalized service. ⭐⭐⭐⭐⭐",
-    url: "https://houselucia.hr",
+  robots: {
+    index: true,
+    follow: true,
   },
-  twitter: {
-    card: "summary_large_image",
-    // site: "@YourTwitterHandle",
-    title: "Accommodation House Lucia - Istria",
-    description:
-      "Welcome to House Lucia, your luxurious accommodation in Istria. Experience breathtaking views, modern amenities, and personalized service. ⭐⭐⭐⭐⭐",
-    images: [
-      {
-        url: "https://www.houselucia.hr/_next/image?url=%2F_next%2Fstatic%2Fmedia%2F42.07efe036.jpg&w=1920&q=75",
-        alt: "House Lucia",
-      },
-    ],
-  },
-  authors: [
-    { name: "Boost Web" },
-    { name: "Boost Web", url: "https://boostweb.io" },
-  ],
-  creator: "Boost Web",
-  publisher: "Boost Web",
+  authors: [{ name: "Mateo Smoljan", url: "https://boostweb.io" }],
+  creator: "Mateo Smoljan",
+  publisher: "Mateo Smoljan",
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
 };
 
 export default function RootLayout({
@@ -71,15 +55,27 @@ export default function RootLayout({
   children: React.ReactNode;
   params: { locale: string };
 }) {
+  const labels = ui(locale);
+
   return (
     <html lang={locale}>
-      <GoogleAnalytics />
       <body
-        className={`${poppins.variable} font-poppins ${arbutus.variable} font-arbutus`}
+        className={`${poppins.variable} font-poppins ${arbutus.variable} font-arbutus min-h-screen flex flex-col`}
       >
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-dark_blue_black"
+        >
+          {labels.skip}
+        </a>
+        <JsonLd />
         <Navbar />
-        {children}
+        <main id="content" className="flex-1">
+          {children}
+        </main>
         <Footer />
+        <InquiryBar />
+        <GoogleAnalytics />
       </body>
     </html>
   );

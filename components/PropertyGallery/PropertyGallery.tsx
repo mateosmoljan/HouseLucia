@@ -71,6 +71,8 @@ export default function PropertyGallery() {
                       alt={image.alt}
                       width={748}
                       height={470}
+                      sizes="(max-width: 1024px) 100vw, 66vw"
+                      priority={index === 0}
                       placeholder="blur"
                       className="object-cover block rounded-md max-w-full aspect-[748/470]"
                       onClick={() => handleImageClick(index)}
@@ -117,6 +119,7 @@ export default function PropertyGallery() {
                       alt={image.alt}
                       width={150}
                       height={100}
+                      sizes="150px"
                       placeholder="blur"
                       className={` border-4${
                         activeIndex == index ? " border-4 !border-yellow" : ""

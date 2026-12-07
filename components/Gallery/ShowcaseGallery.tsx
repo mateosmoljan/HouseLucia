@@ -35,12 +35,12 @@ function ShowcaseGallery() {
     <section>
       <div className="container py-10">
         <div className="w-6xl flex flex-col gap-3 pb-10">
-          <h2 className="text-pink font-semibold uppercase tracking-widest">
+          <p className="text-pink font-semibold uppercase tracking-widest">
+            House Lucia
+          </p>
+          <h2 className="font-bold text-2xl sm:text-3xl text-dark_blue_black">
             House Lucia
           </h2>
-          <h1 className="font-bold text-2xl sm:text-3xl text-dark_blue_black">
-            House Lucia
-          </h1>
         </div>
         <AppContext.Provider
           value={{ openIndexPropertyGallery, setOpenIndexPropertyGallery }}
@@ -51,6 +51,7 @@ function ShowcaseGallery() {
                 <Image
                   src={PropertyGalleryLib.images[0].src}
                   alt={PropertyGalleryLib.images[0].alt}
+                  sizes="(max-width: 640px) 100vw, 50vw"
                   placeholder="blur"
                   className="cursor-pointer object-cover rounded-md block w-full h-full hover:opacity-90"
                   onClick={() => handleImageClick(0)}
@@ -66,6 +67,7 @@ function ShowcaseGallery() {
                   <Image
                     src={image.src}
                     alt={image.alt}
+                    sizes="(max-width: 640px) 50vw, 25vw"
                     placeholder="blur"
                     className="relative cursor-pointer object-cover h-full rounded-md block w-full hover:opacity-90"
                     onClick={() => handleImageClick(index + 1)}
