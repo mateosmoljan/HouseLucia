@@ -67,9 +67,9 @@ const copy: Record<
       crumb: "Surroundings",
     },
     events: {
-      title: "Celebrations at House Lucia | Villa with pool, Vodnjan",
+      title: "Unforgettable celebrations | House Lucia, Vodnjan",
       description:
-        "Celebrate at House Lucia in Vodnjan. House rental is included with each package. Ask for a quote for gatherings and larger events.",
+        "Celebrations at House Lucia in Vodnjan, a vintage car ride, and larger events with Villa Luxury Ulika and a VISAEM marquee.",
       crumb: "Events",
     },
     contact: {
@@ -111,9 +111,9 @@ const copy: Record<
       crumb: "Umgebung",
     },
     events: {
-      title: "Feiern in House Lucia | Villa mit Pool in Vodnjan",
+      title: "Unvergessliche Feiern | House Lucia, Vodnjan",
       description:
-        "Feiern Sie in House Lucia in Vodnjan. Die Hausmiete ist in jedem Paket enthalten. Fragen Sie ein Angebot für Ihr Treffen an.",
+        "Feiern in House Lucia in Vodnjan, eine Oldtimerfahrt und größere Events mit Villa Luxury Ulika und einem VISAEM-Festzelt.",
       crumb: "Events",
     },
     contact: {
@@ -155,9 +155,9 @@ const copy: Record<
       crumb: "Okolica",
     },
     events: {
-      title: "Proslave u House Lucia | Vila s bazenom, Vodnjan",
+      title: "Nezaboravne proslave | House Lucia, Vodnjan",
       description:
-        "Proslavite u House Lucia u Vodnjanu. Najam kuće uključen je u svaki paket. Zatražite ponudu za okupljanja i veće događaje.",
+        "Proslave u House Lucia u Vodnjanu, vožnja oldtimerom i veći eventi s Villa Luxury Ulika i šatorom VISAEM.",
       crumb: "Događaji",
     },
     contact: {
@@ -199,9 +199,9 @@ const copy: Record<
       crumb: "Dintorni",
     },
     events: {
-      title: "Feste a House Lucia | Villa con piscina a Vodnjan",
+      title: "Festeggiamenti indimenticabili | House Lucia, Vodnjan",
       description:
-        "Festeggia a House Lucia a Vodnjan. L'affitto della casa è incluso in ogni pacchetto. Chiedi un preventivo per il tuo evento.",
+        "Feste a House Lucia a Vodnjan, un giro in auto d'epoca ed eventi più grandi con Villa Luxury Ulika e una tensostruttura VISAEM.",
       crumb: "Eventi",
     },
     contact: {

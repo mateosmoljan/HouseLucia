@@ -365,37 +365,39 @@
     "next": "Avanti"
   },
   "Events": {
-    "title": "I nostri pacchetti per celebrazioni indimenticabili",
-    "subtitle": "Vuoi aggiungere un tocco speciale al tuo evento e creare ricordi che dureranno per sempre?\n\n Abbiamo preparato tre pacchetti accuratamente studiati per soddisfare diverse esigenze e occasioni – dalle decorazioni semplici ed eleganti a esperienze uniche che lasciano senza fiato. Ogni pacchetto include anche il **noleggio della casa**, offrendo la location perfetta per la tua festa e per vivere momenti indimenticabili.",
-    "button": "Richiedi un preventivo",
-    "package_title": "Evento di 1 notte",
-    "p4_title": "Eventi più grandi",
-    "p4_des": "Trasforma la tua occasione speciale in un’esperienza indimenticabile! La nostra casa con ampio spazio esterno è la cornice perfetta per ospitare eventi di grande portata in un’atmosfera unica. Grazie alla possibilità di installare tende, creiamo un ambiente su misura per matrimoni, feste private o eventi aziendali. In collaborazione con il nostro partner di fiducia VISAEM, offriamo soluzioni eleganti e professionali per le tensostrutture, garantendo un evento impeccabile e ricco di emozioni.",
-    "packages": [
-      {
-        "title": "PACCHETTO BASE",
-        "details": [
-          "Perfetto per chi apprezza la semplicità con un tocco di eleganza. La nostra ghirlanda decorativa, curata nei minimi dettagli, valorizzerà lo spazio e creerà un’atmosfera raffinata per qualsiasi occasione.",
-          "Ideale per: feste più piccole, incontri intimi o eventi in cui desideri esaltare la bellezza dei dettagli."
-        ],
-        "price": "600€"
-      },
-      {
-        "title": "PACCHETTO STANDARD",
-        "details": [
-          "Una combinazione di eleganza e allegria! Oltre alla ghirlanda, il pacchetto include palloncini ad elio che aggiungono vivacità e un tocco festoso all’atmosfera. I tuoi ospiti sentiranno l’energia positiva e la festa sarà portata a un livello superiore.",
-          "Ideale per: compleanni, battesimi, eventi aziendali e tutte le occasioni in cui desideri un tocco festivo in più."
-        ],
-        "price": "700€"
-      },
-      {
-        "title": "PACCHETTO PREMIUM",
-        "details": [
-          "Il nostro pacchetto più esclusivo, creato per chi desidera più di una semplice decorazione – vuole vivere un’esperienza. Oltre all’elegante allestimento, l’offerta include un giro esclusivo in auto d’epoca (fino a 1 ora), durante il quale potrai divertirti e scattare foto con il veicolo.",
-          "Ideale per: anniversari, feste, incontri speciali ed eventi che meritano qualcosa di veramente unico."
-        ],
-        "price": "900€"
-      }
+    "title": "Festeggiamenti indimenticabili",
+    "intro": [
+      "Desiderate regalare alla vostra festa un'atmosfera speciale e creare ricordi destinati a durare nel tempo?",
+      "House Lucia è il luogo perfetto per celebrare i momenti più importanti della vita, in un'atmosfera accogliente e in un ambiente elegante.",
+      "La location è ideale per organizzare diverse tipologie di feste ed eventi, tra cui:"
+    ],
+    "occasions": [
+      "Compleanni e anniversari",
+      "Addii al nubilato e al celibato",
+      "Battesimi, cresime e prime comunioni",
+      "Eventi e feste aziendali",
+      "Incontri privati e altre occasioni speciali"
+    ],
+    "vintageTitle": "Un'esperienza esclusiva a bordo di un'auto d'epoca",
+    "vintageBody": "Per rendere la vostra festa ancora più speciale, la nostra offerta include un esclusivo giro a bordo di un'auto d'epoca della durata massima di un'ora. Vivete un'esperienza unica, immortalate i momenti più belli con un servizio fotografico accanto all'auto e aggiungete un tocco di nostalgia e di eleganza senza tempo alla vostra celebrazione.",
+    "largerTitle": "Eventi di più ampia portata in collaborazione con Villa Luxury Ulika",
+    "largerBody": [
+      "Per l'organizzazione di eventi di maggiori dimensioni, House Lucia unisce la propria offerta a quella di Villa Luxury Ulika, creando una location esclusiva che coniuga il fascino rustico con l'eleganza contemporanea, unite dal simbolismo dell'ulivo – emblema di amore, pace e longevità.",
+      "L'ampio spazio verde, impreziosito da un viale di ulivi, offre la cornice ideale per grandi feste di famiglia, matrimoni all'aperto, eventi aziendali e altre occasioni speciali. La possibilità di installare un'elegante tensostruttura amplia ulteriormente le opportunità di organizzazione e personalizzazione degli spazi, adattandoli alle diverse tipologie di eventi."
+    ],
+    "marqueeTitle": "Allestimento di tensostrutture in collaborazione con VISAEM",
+    "marqueeBody": [
+      "L'installazione delle tensostrutture e la fornitura delle relative attrezzature possono essere organizzate in collaborazione con VISAEM, un partner affidabile specializzato in strutture professionali e attrezzature per eventi. Grazie a questa collaborazione garantiamo allestimenti di qualità e in sicurezza, con la possibilità di personalizzare gli spazi secondo i desideri e le esigenze degli organizzatori.",
+      "Che stiate pianificando un elegante matrimonio all'aperto, una grande festa di famiglia o un evento aziendale, House Lucia e Villa Luxury Ulika, grazie alla loro offerta congiunta e alla reciproca collaborazione, offrono una cornice unica per eventi che meritano un'atmosfera davvero speciale."
+    ],
+    "closing": "Un connubio di natura, eleganza e dettagli curati con attenzione – per eventi destinati a rimanere nel cuore.",
+    "button": "Invia richiesta",
+    "imageAlt": [
+      "Tensostruttura bianca apparecchiata di giorno",
+      "Tavoli rotondi con coperture bianche accanto a una tensostruttura",
+      "Tavoli apparecchiati dentro una tensostruttura bianca",
+      "Tensostruttura bianca di giorno",
+      "Mercedes d'epoca blu davanti alla casa gialla"
     ]
   }
 }

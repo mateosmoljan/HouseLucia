@@ -365,37 +365,39 @@
     "next": "Weiter"
   },
   "Events": {
-    "title": "Unsere Pakete für unvergessliche Feiern",
-    "subtitle": "Möchten Sie Ihrer Veranstaltung einen besonderen Charme verleihen und Erinnerungen schaffen, die für immer bleiben?\n\n Wir haben drei sorgfältig gestaltete Pakete vorbereitet, die zu unterschiedlichen Wünschen und Anlässen passen – von eleganten und schlichten Dekorationen bis hin zu einzigartigen Erlebnissen, die den Atem rauben. In jedem Paket ist zudem die **Vermietung des Hauses** enthalten, sodass Sie die perfekte Location für Ihre Feier und unvergessliche Momente erhalten.",
-    "button": "Angebot anfordern",
-    "package_title": "1 Nacht Veranstaltung",
-    "p4_title": "Größere Veranstaltungen",
-    "p4_des": "Machen Sie Ihr besonderes Ereignis zu einem unvergesslichen Erlebnis! Unser Haus mit dem großzügigen Gelände bietet die perfekte Kulisse für größere Veranstaltungen in einzigartiger Atmosphäre. Dank ausreichend Platz für Zelte verwandeln wir die Location in eine maßgeschneiderte Event-Location – sei es für Hochzeiten, Familienfeiern oder Firmenveranstaltungen. Gemeinsam mit unserem verlässlichen Partner VISAEM sorgen wir für elegante und professionelle Zeltlösungen, damit jedes Detail stimmt und Ihr Event rundum gelingt.",
-    "packages": [
-      {
-        "title": "BASISPAKET",
-        "details": [
-          "Perfekt für alle, die Einfachheit mit einem Hauch von Eleganz schätzen. Unsere liebevoll gestaltete Dekorationsgirlande verschönert Ihre Location und schafft eine stilvolle Atmosphäre für jeden Anlass.",
-          "Ideal für: kleinere Feiern, intime Zusammenkünfte oder Veranstaltungen, bei denen Sie die Schönheit im Detail hervorheben möchten."
-        ],
-        "price": "600€"
-      },
-      {
-        "title": "STANDARDPAKET",
-        "details": [
-          "Eine Kombination aus Eleganz und Freude! Neben der Girlande enthält dieses Paket auch Heliumballons, die der Location Verspieltheit und eine festliche Note verleihen. Ihre Gäste werden die besondere Energie spüren, und die gesamte Atmosphäre wird auf ein neues Level gehoben.",
-          "Ideal für: Geburtstage, Taufen, Firmenfeiern und alle Anlässe, bei denen Sie ein zusätzliches festliches Flair wünschen."
-        ],
-        "price": "700€"
-      },
-      {
-        "title": "PREMIUMPAKET",
-        "details": [
-          "Unser exklusivstes Paket, geschaffen für alle, die mehr als nur Dekoration möchten – sie wollen ein Erlebnis. Neben einer eleganten Dekoration umfasst das Angebot auch eine exklusive Oldtimer-Fahrt (bis zu 1 Stunde), bei der Sie den Moment genießen und Erinnerungsfotos mit dem Fahrzeug machen können.",
-          "Ideal für: Jubiläen, Feiern, besondere Zusammenkünfte und Veranstaltungen, die etwas Außergewöhnliches verdienen."
-        ],
-        "price": "900€"
-      }
+    "title": "Unvergessliche Feiern",
+    "intro": [
+      "Möchten Sie Ihrer Feier ein besonderes Ambiente verleihen und Erinnerungen schaffen, die lange in Erinnerung bleiben?",
+      "House Lucia ist der perfekte Ort, um die besonderen Momente des Lebens in einer einladenden Atmosphäre und einem eleganten Ambiente zu feiern.",
+      "Unsere Location eignet sich ideal für verschiedene Feierlichkeiten und Veranstaltungen, darunter:"
+    ],
+    "occasions": [
+      "Geburtstage und Jubiläen",
+      "Junggesellinnen- und Junggesellenabschiede",
+      "Taufen, Firmungen und Erstkommunionen",
+      "Firmenveranstaltungen und Betriebsfeiern",
+      "Private Zusammenkünfte und andere besondere Anlässe"
+    ],
+    "vintageTitle": "Ein besonderes Erlebnis mit einem stilvollen Oldtimer",
+    "vintageBody": "Um Ihre Feier noch außergewöhnlicher zu gestalten, beinhaltet unser Angebot eine exklusive Oldtimerfahrt von bis zu einer Stunde. Genießen Sie ein einzigartiges Erlebnis, halten Sie besondere Momente bei einem Fotoshooting mit dem Oldtimer fest und verleihen Sie Ihrer Feier einen Hauch von Nostalgie und zeitloser Eleganz.",
+    "largerTitle": "Größere Veranstaltungen in Zusammenarbeit mit Villa Luxury Ulika",
+    "largerBody": [
+      "Für die Organisation größerer Veranstaltungen verbindet House Lucia sein Angebot mit dem der Villa Luxury Ulika. So entsteht eine einzigartige Eventlocation, die rustikalen Charme mit moderner Eleganz vereint – verbunden durch die Symbolik des Olivenbaums als Zeichen der Liebe, des Friedens und der Langlebigkeit.",
+      "Das großzügige, grüne Außengelände mit seiner Olivenbaumallee bietet den idealen Rahmen für größere Familienfeiern, Hochzeiten unter freiem Himmel, Firmenveranstaltungen und weitere festliche Anlässe. Die Möglichkeit, ein elegantes Festzelt aufzustellen, eröffnet zusätzliche Gestaltungsmöglichkeiten und erlaubt eine individuelle Anpassung des Ambientes an verschiedene Veranstaltungen."
+    ],
+    "marqueeTitle": "Festzeltlösungen in Zusammenarbeit mit VISAEM",
+    "marqueeBody": [
+      "Die Bereitstellung und der Aufbau von Festzelten sowie der dazugehörigen Ausstattung können in Zusammenarbeit mit VISAEM organisiert werden – einem zuverlässigen Partner, der auf professionelle Zeltkonstruktionen und Veranstaltungsausstattung spezialisiert ist. Dadurch gewährleisten wir eine hochwertige und sichere Umsetzung Ihrer Veranstaltung mit der Möglichkeit, die Räumlichkeiten individuell an die Wünsche und Bedürfnisse der Veranstalter anzupassen.",
+      "Ob Sie eine elegante Hochzeit unter freiem Himmel, eine große Familienfeier oder ein Firmenevent planen – House Lucia und Villa Luxury Ulika bieten Ihnen durch ihr gemeinsames Angebot und ihre Zusammenarbeit einen einzigartigen Rahmen für Veranstaltungen, die ein ganz besonderes Ambiente verdienen."
+    ],
+    "closing": "Eine harmonische Verbindung aus Natur, Eleganz und liebevoll gestalteten Details – für Veranstaltungen, die unvergesslich bleiben.",
+    "button": "Anfrage senden",
+    "imageAlt": [
+      "Weißes Festzelt mit gedeckten Tischen bei Tag",
+      "Runde Tische mit weißen Hussen neben einem Festzelt",
+      "Gedeckte Tische in einem weißen Festzelt",
+      "Weißes Festzelt bei Tag",
+      "Blauer Mercedes-Oldtimer vor dem gelben Haus"
     ]
   }
 }

@@ -365,37 +365,39 @@
     "next": "Dalje"
   },
   "Events": {
-    "title": "Naši paketi za nezaboravne proslave",
-    "subtitle": "Želite li svom događaju dodati poseban šarm i stvoriti uspomene koje će se pamtiti?\n\nPripremili smo tri pažljivo osmišljena paketa koji odgovaraju različitim željama i prigodama – od elegantnih i jednostavnih dekoracija, do jedinstvenih iskustava koja ostavljaju bez daha. U sklopu svakog paketa uključen je i **najam kuće**, čime osiguravamo savršenu lokaciju za vašu proslavu i stvaranje nezaboravnih trenutaka.",
-    "button": "Zatraži ponudu",
-    "package_title": "1 noć event",
-    "p4_title": "Veći eventi",
-    "p4_des": "U mogućnosti smo ponuditi najam kuće s pripadajućom lokacijom koja je idealna za organizaciju većih događanja. Na raspolaganju je dovoljno prostora za postavljanje šatora, što omogućava fleksibilnost u prilagodbi ambijenta različitim prigodama – od obiteljskih proslava do poslovnih evenata. Postavljanje šatora moguće je realizirati u suradnji s VISAEM, pouzdanim partnerom za profesionalne šatorske konstrukcije i prateću opremu, čime osiguravamo kvalitetnu i sigurnu izvedbu svakog događanja.",
-    "packages": [
-      {
-        "title": "OSNOVNI PAKET",
-        "details": [
-          "Za sve one koji cijene jednostavnost s daškom elegancije. Naša pažljivo izrađena dekorativna girlanda uljepšat će vaš prostor i stvoriti profinjenu atmosferu za svaku prigodu.",
-          "Idealno za: manje proslave, intimna okupljanja ili događaje gdje želite naglasiti ljepotu u detaljima."
-        ],
-        "price": "600€"
-      },
-      {
-        "title": "STANDARDNI PAKET",
-        "details": [
-          "Kombinacija elegancije i veselja! Osim girlande, u ovaj paket uključeni su i helij baloni koji prostoru daju razigranost i svečanu notu. Vaši gosti će osjetiti posebnu energiju, a cijela atmosfera bit će podignuta na višu razinu.",
-          "Idealno za: rođendane, krštenja, korporativne proslave i sve događaje gdje želite dodatnu dozu svečanosti."
-        ],
-        "price": "700€"
-      },
-      {
-        "title": "PREMIUM PAKET",
-        "details": [
-          "Naš najposebniji paket stvoren je za one koji žele više od dekoracije – žele iskustvo. Osim elegantnog uređenja prostora, u ponudu je uključena i ekskluzivna vožnja retro oldtimerom (do 1 sat), tijekom koje možete uživati i fotografirati se uz automobil.",
-          "Idealno za: obljetnice, proslave, posebna okupljanja i događaje koji zaslužuju nešto drugačije."
-        ],
-        "price": "900€"
-      }
+    "title": "Nezaboravne proslave",
+    "intro": [
+      "Želite li svojoj proslavi podariti poseban ugođaj i stvoriti uspomene koje će se dugo pamtiti?",
+      "House Lucia savršeno je mjesto za obilježavanje posebnih životnih trenutaka, u ugodnom ambijentu i elegantnom okruženju.",
+      "Prostor je idealan za organizaciju različitih svečanosti i okupljanja, kao što su:"
+    ],
+    "occasions": [
+      "rođendani i obljetnice",
+      "djevojačke i momačke večeri",
+      "krštenja, krizme i prve pričesti",
+      "korporativna druženja i proslave",
+      "privatna okupljanja i druge posebne prigode"
+    ],
+    "vintageTitle": "Poseban doživljaj uz retro oldtimer",
+    "vintageBody": "Kako bi vaša proslava bila još posebnija, u ponudu je uključena i ekskluzivna vožnja retro oldtimerom u trajanju do jednog sata. Uživajte u jedinstvenom iskustvu, zabilježite posebne trenutke fotografiranjem uz automobil i unesite dašak nostalgije i elegancije u svoju proslavu.",
+    "largerTitle": "Veći eventi u suradnji s Villa Luxury Ulika",
+    "largerBody": [
+      "Za organizaciju većih događanja House Lucia udružuje ponudu s Villa Luxury Ulika, stvarajući jedinstvenu lokaciju koja spaja rustikalni šarm i suvremenu eleganciju, povezane simbolikom masline – znakom ljubavi, mira i dugovječnosti.",
+      "Prostrano zeleno dvorište s drvoredom maslina pruža idealan ambijent za organizaciju većih obiteljskih proslava, vjenčanja na otvorenom, poslovnih evenata i drugih svečanih okupljanja. Prostor omogućuje postavljanje elegantnog šatora, čime se dodatno proširuju mogućnosti organizacije i prilagodbe ambijenta različitim prigodama."
+    ],
+    "marqueeTitle": "Organizacija šatora u suradnji s VISAEM",
+    "marqueeBody": [
+      "Postavljanje šatora i osiguravanje prateće opreme moguće je realizirati u suradnji s VISAEM, pouzdanim partnerom specijaliziranim za profesionalne šatorske konstrukcije i opremu. Na taj način osiguravamo kvalitetnu i sigurnu izvedbu događanja, uz mogućnost prilagodbe prostora željama i potrebama organizatora.",
+      "Bilo da planirate elegantno vjenčanje na otvorenom, veliku obiteljsku proslavu ili poslovni event, House Lucia i Villa Luxury Ulika, kroz zajedničku ponudu i suradnju, pružaju jedinstveno okruženje za događanja koja zaslužuju poseban ambijent."
+    ],
+    "closing": "Spoj prirode, elegancije i pažljivo osmišljenih detalja – za događanja koja ostaju u sjećanju.",
+    "button": "Pošalji upit",
+    "imageAlt": [
+      "Bijeli šator za događanja s postavljenim stolovima danju",
+      "Okrugli stolovi s bijelim presvlakama uz šator",
+      "Postavljeni stolovi unutar bijelog šatora",
+      "Bijeli šator za događanja danju",
+      "Plavi Mercedes oldtimer ispred žute kuće"
     ]
   }
 }

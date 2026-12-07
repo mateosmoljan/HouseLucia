@@ -358,37 +358,39 @@
     "next": "Next"
   },
   "Events": {
-    "title": "Our Packages for Unforgettable Celebrations",
-    "subtitle": "Would you like to add a special charm to your event and create memories that will last a lifetime?\n\n We have prepared three carefully designed packages to suit different wishes and occasions – from elegant and simple decorations to unique experiences that take your breath away. Each package also includes **the rental of the house**, providing the perfect location for your celebration and the creation of unforgettable moments.",
-    "button": "Request a Quote",
-    "package_title": "1 Night Event",
-    "p4_title": "Bigger events",
-    "p4_des": "Turn your special occasion into an unforgettable experience! Our house with its spacious location is the perfect setting for hosting larger events in a unique atmosphere. With plenty of room for tents, we can create a tailor-made venue for weddings, family celebrations, or corporate gatherings. In collaboration with our trusted partner VISAEM, we provide elegant and professional tent solutions, ensuring every detail is taken care of for a flawless and memorable event.",
-    "packages": [
-      {
-        "title": "BASIC PACKAGE",
-        "details": [
-          "Perfect for those who appreciate simplicity with a touch of elegance. Our carefully crafted decorative garland will enhance your space and create a refined atmosphere for any occasion.",
-          "Ideal for: smaller celebrations, intimate gatherings, or events where you want to highlight beauty in details."
-        ],
-        "price": "600€"
-      },
-      {
-        "title": "STANDARD PACKAGE",
-        "details": [
-          "A combination of elegance and joy! In addition to the garland, this package includes helium balloons that bring playfulness and a festive touch to the atmosphere. Your guests will feel the positive energy, and the entire event will be lifted to the next level.",
-          "Ideal for: birthdays, christenings, corporate events, and all occasions where you want an extra festive flair."
-        ],
-        "price": "700€"
-      },
-      {
-        "title": "PREMIUM PACKAGE",
-        "details": [
-          "Our most exclusive package, created for those who want more than just decoration – they want an experience. Along with elegant decoration, this offer includes an exclusive retro oldtimer ride (up to 1 hour), during which you can enjoy and take photos with the car.",
-          "Ideal for: anniversaries, celebrations, special gatherings, and events that deserve something truly different."
-        ],
-        "price": "900€"
-      }
+    "title": "Unforgettable Celebrations",
+    "intro": [
+      "Would you like to give your celebration a special touch and create memories that will last a lifetime?",
+      "House Lucia is the perfect place to celebrate life's special moments in a welcoming atmosphere and elegant surroundings.",
+      "Our venue is ideal for hosting a variety of celebrations and gatherings, including:"
+    ],
+    "occasions": [
+      "Birthdays and anniversaries",
+      "Hen and stag parties",
+      "Christenings, confirmations and first communions",
+      "Corporate gatherings and celebrations",
+      "Private gatherings and other special occasions"
+    ],
+    "vintageTitle": "A Unique Experience with a Classic Vintage Car",
+    "vintageBody": "To make your celebration even more special, our offer includes an exclusive vintage car ride lasting up to one hour. Enjoy a unique experience, capture memorable moments with a photoshoot alongside the classic car, and bring a touch of nostalgia and timeless elegance to your celebration.",
+    "largerTitle": "Larger Events in Partnership with Villa Luxury Ulika",
+    "largerBody": [
+      "For larger events, House Lucia joins forces with Villa Luxury Ulika to create a unique venue that combines rustic charm with contemporary elegance, united by the symbolism of the olive tree – an emblem of love, peace and longevity.",
+      "The spacious green grounds, featuring an avenue of olive trees, provide the perfect setting for larger family celebrations, outdoor weddings, corporate events and other special gatherings. The grounds also accommodate an elegant event marquee, offering greater flexibility in planning and tailoring the setting to suit different occasions."
+    ],
+    "marqueeTitle": "Event Marquee Solutions in Partnership with VISAEM",
+    "marqueeBody": [
+      "Marquee installation and accompanying equipment can be arranged in collaboration with VISAEM, a trusted partner specialising in professional marquee structures and event equipment. This partnership ensures high-quality and safe event setups, with the flexibility to customise the space according to the organisers' wishes and requirements.",
+      "Whether you are planning an elegant outdoor wedding, a large family celebration or a corporate event, House Lucia and Villa Luxury Ulika, through their combined offering and partnership, provide a unique setting for occasions that deserve an exceptional atmosphere."
+    ],
+    "closing": "A blend of nature, elegance and thoughtfully curated details – for events that leave a lasting impression.",
+    "button": "Send Inquiry",
+    "imageAlt": [
+      "White event marquee set with tables by day",
+      "Round tables with white covers beside an event marquee",
+      "Tables set inside a white event marquee",
+      "White event marquee by day",
+      "Blue Mercedes vintage car in front of the yellow house"
     ]
   }
 }
