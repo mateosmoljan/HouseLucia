@@ -7,19 +7,17 @@ import React, { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
 
-import marqueeDay from "@/public/assets/images/white_tent.jpg";
-import roundTable from "@/public/assets/images/round_tables.jpg";
-import tablesInside from "@/public/assets/images/long_tables.jpg";
-import oldtimerHouse from "@/public/assets/images/oldTimer_House.jpg";
+import marqueeDay from "@/public/assets/images/events/marquee-day.webp";
+import roundTable from "@/public/assets/images/events/round-table.webp";
+import tablesInside from "@/public/assets/images/events/tables-inside.webp";
+import marqueeNight from "@/public/assets/images/events/marquee-night.webp";
+import oldtimerHouse from "@/public/assets/images/events/oldtimer.webp";
 
-// Five slots, in the order of the photos the owner will send.
-// Current files are the existing event pictures until those arrive.
 const eventImageSlots: { slot: string; src: StaticImageData }[] = [
   { slot: "marquee-day", src: marqueeDay },
   { slot: "round-table", src: roundTable },
   { slot: "tables-lights", src: tablesInside },
-  // No night photo on the site yet, so this slot reuses the daytime marquee.
-  { slot: "marquee-night", src: marqueeDay },
+  { slot: "marquee-night", src: marqueeNight },
   { slot: "oldtimer", src: oldtimerHouse },
 ];
 

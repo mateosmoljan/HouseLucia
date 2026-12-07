@@ -24,6 +24,18 @@ const paths: Record<SeoPage, string> = {
 
 export const ogImagePath = "/assets/images/i/42.jpg";
 
+const eventsOgImage = {
+  path: "/assets/images/events/marquee-day.webp",
+  width: 1086,
+  height: 1448,
+  alt: {
+    en: "Yellow House Lucia with a clear event marquee in the courtyard by day",
+    de: "Gelbes Haus House Lucia mit einem klaren Festzelt im Hof bei Tag",
+    hr: "Žuta kuća House Lucia s prozirnim šatorom u dvorištu danju",
+    it: "Casa gialla House Lucia con una tensostruttura trasparente nel cortile di giorno",
+  },
+} as const;
+
 const ogLocale: Record<Locale, string> = {
   en: "en_US",
   de: "de_DE",
@@ -456,7 +468,22 @@ export function pageMetadata(locale: string, page: SeoPage): Metadata {
   const languages: Record<string, string> = {};
   for (const item of locales) languages[item] = pageUrl(item, page);
   languages["x-default"] = pageUrl("en", page);
-  const image = `${siteUrl}${ogImagePath}`;
+  const image =
+    page === "events"
+      ? `${siteUrl}${eventsOgImage.path}`
+      : `${siteUrl}${ogImagePath}`;
+  const imageMeta =
+    page === "events"
+      ? {
+          width: eventsOgImage.width,
+          height: eventsOgImage.height,
+          alt: eventsOgImage.alt[lang],
+        }
+      : {
+          width: 1440,
+          height: 958,
+          alt: "House Lucia, holiday villa with pool in Vodnjan, Istria",
+        };
 
   return {
     title,
@@ -472,9 +499,9 @@ export function pageMetadata(locale: string, page: SeoPage): Metadata {
       images: [
         {
           url: image,
-          width: 1440,
-          height: 958,
-          alt: "House Lucia, holiday villa with pool in Vodnjan, Istria",
+          width: imageMeta.width,
+          height: imageMeta.height,
+          alt: imageMeta.alt,
         },
       ],
     },
