@@ -1,9 +1,12 @@
 "use client";
 import { useEffect, useState } from "react";
 import { RiFullscreenFill, RiFullscreenExitFill } from "react-icons/ri";
+import { useLocale } from "next-intl";
+import { lightboxLabels } from "@/lib/lightboxLabels";
 
 const FullscreenButton = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
+  const labels = lightboxLabels(useLocale());
 
   const handleFullscreen = () => {
     const fullscreenElement = document.documentElement;
@@ -33,7 +36,12 @@ const FullscreenButton = () => {
 
   return (
     <div className="flex items-center">
-      <button onClick={handleFullscreen} className="  p-2">
+      <button
+        type="button"
+        onClick={handleFullscreen}
+        aria-label={labels.fullscreen}
+        className="  p-2"
+      >
         {isFullscreen ? (
           <RiFullscreenExitFill className=" text-2xl text-dark_blue_black" />
         ) : (

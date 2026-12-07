@@ -1,14 +1,18 @@
-import { FaArrowLeftLong } from "react-icons/fa6";
+"use client";
+
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { IoIosArrowRoundBack } from "react-icons/io";
+import { useLocale } from "next-intl";
+import { lightboxLabels } from "@/lib/lightboxLabels";
 
 export function NextArrow(props: any) {
-  const { className, style, onClick } = props;
+  const { onClick } = props;
+  const labels = lightboxLabels(useLocale());
   return (
     <>
       <button
         type="button"
-        aria-label="Next photo"
+        aria-label={labels.next}
         className="h-full block absolute right-0 top-0 text-4xl z-10"
         onClick={onClick}
       >
@@ -24,12 +28,13 @@ export function NextArrow(props: any) {
 }
 
 export function PrevArrow(props: any) {
-  const { className, style, onClick } = props;
+  const { onClick } = props;
+  const labels = lightboxLabels(useLocale());
   return (
     <>
       <button
         type="button"
-        aria-label="Previous photo"
+        aria-label={labels.previous}
         className="h-full absolute block top-0 text-4xl left-0 z-40"
         onClick={onClick}
       >
