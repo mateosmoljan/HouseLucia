@@ -3,40 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { toast } from "sonner";
 import { contentLocales, getAtPath, isPlainObject, setAtPath, type ContentLocale } from "@/lib/cms/bundled";
+import { fieldCopy, groupTitle } from "@/lib/cms/field-labels";
 import { seoKeyByPage, textPages } from "@/lib/cms/sections";
 import { useAdminDirty } from "@/components/admin/AdminShell";
 
 type Bundle = Record<ContentLocale, Record<string, unknown>>;
-
-const labels: Record<string, string> = {
-  title: "Naslov",
-  description: "Opis",
-  crumb: "Naziv u putanji",
-  heading: "Naslov",
-  question: "Pitanje",
-  answer: "Odgovor",
-  des: "Tekst",
-  subtitle: "Podnaslov",
-  button: "Gumb",
-  name: "Ime",
-  email: "E-mail",
-  phone: "Telefon",
-  message: "Poruka",
-  period: "Razdoblje",
-  price: "Cijena",
-  persons: "Osobe",
-  stay: "Minimalni boravak",
-  skip: "Preskoči na sadržaj",
-  home: "Početna",
-  label: "Natpis",
-  href: "Poveznica",
-};
-
-function fieldLabel(path: string[]) {
-  const key = path[path.length - 1] || "";
-  if (labels[key]) return labels[key];
-  return key.replace(/_/g, " ").replace(/([a-zA-Z])(\d+)/g, "$1 $2");
-}
 
 function leaves(value: unknown, path: string[], output: string[][]) {
   if (typeof value === "string" || typeof value === "number") {
@@ -199,44 +170,45 @@ export default function TextEditor() {
           className="min-w-[12rem] flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm"
         />
       </div>
-      <div className="hidden grid-cols-[160px_1fr_1fr_1fr_1fr] gap-2 px-4 text-xs font-semibold uppercase tracking-wide text-zinc-500 lg:grid">
-        <span>Polje</span>
-        {contentLocales.map((locale) => (
-          <span key={locale}>{locale}</span>
-        ))}
-      </div>
       {groups.map((group) => (
         <details key={group.key} open className="rounded-2xl border border-zinc-200 bg-white">
-          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold">{group.key}</summary>
+          <summary className="cursor-pointer px-4 py-3 text-sm font-semibold">{groupTitle(group.key)}</summary>
           <div className="divide-y divide-zinc-100 px-4 pb-3">
             {group.paths
               .filter((path) => {
                 if (!query.trim()) return true;
                 const needle = query.toLowerCase();
-                const joined = path.join(" ").toLowerCase();
+                const copy = fieldCopy(path);
                 return contentLocales.some((locale) => {
                   const value = String(getAtPath(locales[locale], path) ?? "").toLowerCase();
-                  return joined.includes(needle) || value.includes(needle);
+                  return copy.label.toLowerCase().includes(needle) || value.includes(needle);
                 });
               })
               .map((path) => {
                 const sample = getAtPath(locales.hr, path);
                 const numeric = typeof sample === "number";
                 const long = String(sample ?? "").length > 90;
+                const copy = fieldCopy(path);
                 return (
-                  <div key={path.join(".")} className="grid gap-2 py-3 lg:grid-cols-[160px_1fr_1fr_1fr_1fr]">
-                    <p className="text-xs font-medium text-zinc-500 lg:pt-2">{fieldLabel(path)}</p>
-                    {contentLocales.map((locale) => (
-                      <textarea
-                        key={locale}
-                        value={String(getAtPath(locales[locale], path) ?? "")}
-                        rows={long ? 4 : 2}
-                        onChange={(event) => update(locale, path, event.target.value, numeric)}
-                        className={`w-full rounded-lg border border-zinc-200 px-2 py-1.5 text-sm ${
-                          locale === lang ? "block" : "hidden lg:block"
-                        }`}
-                      />
-                    ))}
+                  <div key={path.join(".")} className="py-4">
+                    <p className="text-sm font-medium text-zinc-900">{copy.label}</p>
+                    {copy.hint && <p className="mt-0.5 text-xs text-zinc-500">{copy.hint}</p>}
+                    <p className="mt-0.5 font-mono text-[10px] text-zinc-400">{path.join(".")}</p>
+                    <div className="mt-2 grid gap-2 lg:grid-cols-4">
+                      {contentLocales.map((locale) => (
+                        <label key={locale} className={locale === lang ? "block" : "hidden lg:block"}>
+                          <span className="mb-1 block text-[11px] font-semibold uppercase tracking-wide text-zinc-400">
+                            {locale}
+                          </span>
+                          <textarea
+                            value={String(getAtPath(locales[locale], path) ?? "")}
+                            rows={long ? 4 : 2}
+                            onChange={(event) => update(locale, path, event.target.value, numeric)}
+                            className="w-full rounded-lg border border-zinc-200 px-2 py-1.5 text-sm"
+                          />
+                        </label>
+                      ))}
+                    </div>
                   </div>
                 );
               })}

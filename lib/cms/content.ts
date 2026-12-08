@@ -16,6 +16,28 @@ import {
 import { lightboxLabelCopy } from "@/lib/lightboxLabels";
 import { staticFaqCopy, staticPageCopy, staticUiCopy } from "@/lib/seo";
 
+const titleKeyMoves: Record<string, string> = {
+  Villa_Panorama: "house_page_title",
+  Villa_Map_Location: "map_heading",
+  Availability_Appointments_sub: "calendar_subtitle",
+  homepage_title: "home_heading",
+};
+
+/** Keep values edited under old keys after those keys were renamed. */
+export function migrateStoredMessages(stored: Record<string, unknown>) {
+  const titles = stored.Titles;
+  if (!titles || typeof titles !== "object" || Array.isArray(titles)) return stored;
+  const current = titles as Record<string, unknown>;
+  if (!Object.keys(titleKeyMoves).some((key) => key in current)) return stored;
+  const next = { ...current };
+  for (const [from, to] of Object.entries(titleKeyMoves)) {
+    if (!(from in next)) continue;
+    if (next[to] === undefined) next[to] = next[from];
+    delete next[from];
+  }
+  return { ...stored, Titles: next };
+}
+
 export type LiveMessages = ReturnType<typeof assembleBase>;
 
 export function assembleBase(locale: string) {
@@ -50,7 +72,7 @@ export const loadLocaleContent = cache(async (locale: string): Promise<LiveMessa
   try {
     const stored = await readStoredMessages(lang);
     if (!stored || typeof stored !== "object") return base;
-    return deepMerge(base, stored);
+    return deepMerge(base, migrateStoredMessages(stored));
   } catch (error) {
     console.error("[cms] text fallback for", lang);
     return base;

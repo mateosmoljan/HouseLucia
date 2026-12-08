@@ -42,10 +42,10 @@ export default function SettingsPanel() {
   }
 
   const rows = [
-    ["HOST_PASSWORD_HASH", status?.passwordHash ? "Postavljeno" : "Nedostaje"],
-    ["SESSION_SECRET", status?.sessionSecret ? "Postavljeno" : "Nedostaje"],
-    ["DATABASE_URL", status?.database ? "Postavljeno" : "Nedostaje"],
-    ["BLOB_READ_WRITE_TOKEN", status?.blob ? "Postavljeno" : "Nedostaje"],
+    ["Lozinka domaćina", "HOST_PASSWORD_HASH", status?.passwordHash ? "Postavljeno" : "Nedostaje"],
+    ["Tajna sesije", "SESSION_SECRET", status?.sessionSecret ? "Postavljeno" : "Nedostaje"],
+    ["Baza podataka", "DATABASE_URL", status?.database ? "Postavljeno" : "Nedostaje"],
+    ["Spremište fotografija", "BLOB_READ_WRITE_TOKEN", status?.blob ? "Postavljeno" : "Nedostaje"],
   ];
 
   return (
@@ -53,13 +53,16 @@ export default function SettingsPanel() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Postavke</h1>
         <p className="mt-1 text-sm text-zinc-500">
-          Lozinka se ne mijenja ovdje. Nova lozinka ide u HOST_PASSWORD_HASH na Vercelu.
+          Lozinka se ne mijenja ovdje. Nova lozinka ide u varijablu lozinke na Vercelu.
         </p>
       </div>
       <div className="rounded-2xl border border-zinc-200 bg-white">
-        {rows.map(([name, value]) => (
+        {rows.map(([label, name, value]) => (
           <div key={name} className="flex items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3 last:border-0">
-            <code className="text-sm">{name}</code>
+            <div>
+              <p className="text-sm font-medium">{label}</p>
+              <p className="font-mono text-[10px] text-zinc-400">{name}</p>
+            </div>
             <span className="text-sm text-zinc-600">{value}</span>
           </div>
         ))}

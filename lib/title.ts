@@ -7,7 +7,7 @@ type TitleData = {
   title5?: string;
   subtitle2?: string;
   button?: string;
-  homepage_title?: string;
+  homeHeading?: string;
 };
 
 type DataObject = {
@@ -29,7 +29,7 @@ const createTitle = (
   title5?: string,
   subtitle2?: string,
   button?: string,
-  homepage_title?: string
+  homeHeading?: string
 ): TitleData => {
   return {
     title,
@@ -40,7 +40,7 @@ const createTitle = (
     title5,
     subtitle2,
     button,
-    homepage_title,
+    homeHeading,
   };
 };
 
@@ -48,15 +48,15 @@ const createTitle = (
 export const TitleDataEn: DataObject = {
   data: [
     createTitle(
-      enData.Titles.Villa_Panorama,
-      enData.Titles.Villa_Map_Location,
+      enData.Titles.house_page_title,
+      enData.Titles.map_heading,
       enData.Titles.Availability_Calendar,
       enData.Titles.Price_list,
-      enData.Titles.Availability_Appointments_sub,
+      enData.Titles.calendar_subtitle,
       enData.Titles.Surrondings,
       enData.Titles.Surrondings_sub,
       enData.Buttons.Show_Gallery,
-      enData.Titles.homepage_title
+      enData.Titles.home_heading
     ),
   ],
 };
@@ -65,15 +65,15 @@ export const TitleDataEn: DataObject = {
 export const TitleDataDE: DataObject = {
   data: [
     createTitle(
-      deData.Titles.Villa_Panorama,
-      deData.Titles.Villa_Map_Location,
+      deData.Titles.house_page_title,
+      deData.Titles.map_heading,
       deData.Titles.Availability_Calendar,
       deData.Titles.Price_list,
-      deData.Titles.Availability_Appointments_sub,
+      deData.Titles.calendar_subtitle,
       deData.Titles.Surrondings,
       deData.Titles.Surrondings_sub,
       deData.Buttons.Show_Gallery,
-      deData.Titles.homepage_title
+      deData.Titles.home_heading
     ),
   ],
 };
@@ -81,15 +81,15 @@ export const TitleDataDE: DataObject = {
 export const TitleDataHR: DataObject = {
   data: [
     createTitle(
-      hrData.Titles.Villa_Panorama,
-      hrData.Titles.Villa_Map_Location,
+      hrData.Titles.house_page_title,
+      hrData.Titles.map_heading,
       hrData.Titles.Availability_Calendar,
       hrData.Titles.Price_list,
-      hrData.Titles.Availability_Appointments_sub,
+      hrData.Titles.calendar_subtitle,
       hrData.Titles.Surrondings,
       hrData.Titles.Surrondings_sub,
       hrData.Buttons.Show_Gallery,
-      hrData.Titles.homepage_title
+      hrData.Titles.home_heading
     ),
   ],
 };
@@ -97,15 +97,15 @@ export const TitleDataHR: DataObject = {
 export const TitleDataIT: DataObject = {
   data: [
     createTitle(
-      itData.Titles.Villa_Panorama,
-      itData.Titles.Villa_Map_Location,
+      itData.Titles.house_page_title,
+      itData.Titles.map_heading,
       itData.Titles.Availability_Calendar,
       itData.Titles.Price_list,
-      itData.Titles.Availability_Appointments_sub,
+      itData.Titles.calendar_subtitle,
       itData.Titles.Surrondings,
       itData.Titles.Surrondings_sub,
       itData.Buttons.Show_Gallery,
-      itData.Titles.homepage_title
+      itData.Titles.home_heading
     ),
   ],
 };
@@ -127,15 +127,15 @@ export const getTitleData = (language: string, source?: SiteMessages): DataObjec
   return {
     data: [
       createTitle(
-        live.Titles.Villa_Panorama,
-        live.Titles.Villa_Map_Location,
+        live.Titles.house_page_title,
+        live.Titles.map_heading,
         live.Titles.Availability_Calendar,
         live.Titles.Price_list,
-        live.Titles.Availability_Appointments_sub,
+        live.Titles.calendar_subtitle,
         live.Titles.Surrondings,
         live.Titles.Surrondings_sub,
         live.Buttons.Show_Gallery,
-        live.Titles.homepage_title
+        live.Titles.home_heading
       ),
     ],
   };

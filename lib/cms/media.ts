@@ -10,33 +10,33 @@ import { galleryAltCopy } from "@/lib/galleryPage";
 export const mediaCollections = [
   {
     id: "home-strip",
-    label: "Naslovna traka",
+    label: "Početna · traka fotografija",
     description: "Četiri velike fotografije na vrhu početne stranice.",
     href: "/hr",
   },
   {
     id: "villa",
-    label: "Galerija vile",
+    label: "Kuća · galerija",
     description:
-      "Fotografije na stranici vile. Ista zbirka puni karticu kuće i pregled na početnoj.",
+      "Fotografije na stranici kuće. Ista zbirka puni karticu kuće i pregled na početnoj.",
     href: "/hr/house-lucia",
   },
   {
     id: "house",
-    label: "Fotogalerija House Lucia",
+    label: "Galerija · mreža kuće",
     description: "Mreža House Lucia na stranici fotogalerije.",
     href: "/hr/photogallery",
   },
   {
     id: "vodnjan",
-    label: "Fotogalerija Vodnjan",
+    label: "Galerija · mreža Vodnjana",
     description:
-      "Mreža Vodnjana. Iste se fotografije koriste u turističkom vodiču i okolici.",
+      "Mreža Vodnjana. Iste se fotografije koriste u turističkom vodiču i na stranici lokacije.",
     href: "/hr/photogallery",
   },
   {
     id: "events",
-    label: "Događaji",
+    label: "Događaji · fotografije",
     description: "Fotografije na stranici događaja.",
     href: "/hr/events",
   },

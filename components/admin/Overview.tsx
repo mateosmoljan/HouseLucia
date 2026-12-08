@@ -13,10 +13,10 @@ type Status = {
 
 const pages = [
   ["Početna", "/hr"],
-  ["Vila", "/hr/house-lucia"],
-  ["Cjenik", "/hr/pricelist"],
+  ["Kuća", "/hr/house-lucia"],
+  ["Cijene", "/hr/pricelist"],
   ["Galerija", "/hr/photogallery"],
-  ["Okolica", "/hr/surroundings"],
+  ["Lokacija", "/hr/surroundings"],
   ["Događaji", "/hr/events"],
   ["Kontakt", "/hr/contact"],
 ];

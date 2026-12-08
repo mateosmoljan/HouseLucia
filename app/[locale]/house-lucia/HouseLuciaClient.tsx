@@ -20,7 +20,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import Markdown from "react-markdown";
 
-function VillaPanorama() {
+function HousePage() {
   const [showFeatures, setShowFeatures] = useState<boolean>(false);
   const localeActive = useLocale();
   const messages = useSiteMessages();
@@ -179,4 +179,4 @@ function VillaPanorama() {
   );
 }
 
-export default VillaPanorama;
+export default HousePage;

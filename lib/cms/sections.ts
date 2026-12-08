@@ -19,28 +19,28 @@ export const textPages = [
   },
   {
     id: "villa",
-    label: "Vila",
+    label: "Kuća",
     href: "/hr/house-lucia",
     keys: ["Villa_Description", "Villa_Features", "Categorization", "CategorizationValues", "Villa_BookStay"],
-  },
-  {
-    id: "prices",
-    label: "Cjenik",
-    href: "/hr/pricelist",
-    keys: ["Pricelist", "PriceTable", "PriceRows", "Payment_conditions", "How_Reserve"],
-    note: "Tablica s razdobljima trenutno nije vidljiva na javnoj stranici. Natpisi i cijena od 190 € jesu.",
   },
   {
     id: "gallery",
     label: "Galerija",
     href: "/hr/photogallery",
-    keys: ["Lightbox"],
+    keys: ["Lightbox", "Buttons"],
+  },
+  {
+    id: "prices",
+    label: "Cijene",
+    href: "/hr/pricelist",
+    keys: ["Pricelist", "PriceTable", "PriceRows", "Payment_conditions", "How_Reserve"],
+    note: "Tablica s razdobljima trenutno nije vidljiva na javnoj stranici. Natpisi i cijena od 190 € jesu.",
   },
   {
     id: "surroundings",
-    label: "Okolica",
+    label: "Lokacija",
     href: "/hr/surroundings",
-    keys: ["Environs"],
+    keys: ["Environs", "Map_Location"],
   },
   {
     id: "events",
@@ -56,14 +56,14 @@ export const textPages = [
   },
   {
     id: "chrome",
-    label: "Navigacija i podnožje",
+    label: "Podnožje",
     href: "/hr",
-    keys: ["Navigation", "Footer", "Buttons", "Calendar"],
+    keys: ["Navigation", "Footer", "Calendar", "Availability_Calendar"],
   },
   {
     id: "labels",
     label: "Natpisi",
-    href: "/hr/contact",
+    href: "/hr",
     keys: ["Fixed"],
   },
   {

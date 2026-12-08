@@ -1,14 +1,14 @@
 {
   "Titles": {
-    "homepage_title": "House Lucia — villa with pool in Vodnjan",
-    "Villa_Panorama": "Holiday Home Lucia",
-    "Villa_Map_Location": "Location on the map",
     "Availability_Calendar": "Availability Calendar",
-    "Availability_Appointments_sub": "AVAILABLE APPOINTMENTS",
     "Price_list": "Price list House Lucia",
     "Photogallery": "Photogallery House Lucia, Istria",
     "Surrondings": "Vodnjan and surroundings",
-    "Surrondings_sub": "VODNJAN & ISTRIA"
+    "Surrondings_sub": "VODNJAN & ISTRIA",
+    "house_page_title": "Holiday Home Lucia",
+    "map_heading": "Location on the map",
+    "calendar_subtitle": "AVAILABLE APPOINTMENTS",
+    "home_heading": "House Lucia — villa with pool in Vodnjan"
   },
   "Buttons": {
     "Show_Gallery": "Show Gallery"

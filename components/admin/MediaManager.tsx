@@ -62,7 +62,13 @@ function SortableCard({
       <div className="mt-3 space-y-2">
         {contentLocales.map((locale) => (
           <label key={locale} className="block text-xs text-zinc-500">
-            Alt {locale.toUpperCase()}
+            {locale === "hr"
+              ? "Opis fotografije · hrvatski"
+              : locale === "en"
+                ? "Opis fotografije · engleski"
+                : locale === "it"
+                  ? "Opis fotografije · talijanski"
+                  : "Opis fotografije · njemački"}
             <input
               value={item.alt[locale] || ""}
               onChange={(event) => onAlt(locale, event.target.value)}

@@ -1,14 +1,14 @@
 {
   "Titles": {
-    "homepage_title": "House Lucia — vila s bazenom u Vodnjanu",
-    "Villa_Panorama": "Holiday Home Lucia",
-    "Villa_Map_Location": "Lokacija na karti",
     "Availability_Calendar": "Kalendar dostupnosti",
-    "Availability_Appointments_sub": "DOSTUPNI TERMINI",
     "Price_list": "Cjenik House Lucia",
     "Photogallery": "Fotogalerija House Lucia, Istra",
     "Surrondings": "Vodnjan i okolica",
-    "Surrondings_sub": "VODNJAN & ISTRA"
+    "Surrondings_sub": "VODNJAN & ISTRA",
+    "house_page_title": "Holiday Home Lucia",
+    "map_heading": "Lokacija na karti",
+    "calendar_subtitle": "DOSTUPNI TERMINI",
+    "home_heading": "House Lucia — vila s bazenom u Vodnjanu"
   },
   "Buttons": {
     "Show_Gallery": "Pokaži galeriju"

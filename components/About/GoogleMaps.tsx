@@ -33,7 +33,7 @@ function GoogleMaps({ onClose }: GoogleMapsProps) {
         className="container px-3 flex flex-col h-[75%] bg-white rounded-md transitionMap"
       >
         <div className="flex justify-between py-3">
-          <h2 className="font-bold text-xl">{t("Villa_Map_Location")}</h2>
+          <h2 className="font-bold text-xl">{t("map_heading")}</h2>
           <button onClick={onClose} className="text-xl" aria-label="Close map">
             <RxCross2 />
           </button>
