@@ -49,31 +49,33 @@ function ShowcaseGallery2() {
             setOpenIndexShowcaseGallery2Context,
           }}
         >
-          <div className="w-full flex flex-col sm:flex-row gap-3 sm:h-96 ">
+          <div className="flex w-full flex-col gap-3 overflow-hidden sm:h-96 sm:flex-row">
             {TouristImageData.length > 0 && (
-              <div className=" rounded-md sm:w-1/2 w-full">
+              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md sm:aspect-auto sm:h-full sm:w-1/2">
                 <Image
                   src={TouristImageData[0].src}
                   alt={TouristImageData[0].alt}
+                  fill
                   sizes="(max-width: 640px) 100vw, 50vw"
                   placeholder="blur"
-                  className="cursor-pointer object-cover rounded-md block w-full h-full hover:opacity-90"
+                  className="cursor-pointer object-cover hover:opacity-90"
                   onClick={() => handleImageClick(0)}
                 />
               </div>
             )}
-            <div className="grid grid-cols-2 sm:w-1/2 w-full gap-3">
+            <div className="grid w-full grid-cols-2 gap-3 sm:h-full sm:min-h-0 sm:w-1/2">
               {TouristImageData.slice(1, 5).map((image, index) => (
                 <div
                   key={index}
-                  className="w-full h-full rounded-md flex relative"
+                  className="relative aspect-[3/2] min-h-0 w-full overflow-hidden rounded-md sm:aspect-auto sm:h-full"
                 >
                   <Image
                     src={image.src}
                     alt={image.alt}
+                    fill
                     sizes="(max-width: 640px) 50vw, 25vw"
                     placeholder="blur"
-                    className="relative cursor-pointer object-cover h-full rounded-md block w-full hover:opacity-90"
+                    className="cursor-pointer object-cover hover:opacity-90"
                     onClick={() => handleImageClick(index + 1)}
                   />
                   {index === 3 && (

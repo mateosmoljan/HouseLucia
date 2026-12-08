@@ -65,17 +65,18 @@ export default function PropertyGallery() {
             >
               {PropertyGalleryLib.images.map((image, index) => (
                 <SwiperSlide key={index}>
-                  <div className="flex items-center justify-center w-full h-full cursor-pointer">
+                  <div
+                    className="relative w-full cursor-pointer overflow-hidden rounded-md aspect-[748/470]"
+                    onClick={() => handleImageClick(index)}
+                  >
                     <Image
                       src={image.src}
                       alt={image.alt}
-                      width={748}
-                      height={470}
+                      fill
                       sizes="(max-width: 1024px) 100vw, 66vw"
                       priority={index === 0}
                       placeholder="blur"
-                      className="object-cover block rounded-md max-w-full aspect-[748/470]"
-                      onClick={() => handleImageClick(index)}
+                      className="object-cover"
                     />
                   </div>
                 </SwiperSlide>
