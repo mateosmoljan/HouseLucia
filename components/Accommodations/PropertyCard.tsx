@@ -24,15 +24,14 @@ function PropertyCard() {
       >
         {PropertyGalleryLib.images.map((image, index) => (
           <SwiperSlide key={index}>
-            <div className="flex relative items-center justify-center h-full w-full">
+            <div className="relative h-60 w-full overflow-hidden">
               <Image
                 src={image.src}
                 alt={image.alt}
-                width={559}
-                height={240}
+                fill
                 sizes="(max-width: 768px) 100vw, 50vw"
                 placeholder="blur"
-                className="object-cover block rounded-t-md h-60 w-full"
+                className="object-cover"
               />
             </div>
           </SwiperSlide>

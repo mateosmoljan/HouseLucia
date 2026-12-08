@@ -26,7 +26,7 @@ function PhotogalleriesImages({ handleImageClick }: Props) {
       {PropertyGalleryLib.images.slice(0, 8).map((image, index) => (
         <motion.div
           key={index}
-          className="w-full h-full rounded-md"
+          className="relative aspect-[3/2] w-full overflow-hidden rounded-md"
           variants={fadeIn}
           initial="initial"
           whileInView="animate"
@@ -36,11 +36,10 @@ function PhotogalleriesImages({ handleImageClick }: Props) {
           <Image
             src={image.src}
             alt={image.alt}
-            width={546}
-            height={364}
+            fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             placeholder="blur"
-            className="overflow-hidden cursor-pointer object-cover rounded-md block w-full h-full hover:opacity-90"
+            className="cursor-pointer object-cover hover:opacity-90"
             onClick={() => handleImageClick(index)}
           />
         </motion.div>
