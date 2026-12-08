@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getMessages } from "next-intl/server";
 
 export const siteUrl = "https://www.houselucia.hr";
 export const locales = ["en", "de", "hr", "it"] as const;
@@ -461,9 +462,19 @@ export function pageUrl(locale: string, page: SeoPage) {
   return `${siteUrl}/${normalizeLocale(locale)}${paths[page]}`;
 }
 
-export function pageMetadata(locale: string, page: SeoPage): Metadata {
+export async function pageMetadata(locale: string, page: SeoPage): Promise<Metadata> {
   const lang = normalizeLocale(locale);
-  const { title, description } = copy[lang][page];
+  let { title, description } = copy[lang][page];
+  try {
+    const messages = (await getMessages()) as {
+      Seo?: Record<string, { title?: string; description?: string }>;
+    };
+    const seo = messages?.Seo?.[page];
+    if (seo?.title) title = seo.title;
+    if (seo?.description) description = seo.description;
+  } catch {
+    // Static copy stays in place when the CMS or the request context is unavailable.
+  }
   const canonical = pageUrl(lang, page);
   const languages: Record<string, string> = {};
   for (const item of locales) languages[item] = pageUrl(item, page);
@@ -524,6 +535,18 @@ export function getFaq(locale: string) {
 
 export function crumbLabel(locale: string, page: SeoPage) {
   return copy[normalizeLocale(locale)][page].crumb;
+}
+
+export function staticPageCopy(locale: string) {
+  return copy[normalizeLocale(locale)];
+}
+
+export function staticFaqCopy(locale: string) {
+  return faqCopy[normalizeLocale(locale)];
+}
+
+export function staticUiCopy(locale: string) {
+  return uiCopy[normalizeLocale(locale)];
 }
 
 const amenities = [
@@ -589,7 +612,11 @@ export function lodgingJsonLd() {
   };
 }
 
-export function breadcrumbJsonLd(locale: string, page: SeoPage) {
+export function breadcrumbJsonLd(
+  locale: string,
+  page: SeoPage,
+  names?: { home?: string; current?: string }
+) {
   const lang = normalizeLocale(locale);
   return {
     "@context": "https://schema.org",
@@ -598,13 +625,13 @@ export function breadcrumbJsonLd(locale: string, page: SeoPage) {
       {
         "@type": "ListItem",
         position: 1,
-        name: uiCopy[lang].home,
+        name: names?.home || uiCopy[lang].home,
         item: pageUrl(lang, "home"),
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: copy[lang][page].crumb,
+        name: names?.current || copy[lang][page].crumb,
         item: pageUrl(lang, page),
       },
     ],

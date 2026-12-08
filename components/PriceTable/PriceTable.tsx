@@ -7,6 +7,7 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 import { getPriceTableData } from "@/lib/priceTable";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 function createData(
   period: string,
@@ -37,7 +38,9 @@ const rows = [
 
 export default function PriceTable() {
   const localeActive = useLocale();
-  const PriceTableData = getPriceTableData(localeActive);
+  const messages = useSiteMessages();
+  const PriceTableData = getPriceTableData(localeActive, messages);
+  const rows = messages.PriceRows;
   return (
     <TableContainer component={Paper}>
       <Table aria-label="Pricing Table ">

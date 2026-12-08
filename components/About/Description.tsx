@@ -1,12 +1,14 @@
 "use client";
 import { getAboutData } from "@/lib/About";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { useState } from "react";
 import Markdown from "react-markdown";
 
 function Description() {
   const localeActive = useLocale();
-  const AboutData = getAboutData(localeActive);
+  const messages = useSiteMessages();
+  const AboutData = getAboutData(localeActive, messages);
   const [isExpanded, setIsExpanded] = useState<boolean>(false);
   const handleToggle = () => {
     setIsExpanded(!isExpanded);

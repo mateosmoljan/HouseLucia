@@ -7,6 +7,7 @@ import { FaCalendarAlt } from "react-icons/fa";
 import enGB from "date-fns/locale/en-GB";
 import { FormControl } from "@mui/material";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getContactData } from "@/lib/contact";
 
 interface CustomRange {
@@ -29,7 +30,8 @@ function DataRangeComponent() {
   const [arrivalDate, setArrivalDate] = useState<string>("");
   const [departureDate, setDepartureDate] = useState<string>("");
   const localeActive = useLocale();
-  const ContactData = getContactData(localeActive);
+  const messages = useSiteMessages();
+  const ContactData = getContactData(localeActive, messages);
 
   const [calendarWidth, setCalendarWidth] = useState<string>("vertical");
 
@@ -128,7 +130,7 @@ function DataRangeComponent() {
           ) : (
             <span>
               {/* {ContactData.data[0].arrival} */}
-              Arrival*
+              {messages.Fixed.contact.arrival}
             </span>
           )}
           <FaCalendarAlt />
@@ -141,7 +143,7 @@ function DataRangeComponent() {
             {activateDate
               ? departureDate
               : // ContactData.data[0].departure
-                "Departure*"}
+                messages.Fixed.contact.departure}
           </span>
           <FaCalendarAlt />
         </button>

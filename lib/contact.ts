@@ -23,6 +23,7 @@ type DataObject = {
   data: TitleData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -157,18 +158,44 @@ export const TitleDataIT: DataObject = {
   ],
 };
 
-export const getContactData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return TitleDataEn;
-    case "de":
-      return TitleDataDE;
-    case "hr":
-      return TitleDataHR;
-    case "it":
-      return TitleDataIT;
-    default:
-      // Return default language if specified language is not found
-      return TitleDataEn;
+export const getContactData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Contact");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return TitleDataDE;
+      case "hr":
+        return TitleDataHR;
+      case "it":
+        return TitleDataIT;
+      default:
+        return TitleDataEn;
+    }
   }
+  const form = live.Contact.Contact_Form;
+  const info = live.Contact.Contact_Info;
+  return {
+    data: [
+      createTitle(
+        live.Contact.title,
+        form.name,
+        form.email,
+        form.phone,
+        form.home,
+        form.adults,
+        form.children,
+        form.arrival,
+        form.departure,
+        form.message,
+        form.des,
+        form.button,
+        form.sent,
+        info.contact_person,
+        info.mobile,
+        info.email,
+        info.address,
+        info.we_speak
+      ),
+    ],
+  };
 };

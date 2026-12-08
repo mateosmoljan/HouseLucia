@@ -4,10 +4,12 @@ import { createContext, useContext, useState } from "react";
 import { FaMap } from "react-icons/fa";
 import GoogleMaps from "../About/GoogleMaps";
 import { TouristImageData } from "@/lib/TouristImageData";
+import { blurProps, useMedia } from "@/components/cms/MediaProvider";
 import GuideGallery from "./GuideGallery";
 import Gallery from "./Gallery";
 import { getEnvironsData } from "@/lib/environs";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 export type AppContextType = {
   openFourGalleryContext: boolean;
@@ -45,7 +47,9 @@ function FourGallery({ mapButton, range }: Props) {
     setShowMap(false);
   };
   const localeActive = useLocale();
-  const EnvironsData = getEnvironsData(localeActive);
+  const messages = useSiteMessages();
+  const EnvironsData = getEnvironsData(localeActive, messages);
+  const images = useMedia("vodnjan") ?? TouristImageData;
 
   return (
     <section>
@@ -58,7 +62,7 @@ function FourGallery({ mapButton, range }: Props) {
         >
           <div className="w-full flex flex-col ">
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
-              {TouristImageData.slice(range?.start, range?.end).map(
+              {images.slice(range?.start, range?.end).map(
                 (image, index) => (
                   <div
                     key={index}
@@ -68,7 +72,7 @@ function FourGallery({ mapButton, range }: Props) {
                       src={image.src}
                       alt={image.alt}
                       sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 25vw"
-                      placeholder="blur"
+                      {...blurProps(image.src)}
                       className="relative cursor-pointer object-cover h-full rounded-md block w-full hover:opacity-90 aspect-video md:aspect-square"
                       onClick={() =>
                         handleImageClick(index + (range?.start || 0))
@@ -93,7 +97,7 @@ function FourGallery({ mapButton, range }: Props) {
           </div>
 
           {openFourGalleryContext && (
-            <Gallery library={TouristImageData} initIndex={activeIndex} />
+            <Gallery library={images} initIndex={activeIndex} />
           )}
         </AppContext.Provider>
       </div>

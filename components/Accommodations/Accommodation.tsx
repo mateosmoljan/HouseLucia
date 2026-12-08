@@ -1,10 +1,12 @@
 import { getAccommodationData } from "@/lib/acommodation";
 import PropertyCard from "./PropertyCard";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 function Acommodation() {
   const localeActive = useLocale();
-  const AccommodationsData = getAccommodationData(localeActive);
+  const messages = useSiteMessages();
+  const AccommodationsData = getAccommodationData(localeActive, messages);
   return (
     <section className="bg-gray-100 py-10">
       <div className="container">

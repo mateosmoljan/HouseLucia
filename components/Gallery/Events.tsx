@@ -5,6 +5,7 @@ import { MdPhotoCamera } from "react-icons/md";
 import { TouristImageData } from "@/lib/TouristImageData";
 import Gallery from "./Gallery";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getTitleData } from "@/lib/title";
 
 export type AppContextType = {
@@ -30,7 +31,8 @@ function ShowcaseGalleryEvents() {
     setActiveIndex(index);
   };
   const localeActive = useLocale();
-  const TitleData = getTitleData(localeActive);
+  const messages = useSiteMessages();
+  const TitleData = getTitleData(localeActive, messages);
 
   return (
     <section>

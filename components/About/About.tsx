@@ -1,20 +1,21 @@
 import { getLocationsData } from "@/lib/LocationToVisit";
-import { ui } from "@/lib/seo";
 import { Link } from "@/navigation";
 import { useLocale, useTranslations } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import Markdown from "react-markdown";
 
 function About() {
   const a = useTranslations("About");
   const t = useTranslations("Titles");
   const localeActive = useLocale();
-  const LocationsData = getLocationsData(localeActive);
+  const messages = useSiteMessages();
+  const LocationsData = getLocationsData(localeActive, messages);
 
   return (
     <section className="pt-20 Visit" id="about">
       <div className="container">
         <h1 className="flex justify-center font-arbutus text-3xl sm:text-4xl font-bold text-dark_blue_black">
-          {t("homepage_title")}
+          {t("home_heading")}
         </h1>
         <div className="pt-10">
           <Markdown>{a("des")}</Markdown>
@@ -30,10 +31,10 @@ function About() {
           <h2 className="font-ExtraBold text-lg">{a("guest_access.title")}</h2>
           <p>{a("guest_access.des")}</p>
           <nav
-            aria-label={ui(localeActive).exploreLabel}
+            aria-label={messages.Ui.exploreLabel}
             className="flex flex-wrap gap-x-5 gap-y-2 pt-6"
           >
-            {ui(localeActive).explore.map((item) => (
+            {messages.Ui.explore.map((item) => (
               <Link key={item.href} href={item.href} className="underline font-semibold">
                 {item.label}
               </Link>

@@ -251,6 +251,7 @@ export const Features: features[] = [
   },
 ];
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -308,18 +309,26 @@ export const FeaturesDataIT: DataObject = {
   ),
 };
 
-export const getFeaturesData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return FeaturesDataEn;
-    case "de":
-      return FeaturesDataDE;
-    case "hr":
-      return FeaturesDataHR;
-    case "it":
-      return FeaturesDataIT;
-    default:
-      // Return default language if specified language is not found
-      return FeaturesDataEn;
+export const getFeaturesData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Villa_Features");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return FeaturesDataDE;
+      case "hr":
+        return FeaturesDataHR;
+      case "it":
+        return FeaturesDataIT;
+      default:
+        return FeaturesDataEn;
+    }
   }
+  return {
+    data: replaceFeaturesData(
+      Features,
+      live.Villa_Features.card.title,
+      live.Villa_Features.card.title,
+      live.Villa_Features.card.des
+    ),
+  };
 };

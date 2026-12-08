@@ -8,6 +8,7 @@ type DataObject = {
   data: PhotogalleriesData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -67,18 +68,27 @@ export const PhotogalleriesDataIT: DataObject = {
   ],
 };
 
-export const getPhotogalleriesData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return PhotogalleriesDataEn;
-    case "de":
-      return PhotogalleriesDataDE;
-    case "hr":
-      return PhotogalleriesDataHR;
-    case "it":
-      return PhotogalleriesDataIT;
-    default:
-      // Return default language if specified language is not found
-      return PhotogalleriesDataEn;
+export const getPhotogalleriesData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Photogalleries");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return PhotogalleriesDataDE;
+      case "hr":
+        return PhotogalleriesDataHR;
+      case "it":
+        return PhotogalleriesDataIT;
+      default:
+        return PhotogalleriesDataEn;
+    }
   }
+  return {
+    data: [
+      createPhotogalleries(
+        live.Photogalleries.subtitle,
+        live.Photogalleries.title,
+        live.Photogalleries.button
+      ),
+    ],
+  };
 };

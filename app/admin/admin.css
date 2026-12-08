@@ -1,0 +1,60 @@
+.admin-shell a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.admin-shell button,
+.admin-shell input,
+.admin-shell textarea,
+.admin-shell select {
+  font-family: inherit;
+}
+
+.admin-shell {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.admin-shell :focus-visible {
+  outline: 2px solid #755b3e;
+  outline-offset: 2px;
+}
+
+/* Unlayered, so the public site's universal padding reset cannot shrink these. */
+.admin-shell a.admin-action,
+.admin-shell button.admin-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  height: auto;
+  margin: 0;
+  padding: 12px 16px;
+  line-height: 1.25;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  text-align: center;
+}
+
+.admin-shell a.admin-action-primary,
+.admin-shell button.admin-action-primary {
+  background: #755b3e;
+  color: #fff;
+}
+
+.admin-shell a.admin-action-secondary,
+.admin-shell button.admin-action-secondary {
+  background: #fff;
+  color: #18181b;
+  border: 1px solid #d4d4d8;
+}
+
+@media (min-width: 1024px) {
+  .admin-shell a.admin-action,
+  .admin-shell button.admin-action {
+    width: auto;
+  }
+}

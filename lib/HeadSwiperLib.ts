@@ -17,6 +17,7 @@ type DataObject = {
   images: LocationData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -85,17 +86,26 @@ export const HeadSwiperLibIT: DataObject = {
   ),
 };
 
-export const getHeadSwiperLib = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return HeadSwiperLibEN;
-    case "de":
-      return HeadSwiperLibDE;
-    case "hr":
-      return HeadSwiperLibHR;
-    case "it":
-      return HeadSwiperLibIT;
-    default:
-      return HeadSwiperLibEN; // Default to English
+export const getHeadSwiperLib = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "HeaderSwiper");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return HeadSwiperLibDE;
+      case "hr":
+        return HeadSwiperLibHR;
+      case "it":
+        return HeadSwiperLibIT;
+      default:
+        return HeadSwiperLibEN;
+    }
   }
+  return {
+    images: replaceTitlesAndDescriptions(
+      imageData,
+      live.HeaderSwiper.titles,
+      live.HeaderSwiper.descriptions,
+      live.HeaderSwiper.button
+    ),
+  };
 };

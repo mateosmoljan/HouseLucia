@@ -7,6 +7,8 @@ type DataObject = {
   data: categorization[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
+import { defaultCategorizationValues } from "@/lib/cms/fixed";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -44,18 +46,31 @@ export const CategorizationDataIT: DataObject = {
   data: replaceCategorization(Categorization, itData.Categorization.title),
 };
 
-export const getCategorizationData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return CategorizationDataEn;
-    case "de":
-      return CategorizationDataDE;
-    case "hr":
-      return CategorizationDataHR;
-    case "it":
-      return CategorizationDataIT;
-    default:
-      // Return default language if specified language is not found
-      return CategorizationDataEn;
+export const getCategorizationData = (
+  language: string,
+  source?: SiteMessages & { CategorizationValues?: string[] }
+): DataObject => {
+  const valuesSame =
+    !source?.CategorizationValues ||
+    source.CategorizationValues === defaultCategorizationValues;
+  const live = editedSlice(language, source, "Categorization");
+  if ((!live && valuesSame) || !source) {
+    switch (language) {
+      case "de":
+        return CategorizationDataDE;
+      case "hr":
+        return CategorizationDataHR;
+      case "it":
+        return CategorizationDataIT;
+      default:
+        return CategorizationDataEn;
+    }
   }
+  const values = source.CategorizationValues ?? defaultCategorizationValues;
+  return {
+    data: values.map((value, index) => ({
+      value,
+      title: source.Categorization.title[index],
+    })),
+  };
 };

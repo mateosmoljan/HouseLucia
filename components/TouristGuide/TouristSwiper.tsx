@@ -3,15 +3,23 @@ import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { getTouristGuideData } from "@/lib/TouristImageData";
+import { blurProps, useMedia } from "@/components/cms/MediaProvider";
 import Image from "next/image";
 import { NextArrow, PrevArrow } from "./SwiperNavButtonsGuide";
 import { Link } from "@/navigation";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { useEffect, useRef } from "react";
 
 function TouristSwiper() {
   const localeActive = useLocale();
-  const PhotogalleriesData = getTouristGuideData(localeActive);
+  const messages = useSiteMessages();
+  const PhotogalleriesData = getTouristGuideData(localeActive, messages);
+  const override = useMedia("vodnjan");
+  const slides = PhotogalleriesData.data.map((image, index) => {
+    const custom = override?.[index];
+    return custom ? { ...image, src: custom.src, alt: custom.alt } : image;
+  });
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -75,7 +83,7 @@ function TouristSwiper() {
     <>
       <div ref={rootRef} className="tourist-guide max-w-full">
         <Slider {...settings}>
-          {PhotogalleriesData.data.slice(0, 6).map((image, index) => (
+          {slides.slice(0, 6).map((image, index) => (
             <div key={index} className="xl:h-80 h-96">
               <Link
                 href="/surroundings"
@@ -85,7 +93,7 @@ function TouristSwiper() {
                   src={image.src}
                   alt={image.alt}
                   sizes="(max-width: 768px) 80vw, 33vw"
-                  placeholder="blur"
+                  {...blurProps(image.src)}
                   className="object-cover  h-full w-full rounded-md"
                 />
               </Link>

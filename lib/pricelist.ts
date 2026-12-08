@@ -19,6 +19,7 @@ type DataObject = {
   data: TitleData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -77,18 +78,27 @@ export const TitleDataIT: DataObject = {
   ],
 };
 
-export const getPricelistData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return TitleDataEn;
-    case "de":
-      return TitleDataDE;
-    case "hr":
-      return TitleDataHR;
-    case "it":
-      return TitleDataIT;
-    default:
-      // Return default language if specified language is not found
-      return TitleDataEn;
+export const getPricelistData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Pricelist");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return TitleDataDE;
+      case "hr":
+        return TitleDataHR;
+      case "it":
+        return TitleDataIT;
+      default:
+        return TitleDataEn;
+    }
   }
+  return {
+    data: [
+      createTitle(live.Pricelist.title, live.Pricelist.subtitle, {
+        des: live.Pricelist.list.des,
+        items: live.Pricelist.list.inner_list,
+        des2: live.Pricelist.list.des2,
+      }),
+    ],
+  };
 };

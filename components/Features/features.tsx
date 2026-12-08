@@ -4,6 +4,7 @@ import { RxCross2 } from "react-icons/rx";
 import { Features, getFeaturesData } from "@/lib/features";
 import { useEffect, useRef } from "react";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getFeaturesTitleData } from "@/lib/features_titles";
 
 type Props = {
@@ -13,8 +14,9 @@ type Props = {
 function FeaturesComponent({ handleClose }: Props) {
   const featuresRef = useRef<HTMLDivElement>(null);
   const localeActive = useLocale();
-  const FeaturesData = getFeaturesData(localeActive);
-  const FeaturesTitleData = getFeaturesTitleData(localeActive);
+  const messages = useSiteMessages();
+  const FeaturesData = getFeaturesData(localeActive, messages);
+  const FeaturesTitleData = getFeaturesTitleData(localeActive, messages);
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {

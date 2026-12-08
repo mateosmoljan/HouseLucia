@@ -10,6 +10,7 @@ import { usePathname } from "next/navigation";
 import { Divide as Hamburger } from "hamburger-react";
 import LanguageSwitch from "./languageSwitch";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import Drawer from "@mui/joy/Drawer";
 
 const Navbar = () => {
@@ -19,6 +20,7 @@ const Navbar = () => {
   const navRef = useRef<HTMLDivElement>(null);
   const pathname = usePathname();
   const localeActive = useLocale();
+  const messages = useSiteMessages();
 
   const handleScroll = () => {
     const currentScrollPos = window.scrollY;
@@ -36,7 +38,7 @@ const Navbar = () => {
     };
   }, [prevScrollPos]);
 
-  const navigationLinks = getNavigationLinks(localeActive);
+  const navigationLinks = getNavigationLinks(localeActive, messages);
 
   const toggleDrawer =
     (inOpen: boolean) => (event: React.KeyboardEvent | React.MouseEvent) => {
@@ -61,15 +63,15 @@ const Navbar = () => {
         <Link href="/" className="flex gap-2 items-center">
           <Image
             src="/assets/images/logo.png"
-            alt="House Lucia"
+            alt={messages.Fixed.logoAlt}
             width={40}
             height={40}
             sizes="40px"
             className="object-contain"
           />
           <p className="font-arbutus font-black text-2xl text-yellow">
-            <span className="text-dark_blue_black">House</span>
-            Lucia
+            <span className="text-dark_blue_black">{messages.Fixed.brandHouse}</span>
+            {messages.Fixed.brandLucia}
           </p>
         </Link>
 

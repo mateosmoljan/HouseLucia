@@ -1,9 +1,11 @@
 import { getCalendarData } from "@/lib/Calendar";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 const Key = (): JSX.Element => {
   const localeActive = useLocale();
-  const CalendarData = getCalendarData(localeActive);
+  const messages = useSiteMessages();
+  const CalendarData = getCalendarData(localeActive, messages);
   return (
     <div className="key" data-testid="key">
       <div className="type bookedType" data-testid="bookedType">

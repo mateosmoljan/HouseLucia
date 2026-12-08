@@ -10,6 +10,7 @@ type DataObject = {
   // You can add more arrays or properties if needed
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -94,18 +95,19 @@ export const LocationsDataIT: DataObject = {
   locations: replaceDes(LocationToVisit, itData.About.locations.des),
 };
 
-export const getLocationsData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return LocationsDataEn;
-    case "de":
-      return LocationsDataDE;
-    case "hr":
-      return LocationsDataHR;
-    case "it":
-      return LocationsDataIT;
-    default:
-      // Return default language if specified language is not found
-      return LocationsDataEn;
+export const getLocationsData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "About");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return LocationsDataDE;
+      case "hr":
+        return LocationsDataHR;
+      case "it":
+        return LocationsDataIT;
+      default:
+        return LocationsDataEn;
+    }
   }
+  return { locations: replaceDes(LocationToVisit, live.About.locations.des) };
 };

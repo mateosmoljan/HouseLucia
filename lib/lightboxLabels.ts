@@ -1,4 +1,4 @@
-const labels = {
+export const lightboxLabelCopy = {
   en: {
     close: "Close",
     next: "Next photo",
@@ -29,6 +29,19 @@ const labels = {
   },
 } as const;
 
-export function lightboxLabels(locale: string) {
-  return labels[locale as keyof typeof labels] ?? labels.en;
+export function lightboxLabels(
+  locale: string,
+  source?: {
+    Lightbox?: {
+      close: string;
+      next: string;
+      previous: string;
+      dialog: string;
+      fullscreen: string;
+    };
+  }
+) {
+  const fallback = lightboxLabelCopy[locale as keyof typeof lightboxLabelCopy] ?? lightboxLabelCopy.en;
+  if (!source?.Lightbox || source.Lightbox === fallback) return fallback;
+  return source.Lightbox;
 }

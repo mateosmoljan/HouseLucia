@@ -10,6 +10,7 @@ type DataObject = {
   data: Villa_DescriptionData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -81,18 +82,29 @@ export const Villa_DescriptionDataIT: DataObject = {
   ],
 };
 
-export const getVilla_DescriptionData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return Villa_DescriptionDataEn;
-    case "de":
-      return Villa_DescriptionDataDE;
-    case "hr":
-      return Villa_DescriptionDataHR;
-    case "it":
-      return Villa_DescriptionDataIT;
-    default:
-      // Return default language if specified language is not found
-      return Villa_DescriptionDataEn;
+export const getVilla_DescriptionData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Villa_Description");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return Villa_DescriptionDataDE;
+      case "hr":
+        return Villa_DescriptionDataHR;
+      case "it":
+        return Villa_DescriptionDataIT;
+      default:
+        return Villa_DescriptionDataEn;
+    }
   }
+  return {
+    data: [
+      createVilla_Description(
+        live.Villa_Description.des,
+        live.Villa_Description.subtitle,
+        live.Villa_Description.des2,
+        live.Villa_Description.subtitle2,
+        live.Villa_Description.des3
+      ),
+    ],
+  };
 };

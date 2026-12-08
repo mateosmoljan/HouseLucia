@@ -1,25 +1,26 @@
 import { getContactData } from "@/lib/contact";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 function ContactInfo() {
   const localeActive = useLocale();
-  const ContactData = getContactData(localeActive);
+  const messages = useSiteMessages();
+  const ContactData = getContactData(localeActive, messages);
   return (
     <section className="sticky top-14 sm:px-3">
       <div className=" rounded-md custom_border shadow-md px-4 pt-8 pb-5 hover:shadow-xl">
         <div className="ml-4 mb-4">
-          <h2 className="mb-4 font-titleBold text-xl">Sabina Smoljan</h2>
+          <h2 className="mb-4 font-titleBold text-xl">{messages.Fixed.contact.personName}</h2>
           <span className="text-sm">
-            ( {/* {ContactData.data[0].contact_person} */}
-            contact person )
+            ( {messages.Fixed.contact.role} )
           </span>
         </div>
         <div>
           <ul className="flex flex-col gap-3">
             <li>
               <address className="not-italic">
-                Address:{" "}
-                <span className="font-Bold">Antonio Smareglia 50, Vodnjan</span>
+                {messages.Fixed.contact.addressLabel}{" "}
+                <span className="font-Bold">{messages.Fixed.contact.address}</span>
               </address>
             </li>
             {/* <li> */}
@@ -28,19 +29,19 @@ function ContactInfo() {
               <span className="text-yellow font-Bold">+(385) 98 263 136</span>
             </li> */}
             <li>
-              Email:{" "}
+              {messages.Fixed.contact.emailWord}{" "}
               <a
-                href="mailto:houseluciainfo@gmail.com"
+                href={`mailto:${messages.Fixed.contact.email}`}
                 className="font-Bold text-yellow"
               >
-                houseluciainfo@gmail.com
+                {messages.Fixed.contact.email}
               </a>
             </li>
             <li>
               {/* {ContactData.data[0].we_speak} */}
-              We Speak:
+              {messages.Fixed.contact.weSpeak}
             </li>
-            <li className="font-Bold">Croatian, English, German, Italian</li>
+            <li className="font-Bold">{messages.Fixed.contact.languages}</li>
           </ul>
         </div>
       </div>

@@ -6,6 +6,7 @@ import Controls from "./Controls";
 import Year from "./Year";
 import Key from "./Key";
 import { ICalendarPropTypes, IControls, blockedDaysType, IYear } from "./types";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 dayjs.extend(isBetween);
 
@@ -16,6 +17,7 @@ const Calendar = ({
   showCurrentYear = true,
   showControls = true,
 }: ICalendarPropTypes): JSX.Element => {
+  const calendarTitle = useSiteMessages().Fixed.calendarTitle;
   const initialMonth = 1;
   const initialPage = 1;
   const totalCalendarMonths = 12;
@@ -151,7 +153,7 @@ const Calendar = ({
       : "";
   return (
     <section className={`calendar ${layoutClassName}`} data-testid="calendar">
-      <h2 className=" text-4xl text-dark_blue_black mb-4">House Lucia</h2>
+      <h2 className=" text-4xl text-dark_blue_black mb-4">{calendarTitle}</h2>
       <div className="wrap overflow-hidden">
         {!shouldRender.controls && !shouldRender.currentYear ? null : (
           <div className="controlWrap">

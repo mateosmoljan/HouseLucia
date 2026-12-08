@@ -6,6 +6,7 @@ import { getLocationsData } from "@/lib/LocationToVisit";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import Image from "next/image";
 
 export async function generateMetadata({
@@ -18,8 +19,9 @@ export async function generateMetadata({
 
 function Environs() {
   const localeActive = useLocale();
-  const LocationsData = getLocationsData(localeActive);
-  const EnvironsData = getEnvironsData(localeActive);
+  const messages = useSiteMessages();
+  const LocationsData = getLocationsData(localeActive, messages);
+  const EnvironsData = getEnvironsData(localeActive, messages);
   return (
     <section className="pt-16 md:pt-14">
       <NavPath />

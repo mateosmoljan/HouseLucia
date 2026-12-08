@@ -2,11 +2,13 @@
 import { useEffect, useState } from "react";
 import { RiFullscreenFill, RiFullscreenExitFill } from "react-icons/ri";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { lightboxLabels } from "@/lib/lightboxLabels";
 
 const FullscreenButton = () => {
   const [isFullscreen, setIsFullscreen] = useState(false);
-  const labels = lightboxLabels(useLocale());
+  const messages = useSiteMessages();
+  const labels = lightboxLabels(useLocale(), messages);
 
   const handleFullscreen = () => {
     const fullscreenElement = document.documentElement;

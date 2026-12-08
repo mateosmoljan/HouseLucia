@@ -5,7 +5,9 @@ import Gallery from "./Gallery";
 import { MdPhotoCamera } from "react-icons/md";
 import { getGalleryPageImages } from "@/lib/galleryPage";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getTitleData } from "@/lib/title";
+import { blurProps, useMedia } from "@/components/cms/MediaProvider";
 
 export type AppContextType = {
   openIndexPropertyGallery: boolean;
@@ -29,18 +31,19 @@ function ShowcaseGallery() {
   };
 
   const localeActive = useLocale();
-  const TitleData = getTitleData(localeActive);
-  const images = getGalleryPageImages(localeActive);
+  const messages = useSiteMessages();
+  const TitleData = getTitleData(localeActive, messages);
+  const images = useMedia("house") ?? getGalleryPageImages(localeActive);
 
   return (
     <section>
       <div className="container py-10">
         <div className="w-6xl flex flex-col gap-3 pb-10">
           <p className="text-pink font-semibold uppercase tracking-widest">
-            House Lucia
+            {messages.Fixed.houseGalleryKicker}
           </p>
           <h2 className="font-bold text-2xl sm:text-3xl text-dark_blue_black">
-            House Lucia
+            {messages.Fixed.houseGalleryTitle}
           </h2>
         </div>
         <AppContext.Provider
@@ -54,7 +57,7 @@ function ShowcaseGallery() {
                   alt={images[0].alt}
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
-                  placeholder="blur"
+                  {...blurProps(images[0].src)}
                   className="cursor-pointer object-cover hover:opacity-90"
                   onClick={() => handleImageClick(0)}
                 />
@@ -71,7 +74,7 @@ function ShowcaseGallery() {
                     alt={image.alt}
                     fill
                     sizes="(max-width: 640px) 50vw, 25vw"
-                    placeholder="blur"
+                    {...blurProps(image.src)}
                     className="cursor-pointer object-cover hover:opacity-90"
                     onClick={() => handleImageClick(index + 1)}
                   />

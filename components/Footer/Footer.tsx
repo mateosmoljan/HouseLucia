@@ -4,6 +4,7 @@ import "./footer.css";
 import { Link } from "@/navigation";
 import FooterSvg from "./FooterSvg";
 import { useTranslations } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 const houseLinks = [
   { href: "/house-lucia", index: 0 },
@@ -17,6 +18,7 @@ const houseLinks = [
 function Footer() {
   const t = useTranslations("Footer");
   const nav = useTranslations("Navigation");
+  const fixed = useSiteMessages().Fixed;
   const navLinks = nav.raw("navlinks") as string[];
   return (
     <section className="flex relative justify-center bg-dark_blue_black xl:px-20 pb-10 xl:pb-20 ">
@@ -24,7 +26,7 @@ function Footer() {
       <div className="pt-8 max-w-screen-2xl grid w-full text-white sm:grid-cols-2 gap-y-8 lg:grid-cols-4 place-items-center">
         <div className="h-full relative pl-5 sm:pl-0 w-full sm:w-3/5 lg:w-auto">
           <div className="space-y-4 ">
-            <Image src={SSL} alt="Secure connection" width={200} />
+            <Image src={SSL} alt={fixed.sslAlt} width={200} />
             <p>{t("year")}</p>
             <p>{t("rights")}</p>
             {/* <p className="">
@@ -79,15 +81,15 @@ function Footer() {
             {t("Contact_Us.title")}
           </h2>
           <ul className="space-y-4">
-            <li>Sabina Smoljan</li>
-            <li>Antonio Smareglia 50, Vodnjan</li>
+            <li>{fixed.footer.personName}</li>
+            <li>{fixed.footer.address}</li>
             {/* <li>+(385) 98 263 136</li> */}
             <li>
               <a
-                href="mailto:houseluciainfo@gmail.com"
+                href={`mailto:${fixed.footer.email}`}
                 className="!text-white underline hover:!text-yellow"
               >
-                houseluciainfo@gmail.com
+                {fixed.footer.email}
               </a>
             </li>
           </ul>
@@ -104,7 +106,7 @@ function Footer() {
                 rel="noopener noreferrer"
                 className="!text-white hover:!text-yellow"
               >
-                ⓕ Facebook
+                {fixed.footer.facebook}
               </a>
             </li>
             <li>
@@ -114,7 +116,7 @@ function Footer() {
                 rel="noopener noreferrer"
                 className="!text-white hover:!text-yellow"
               >
-                🅾 Instagram
+                {fixed.footer.instagram}
               </a>
             </li>
           </ul>

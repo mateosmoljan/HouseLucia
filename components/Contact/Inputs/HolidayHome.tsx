@@ -7,12 +7,14 @@ import {
   SelectChangeEvent,
 } from "@mui/material";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import React from "react";
 
 function HolidayHome() {
   const [home, setHome] = React.useState("");
   const localeActive = useLocale();
-  const ContactData = getContactData(localeActive);
+  const messages = useSiteMessages();
+  const ContactData = getContactData(localeActive, messages);
 
   const handleChange = (event: SelectChangeEvent) => {
     setHome(event.target.value as string);
@@ -21,7 +23,7 @@ function HolidayHome() {
   return (
     <FormControl fullWidth>
       <InputLabel id="demo-simple-select-label" className="!font-Bold">
-        Holiday Home
+        {messages.Fixed.contact.holidayHome}
       </InputLabel>
       <Select
         required
@@ -31,12 +33,12 @@ function HolidayHome() {
         size="small"
         name="holidayHome"
         value={home}
-        label="Holiday home"
+        label={messages.Fixed.contact.holidayHomeValue}
         onChange={handleChange}
-        placeholder="Holiday home"
+        placeholder={messages.Fixed.contact.holidayHomeValue}
       >
         <MenuItem value={"House Lucia"} className="!pl-4">
-          House Lucia
+          {messages.Fixed.contact.holidayHomeOption}
         </MenuItem>
       </Select>
     </FormControl>
