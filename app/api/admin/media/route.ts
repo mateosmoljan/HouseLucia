@@ -21,7 +21,7 @@ export async function PUT(request: Request) {
   if (denied) return denied;
   if (!databaseConfigured()) {
     return NextResponse.json(
-      { error: "Baza nije spojena. Povežite Neon i postavite DATABASE_URL." },
+      { error: "Baza nije spojena. Povežite besplatnu bazu u Vercelu." },
       { status: 503 }
     );
   }

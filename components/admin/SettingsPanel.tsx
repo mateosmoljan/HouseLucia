@@ -42,10 +42,10 @@ export default function SettingsPanel() {
   }
 
   const rows = [
-    ["Lozinka domaćina", "HOST_PASSWORD_HASH", status?.passwordHash ? "Postavljeno" : "Nedostaje"],
-    ["Tajna sesije", "SESSION_SECRET", status?.sessionSecret ? "Postavljeno" : "Nedostaje"],
-    ["Baza podataka", "DATABASE_URL", status?.database ? "Postavljeno" : "Nedostaje"],
-    ["Spremište fotografija", "BLOB_READ_WRITE_TOKEN", status?.blob ? "Postavljeno" : "Nedostaje"],
+    ["Lozinka domaćina", status?.passwordHash ? "Postavljeno" : "Nedostaje"],
+    ["Tajna sesije", status?.sessionSecret ? "Postavljeno" : "Nedostaje"],
+    ["Baza podataka", status?.database ? "Postavljeno" : "Nedostaje"],
+    ["Spremište fotografija", status?.blob ? "Postavljeno" : "Nedostaje"],
   ];
 
   return (
@@ -57,12 +57,9 @@ export default function SettingsPanel() {
         </p>
       </div>
       <div className="rounded-2xl border border-zinc-200 bg-white">
-        {rows.map(([label, name, value]) => (
-          <div key={name} className="flex items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3 last:border-0">
-            <div>
-              <p className="text-sm font-medium">{label}</p>
-              <p className="font-mono text-[10px] text-zinc-400">{name}</p>
-            </div>
+        {rows.map(([label, value]) => (
+          <div key={label} className="flex items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3 last:border-0">
+            <p className="text-sm font-medium">{label}</p>
             <span className="text-sm text-zinc-600">{value}</span>
           </div>
         ))}
@@ -71,11 +68,10 @@ export default function SettingsPanel() {
         <h2 className="font-semibold text-zinc-900">Što vlasnik klikne na Vercelu</h2>
         <ol className="mt-2 list-decimal space-y-2 pl-5">
           <li>Otvori projekt house-lucia, pa Storage.</li>
-          <li>Create Database, odaberi Neon, plan Free, i poveži ga s projektom. To postavlja DATABASE_URL.</li>
-          <li>U Storage odaberi Blob, Create Store, i poveži ga s projektom. To postavlja BLOB_READ_WRITE_TOKEN.</li>
+          <li>Create Database, odaberi Neon, plan Free, i poveži ga s projektom. To spaja bazu.</li>
+          <li>U Storage odaberi Blob, Create Store, i poveži ga s projektom. To spaja spremište fotografija.</li>
           <li>
-            Settings, Environment Variables: dodaj HOST_PASSWORD_HASH i SESSION_SECRET za Production i Preview. Prijava je samo lozinkom.
-            Hash lozinke: <code>node scripts/hash-host-password.mjs</code>
+            U postavkama okoline dodaj lozinku domaćina i tajnu sesije za pregled i produkciju. Prijava je samo lozinkom.
           </li>
           <li>Redeploy preview. Zatim se prijavi na /admin i ovdje klikni Uvezi izvorni sadržaj.</li>
         </ol>

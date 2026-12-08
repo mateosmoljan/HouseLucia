@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
   if (!authConfigured()) {
     return NextResponse.json(
-      { error: "Prijava nije konfigurirana. Postavite HOST_PASSWORD_HASH i SESSION_SECRET." },
+      { error: "Prijava nije konfigurirana. Nedostaju lozinka domaćina i tajna sesije." },
       { status: 503 }
     );
   }

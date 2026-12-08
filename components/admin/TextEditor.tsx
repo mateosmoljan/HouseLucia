@@ -193,7 +193,6 @@ export default function TextEditor() {
                   <div key={path.join(".")} className="py-4">
                     <p className="text-sm font-medium text-zinc-900">{copy.label}</p>
                     {copy.hint && <p className="mt-0.5 text-xs text-zinc-500">{copy.hint}</p>}
-                    <p className="mt-0.5 font-mono text-[10px] text-zinc-400">{path.join(".")}</p>
                     <div className="mt-2 grid gap-2 lg:grid-cols-4">
                       {contentLocales.map((locale) => (
                         <label key={locale} className={locale === lang ? "block" : "hidden lg:block"}>
