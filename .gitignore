@@ -35,3 +35,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# host uploads saved only when Blob is not configured locally
+/public/cms-uploads

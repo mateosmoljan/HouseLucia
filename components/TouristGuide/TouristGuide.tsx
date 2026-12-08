@@ -2,10 +2,12 @@ import { getTouristGuideData } from "@/lib/TouristImageData";
 import TouristSwiper from "./TouristSwiper";
 import "./touristguide.css";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 function TouristGuide() {
   const localeActive = useLocale();
-  const PhotogalleriesData = getTouristGuideData(localeActive);
+  const messages = useSiteMessages();
+  const PhotogalleriesData = getTouristGuideData(localeActive, messages);
   return (
     <>
       <section className="py-10 bg-gray-100 Tourist">

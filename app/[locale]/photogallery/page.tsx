@@ -2,9 +2,10 @@ import ShowcaseGallery from "@/components/Gallery/ShowcaseGallery";
 import ShowcaseGallery2 from "@/components/Gallery/ShowcaseGallery2";
 import NavPath from "@/components/NavPath/NavPath";
 import SendMessage from "@/components/SendMessage/SendMessage";
-import { pageMetadata, ui } from "@/lib/seo";
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { useTranslations } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 export async function generateMetadata({
   params: { locale },
@@ -16,7 +17,7 @@ export async function generateMetadata({
 
 function Photogallery({ params: { locale } }: { params: { locale: string } }) {
   const t = useTranslations("Titles");
-  const labels = ui(locale);
+  const labels = useSiteMessages().Ui;
   return (
     <section className="pt-16 md:pt-14">
       <NavPath />

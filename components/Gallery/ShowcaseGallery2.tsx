@@ -5,7 +5,9 @@ import { MdPhotoCamera } from "react-icons/md";
 import { TouristImageData } from "@/lib/TouristImageData";
 import Gallery from "./Gallery";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getTitleData } from "@/lib/title";
+import { blurProps, useMedia } from "@/components/cms/MediaProvider";
 
 export type AppContextType = {
   openIndexShowcaseGallery2Context: boolean;
@@ -30,7 +32,9 @@ function ShowcaseGallery2() {
     setActiveIndex(index);
   };
   const localeActive = useLocale();
-  const TitleData = getTitleData(localeActive);
+  const messages = useSiteMessages();
+  const TitleData = getTitleData(localeActive, messages);
+  const images = useMedia("vodnjan") ?? TouristImageData;
 
   return (
     <section>
@@ -50,21 +54,21 @@ function ShowcaseGallery2() {
           }}
         >
           <div className="flex w-full flex-col gap-3 overflow-hidden sm:h-96 sm:flex-row">
-            {TouristImageData.length > 0 && (
+            {images.length > 0 && (
               <div className="relative aspect-[3/2] w-full overflow-hidden rounded-md sm:aspect-auto sm:h-full sm:w-1/2">
                 <Image
-                  src={TouristImageData[0].src}
-                  alt={TouristImageData[0].alt}
+                  src={images[0].src}
+                  alt={images[0].alt}
                   fill
                   sizes="(max-width: 640px) 100vw, 50vw"
-                  placeholder="blur"
+                  {...blurProps(images[0].src)}
                   className="cursor-pointer object-cover hover:opacity-90"
                   onClick={() => handleImageClick(0)}
                 />
               </div>
             )}
             <div className="grid w-full grid-cols-2 gap-3 sm:h-full sm:min-h-0 sm:w-1/2">
-              {TouristImageData.slice(1, 5).map((image, index) => (
+              {images.slice(1, 5).map((image, index) => (
                 <div
                   key={index}
                   className="relative aspect-[3/2] min-h-0 w-full overflow-hidden rounded-md sm:aspect-auto sm:h-full"
@@ -74,7 +78,7 @@ function ShowcaseGallery2() {
                     alt={image.alt}
                     fill
                     sizes="(max-width: 640px) 50vw, 25vw"
-                    placeholder="blur"
+                    {...blurProps(image.src)}
                     className="cursor-pointer object-cover hover:opacity-90"
                     onClick={() => handleImageClick(index + 1)}
                   />
@@ -95,7 +99,7 @@ function ShowcaseGallery2() {
           </div>
 
           {openIndexShowcaseGallery2Context && (
-            <Gallery library={TouristImageData} initIndex={activeIndex} />
+            <Gallery library={images} initIndex={activeIndex} />
           )}
         </AppContext.Provider>
       </div>

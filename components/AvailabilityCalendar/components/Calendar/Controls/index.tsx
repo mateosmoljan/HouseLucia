@@ -4,10 +4,12 @@ import { MdOutlineKeyboardDoubleArrowRight } from "react-icons/md";
 import { MdKeyboardDoubleArrowLeft } from "react-icons/md";
 import { getCalendarData } from "@/lib/Calendar";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 const Controls = ({ prev, initCal, next }: IControls): JSX.Element => {
   const localeActive = useLocale();
-  const CalendarData = getCalendarData(localeActive);
+  const messages = useSiteMessages();
+  const CalendarData = getCalendarData(localeActive, messages);
   return (
     <div className="controls" data-testid="controls">
       <button

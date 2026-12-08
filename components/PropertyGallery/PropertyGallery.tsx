@@ -13,6 +13,7 @@ import "./style.css";
 import { FreeMode, Navigation, Thumbs, EffectFade } from "swiper/modules";
 import Image from "next/image";
 import { PropertyGalleryLib } from "@/lib/property_gallery";
+import { blurProps, useMedia } from "@/components/cms/MediaProvider";
 import { SwiperNavButtons } from "./SwiperNavButton";
 import Loading from "../Loading/Loading";
 import Gallery from "../Gallery/Gallery";
@@ -34,6 +35,7 @@ export default function PropertyGallery() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const [openGalleryContext, setOpenGalleryContext] = useState<boolean>(false);
+  const images = useMedia("villa") ?? PropertyGalleryLib.images;
 
   const handleImageClick = (index: number) => {
     setOpenGalleryContext(true);
@@ -63,7 +65,7 @@ export default function PropertyGallery() {
               onSlideChange={(swiper) => setActiveIndex(swiper.activeIndex)}
               className="PropertySwiper !overflow-visible "
             >
-              {PropertyGalleryLib.images.map((image, index) => (
+              {images.map((image, index) => (
                 <SwiperSlide key={index}>
                   <div
                     className="relative w-full cursor-pointer overflow-hidden rounded-md aspect-[748/470]"
@@ -75,7 +77,7 @@ export default function PropertyGallery() {
                       fill
                       sizes="(max-width: 1024px) 100vw, 66vw"
                       priority={index === 0}
-                      placeholder="blur"
+                      {...blurProps(image.src)}
                       className="object-cover"
                     />
                   </div>
@@ -85,7 +87,7 @@ export default function PropertyGallery() {
             </Swiper>
             {openGalleryContext && (
               <Gallery
-                library={PropertyGalleryLib.images}
+                library={images}
                 initIndex={activeIndex}
               />
             )}
@@ -112,7 +114,7 @@ export default function PropertyGallery() {
                 },
               }}
             >
-              {PropertyGalleryLib.images.map((image, index) => (
+              {images.map((image, index) => (
                 <SwiperSlide key={index}>
                   <div className={`flex items-center justify-center `}>
                     <Image
@@ -121,7 +123,7 @@ export default function PropertyGallery() {
                       width={150}
                       height={100}
                       sizes="150px"
-                      placeholder="blur"
+                      {...blurProps(image.src)}
                       className={` border-4${
                         activeIndex == index ? " border-4 !border-yellow" : ""
                       } border-transparent object-cover block rounded-md aspect-[15/10] max-w-full`}

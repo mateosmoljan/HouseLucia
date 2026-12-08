@@ -16,6 +16,7 @@ import emailjs from "@emailjs/browser";
 import { MuiTelInput } from "mui-tel-input";
 import "./style.css";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getContactData } from "@/lib/contact";
 
 function ContactForm() {
@@ -25,7 +26,8 @@ function ContactForm() {
   const [isValidEmail, setIsValidEmail] = useState<boolean>(true);
   const [value, setValue] = React.useState("");
   const localeActive = useLocale();
-  const ContactData = getContactData(localeActive);
+  const messages = useSiteMessages();
+  const ContactData = getContactData(localeActive, messages);
 
   const sendEmail = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -70,7 +72,7 @@ function ContactForm() {
               InputLabelProps={{
                 className: "!font-Bold ",
               }}
-              label="Name"
+              label={messages.Fixed.contact.nameLabel}
               size="small"
             />
           </div>
@@ -84,14 +86,14 @@ function ContactForm() {
               }}
               name="user_email"
               type="email"
-              label="Email"
+              label={messages.Fixed.contact.emailLabel}
               size="small"
               style={{
                 border: isValidEmail ? "" : "1px solid red",
               }}
             />
             {!isValidEmail && (
-              <p style={{ color: "red" }}>Please enter a valid email address</p>
+              <p style={{ color: "red" }}>{messages.Fixed.contact.invalidEmail}</p>
             )}
           </div>
         </div>
@@ -132,7 +134,7 @@ function ContactForm() {
               className: "!font-Bold",
             }}
             id="filled-multiline-static"
-            label="Inquiry"
+            label={messages.Fixed.contact.inquiryLabel}
             className="bg-white w-full !font-Bold"
             multiline
             rows={5}
@@ -143,9 +145,7 @@ function ContactForm() {
         </div>
         <p className="text-xs mb-4 text-grey3">
           {/* {ContactData.data[0].des} */}
-          The content of this form will be sent directly to the e-mail address
-          of the owner of accommodation and is used exclusively for sending
-          inquiries about booking of listed property.
+          {messages.Fixed.contact.disclaimer}
         </p>
         <div className="px-4">
           <Button
@@ -160,12 +160,12 @@ function ContactForm() {
             {messageSent ? (
               <Alert severity="success" className="">
                 {/* {ContactData.data[0].sent} */}
-                Successfully sent
+                {messages.Fixed.contact.sent}
               </Alert>
             ) : (
               <>
                 {/* {ContactData.data[0].button} */}
-                Send Inquiry
+                {messages.Fixed.contact.send}
                 <IoIosSend className="text-2xl" />
               </>
             )}

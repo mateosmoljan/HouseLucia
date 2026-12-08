@@ -15,6 +15,7 @@ import { getPricelistData } from "@/lib/pricelist";
 import { getTitleData } from "@/lib/title";
 import { getVilla_DescriptionData } from "@/lib/Villa_Description";
 import { useLocale, useTranslations } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import Markdown from "react-markdown";
@@ -22,13 +23,14 @@ import Markdown from "react-markdown";
 function VillaPanorama() {
   const [showFeatures, setShowFeatures] = useState<boolean>(false);
   const localeActive = useLocale();
-  const TitleData = getTitleData(localeActive);
-  const CategorizationData = getCategorizationData(localeActive);
-  const Villa_DescriptionData = getVilla_DescriptionData(localeActive);
-  const FeaturesData = getFeaturesData(localeActive);
-  const FeaturesTitleData = getFeaturesTitleData(localeActive);
-  const PricelistData = getPricelistData(localeActive);
-  const PaymentConditionsData = getPaymentConditionsData(localeActive);
+  const messages = useSiteMessages();
+  const TitleData = getTitleData(localeActive, messages);
+  const CategorizationData = getCategorizationData(localeActive, messages);
+  const Villa_DescriptionData = getVilla_DescriptionData(localeActive, messages);
+  const FeaturesData = getFeaturesData(localeActive, messages);
+  const FeaturesTitleData = getFeaturesTitleData(localeActive, messages);
+  const PricelistData = getPricelistData(localeActive, messages);
+  const PaymentConditionsData = getPaymentConditionsData(localeActive, messages);
 
   function handleClose() {
     setShowFeatures(false);

@@ -8,6 +8,7 @@ type DataObject = {
   NavData: LinksData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -66,18 +67,25 @@ export const NavigationLinksIT: DataObject = {
   ),
 };
 
-export const getNavigationLinks = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return NavigationLinksEn;
-    case "de":
-      return NavigationLinksDE;
-    case "hr":
-      return NavigationLinksHR;
-    case "it":
-      return NavigationLinksIT;
-    default:
-      // Return default language if specified language is not found
-      return NavigationLinksEn;
+export const getNavigationLinks = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Navigation");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return NavigationLinksDE;
+      case "hr":
+        return NavigationLinksHR;
+      case "it":
+        return NavigationLinksIT;
+      default:
+        return NavigationLinksEn;
+    }
   }
+  return {
+    NavData: replaceTitle(
+      linksData,
+      live.Navigation.navlinks,
+      live.Navigation.navLinksButton
+    ),
+  };
 };

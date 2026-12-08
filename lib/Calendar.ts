@@ -23,6 +23,7 @@ type DataObject = {
   data: TitleData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -172,18 +173,43 @@ export const TitleDataIT: DataObject = {
   ],
 };
 
-export const getCalendarData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return TitleDataEn;
-    case "de":
-      return TitleDataDE;
-    case "hr":
-      return TitleDataHR;
-    case "it":
-      return TitleDataIT;
-    default:
-      // Return default language if specified language is not found
-      return TitleDataEn;
+export const getCalendarData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Calendar");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return TitleDataDE;
+      case "hr":
+        return TitleDataHR;
+      case "it":
+        return TitleDataIT;
+      default:
+        return TitleDataEn;
+    }
   }
+  const month = live.Calendar;
+  return {
+    data: [
+      createTitle(
+        month.one,
+        month.two,
+        month.three,
+        month.four,
+        month.five,
+        month.six,
+        month.seven,
+        month.eight,
+        month.nine,
+        month.ten,
+        month.eleven,
+        month.twelve,
+        month.booked,
+        month.checkIn,
+        month.checkOut,
+        month.reset,
+        month.back,
+        month.next
+      ),
+    ],
+  };
 };

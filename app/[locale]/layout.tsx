@@ -10,6 +10,8 @@ import InquiryBar from "@/components/site/InquiryBar";
 import { siteUrl, ui } from "@/lib/seo";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
+import { MediaProvider } from "@/components/cms/MediaProvider";
+import { getCustomMedia } from "@/lib/cms/media";
 
 const arbutus = Arbutus_Slab({
   subsets: ["latin"],
@@ -57,8 +59,15 @@ export default async function RootLayout({
   children: React.ReactNode;
   params: { locale: string };
 }) {
-  const labels = ui(locale);
   const messages = await getMessages();
+  const labels =
+    (messages as { Ui?: ReturnType<typeof ui> }).Ui ?? ui(locale);
+  let media = null;
+  try {
+    media = await getCustomMedia(locale);
+  } catch {
+    media = null;
+  }
 
   return (
     <html lang={locale}>
@@ -66,6 +75,7 @@ export default async function RootLayout({
         className={`${poppins.variable} font-poppins ${arbutus.variable} font-arbutus min-h-screen flex flex-col`}
       >
         <NextIntlClientProvider locale={locale} messages={messages}>
+          <MediaProvider media={media}>
           <a
             href="#content"
             className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-white focus:px-4 focus:py-2 focus:text-dark_blue_black"
@@ -80,6 +90,7 @@ export default async function RootLayout({
           <Footer />
           <InquiryBar />
           <GoogleAnalytics />
+          </MediaProvider>
         </NextIntlClientProvider>
       </body>
     </html>

@@ -1,0 +1,88 @@
+export const textPages = [
+  {
+    id: "home",
+    label: "Početna",
+    href: "/hr",
+    keys: [
+      "Titles",
+      "HeaderSwiper",
+      "About",
+      "Distances",
+      "DistanceKm",
+      "Acommodation",
+      "Photogalleries",
+      "Tourist_Guide",
+      "Send_Message",
+      "Faq",
+      "Ui",
+    ],
+  },
+  {
+    id: "villa",
+    label: "Vila",
+    href: "/hr/house-lucia",
+    keys: ["Villa_Description", "Villa_Features", "Categorization", "CategorizationValues", "Villa_BookStay"],
+  },
+  {
+    id: "prices",
+    label: "Cjenik",
+    href: "/hr/pricelist",
+    keys: ["Pricelist", "PriceTable", "PriceRows", "Payment_conditions", "How_Reserve"],
+    note: "Tablica s razdobljima trenutno nije vidljiva na javnoj stranici. Natpisi i cijena od 190 € jesu.",
+  },
+  {
+    id: "gallery",
+    label: "Galerija",
+    href: "/hr/photogallery",
+    keys: ["Lightbox"],
+  },
+  {
+    id: "surroundings",
+    label: "Okolica",
+    href: "/hr/surroundings",
+    keys: ["Environs"],
+  },
+  {
+    id: "events",
+    label: "Događaji",
+    href: "/hr/events",
+    keys: ["Events"],
+  },
+  {
+    id: "contact",
+    label: "Kontakt",
+    href: "/hr/contact",
+    keys: ["Contact"],
+  },
+  {
+    id: "chrome",
+    label: "Navigacija i podnožje",
+    href: "/hr",
+    keys: ["Navigation", "Footer", "Buttons", "Calendar"],
+  },
+  {
+    id: "labels",
+    label: "Natpisi",
+    href: "/hr/contact",
+    keys: ["Fixed"],
+  },
+  {
+    id: "seo",
+    label: "SEO",
+    href: "/hr",
+    keys: ["Seo"],
+  },
+] as const;
+
+export const seoKeyByPage: Record<string, string | null> = {
+  home: "home",
+  villa: "house",
+  prices: "pricelist",
+  gallery: "photogallery",
+  surroundings: "surroundings",
+  events: "events",
+  contact: "contact",
+  chrome: null,
+  labels: null,
+  seo: null,
+};

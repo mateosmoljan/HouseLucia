@@ -6,6 +6,7 @@ import { Link } from "@/navigation";
 import React, { useState } from "react";
 import Image, { type StaticImageData } from "next/image";
 import { useTranslations } from "next-intl";
+import { useMedia } from "@/components/cms/MediaProvider";
 
 import marqueeDay from "@/public/assets/images/events/marquee-day.webp";
 import roundTable from "@/public/assets/images/events/round-table.webp";
@@ -57,11 +58,14 @@ function EventsPageClient() {
   const marqueeBody = t.raw("marqueeBody") as string[];
   const imageAlt = t.raw("imageAlt") as string[];
   const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const override = useMedia("events");
 
-  const photos = eventImageSlots.map((image, index) => ({
-    src: image.src,
-    alt: imageAlt[index] ?? image.slot,
-  }));
+  const photos = override
+    ? override
+    : eventImageSlots.map((image, index) => ({
+        src: image.src,
+        alt: imageAlt[index] ?? image.slot,
+      }));
 
   return (
     <section className="pt-16 md:pt-14 min-h-screen mb-24">

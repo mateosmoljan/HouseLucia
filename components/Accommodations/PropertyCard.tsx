@@ -7,13 +7,17 @@ import "swiper/css";
 import "swiper/css/effect-fade";
 import { SwiperNavButtonsAcommodation } from "./SwiperNavButtonsAcommodation";
 import { PropertyGalleryLib } from "@/lib/property_gallery";
+import { blurProps, useMedia } from "@/components/cms/MediaProvider";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getAccommodationData } from "@/lib/acommodation";
 import { Link } from "@/navigation";
 
 function PropertyCard() {
   const localeActive = useLocale();
-  const AccommodationsData = getAccommodationData(localeActive);
+  const messages = useSiteMessages();
+  const AccommodationsData = getAccommodationData(localeActive, messages);
+  const images = useMedia("villa") ?? PropertyGalleryLib.images;
   return (
     <div className=" md:w-3/5 lg:w-1/2 shadow-md hover:shadow-xl custom_border rounded-md z-10 w-full overflow-hidden">
       <Swiper
@@ -22,7 +26,7 @@ function PropertyCard() {
         effect={"fade"}
         modules={[EffectFade]}
       >
-        {PropertyGalleryLib.images.map((image, index) => (
+        {images.map((image, index) => (
           <SwiperSlide key={index}>
             <div className="relative h-60 w-full overflow-hidden">
               <Image
@@ -30,7 +34,7 @@ function PropertyCard() {
                 alt={image.alt}
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                placeholder="blur"
+                {...blurProps(image.src)}
                 className="object-cover"
               />
             </div>
@@ -50,7 +54,7 @@ function PropertyCard() {
         <p className="text-sm">{AccommodationsData.data[0].card_des}</p>
         <p className="text-sm">
           {AccommodationsData.data[0].card_des2}{" "}
-          <span className="font-bold text-yellow text-xl">190 €</span>{" "}
+          <span className="font-bold text-yellow text-xl">{messages.Fixed.nightPrice}</span>{" "}
           {AccommodationsData.data[0].card_des3}
         </p>
       </div>

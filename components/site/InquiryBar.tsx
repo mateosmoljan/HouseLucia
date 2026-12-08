@@ -1,14 +1,12 @@
 "use client";
 
 import { Link } from "@/navigation";
-import { ui } from "@/lib/seo";
-import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { usePathname } from "next/navigation";
 
 function InquiryBar() {
-  const locale = useLocale();
   const pathname = usePathname();
-  const labels = ui(locale);
+  const labels = useSiteMessages().Ui;
   const onContact = pathname.includes("/contact");
 
   if (onContact) return null;

@@ -11,6 +11,7 @@ type DataObject = {
   data: AccommodationsData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -88,18 +89,30 @@ export const AccommodationDataIT: DataObject = {
   ],
 };
 
-export const getAccommodationData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return AccommodationDataEn;
-    case "de":
-      return AccommodationDataDE;
-    case "hr":
-      return AccommodationDataHR;
-    case "it":
-      return AccommodationDataIT;
-    default:
-      // Return default language if specified language is not found
-      return AccommodationDataEn;
+export const getAccommodationData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Acommodation");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return AccommodationDataDE;
+      case "hr":
+        return AccommodationDataHR;
+      case "it":
+        return AccommodationDataIT;
+      default:
+        return AccommodationDataEn;
+    }
   }
+  return {
+    data: [
+      createAccommodation(
+        live.Acommodation.subtitle,
+        live.Acommodation.title,
+        live.Acommodation.card_title,
+        live.Acommodation.card_des,
+        live.Acommodation.card_des2,
+        live.Acommodation.card_des3
+      ),
+    ],
+  };
 };

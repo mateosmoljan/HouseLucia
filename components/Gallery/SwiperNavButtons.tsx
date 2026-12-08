@@ -3,11 +3,13 @@
 import { IoIosArrowRoundForward } from "react-icons/io";
 import { IoIosArrowRoundBack } from "react-icons/io";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { lightboxLabels } from "@/lib/lightboxLabels";
 
 export function NextArrow(props: any) {
   const { onClick } = props;
-  const labels = lightboxLabels(useLocale());
+  const messages = useSiteMessages();
+  const labels = lightboxLabels(useLocale(), messages);
   return (
     <>
       <button
@@ -29,7 +31,8 @@ export function NextArrow(props: any) {
 
 export function PrevArrow(props: any) {
   const { onClick } = props;
-  const labels = lightboxLabels(useLocale());
+  const messages = useSiteMessages();
+  const labels = lightboxLabels(useLocale(), messages);
   return (
     <>
       <button

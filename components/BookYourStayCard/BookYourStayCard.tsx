@@ -1,10 +1,12 @@
 import { getBookStayData } from "@/lib/bookStay";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { Link } from "@/navigation";
 
 function BookYourStayCard() {
   const localeActive = useLocale();
-  const BookStayData = getBookStayData(localeActive);
+  const messages = useSiteMessages();
+  const BookStayData = getBookStayData(localeActive, messages);
   return (
     <div
       className={`flex flex-col gap-4 px-3 py-6 custom_border shadow-md hover:shadow-xl rounded-md `}

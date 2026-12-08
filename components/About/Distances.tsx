@@ -4,10 +4,12 @@ import { useEffect, useState } from "react";
 import { getDistancesData } from "../../lib/LocationDistance";
 import GoogleMaps from "./GoogleMaps";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 function Distances() {
   const localeActive = useLocale();
-  const DistancesData = getDistancesData(localeActive);
+  const messages = useSiteMessages();
+  const DistancesData = getDistancesData(localeActive, messages);
   const totalLocations = DistancesData.locations.length;
   const [showMap, setShowMap] = useState<boolean>(false);
 

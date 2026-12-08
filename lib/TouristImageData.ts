@@ -14,6 +14,7 @@ import image12 from "@/public/assets/images/beach.jpg";
 import image13 from "@/public/assets/images/beach2.jpg";
 import image14 from "@/public/assets/images/kamenjak.jpg";
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -101,18 +102,26 @@ export const TouristGuideDataIT: DataObject = {
   ),
 };
 
-export const getTouristGuideData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return TouristGuideDataEn;
-    case "de":
-      return TouristGuideDataDE;
-    case "hr":
-      return TouristGuideDataHR;
-    case "it":
-      return TouristGuideDataIT;
-    default:
-      // Return default language if specified language is not found
-      return TouristGuideDataEn;
+export const getTouristGuideData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Tourist_Guide");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return TouristGuideDataDE;
+      case "hr":
+        return TouristGuideDataHR;
+      case "it":
+        return TouristGuideDataIT;
+      default:
+        return TouristGuideDataEn;
+    }
   }
+  return {
+    data: replaceTouristGuide(
+      TouristImageData,
+      live.Tourist_Guide.subtitle,
+      live.Tourist_Guide.title,
+      live.Tourist_Guide.image_des
+    ),
+  };
 };

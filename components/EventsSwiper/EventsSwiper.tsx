@@ -14,15 +14,17 @@ import { MdKeyboardArrowDown } from "react-icons/md";
 import { SwiperNavButtons } from "./SwiperNavButton";
 import { getHeadSwiperLib } from "@/lib/HeadSwiperLib";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 export default function EventsSwiper() {
   const localeActive = useLocale();
+  const messages = useSiteMessages();
 
   const pagination = {
     clickable: true,
   };
 
-  const headSwiperLib = getHeadSwiperLib(localeActive);
+  const headSwiperLib = getHeadSwiperLib(localeActive, messages);
 
   return (
     <section className="h-[30vh] md:h-[30vh] lg:h-[40vh] w-full relative">

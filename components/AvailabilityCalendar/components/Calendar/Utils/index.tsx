@@ -17,6 +17,7 @@ import {
   DayOffset,
 } from "./../types";
 import { useLocale, useTranslations } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { getCalendarData } from "@/lib/Calendar";
 
 const dateFormat = "M-D-YYYY";
@@ -52,7 +53,8 @@ export const isValidMonthsOption = (numOfMonths: number): boolean => {
 
 export const getMonthName = (month: number): string | undefined => {
   const localeActive = useLocale();
-  const CalendarData = getCalendarData(localeActive);
+  const messages = useSiteMessages();
+  const CalendarData = getCalendarData(localeActive, messages);
   const months: IGetMonthName = {
     1: CalendarData.data[0].one,
     2: CalendarData.data[0].two,

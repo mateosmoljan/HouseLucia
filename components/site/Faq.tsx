@@ -1,8 +1,10 @@
-import { faqJsonLd, getFaq, ui } from "@/lib/seo";
+import { getMessages } from "next-intl/server";
+import type { LiveMessages } from "@/lib/cms/content";
 
-function Faq({ locale }: { locale: string }) {
-  const faq = getFaq(locale);
-  const labels = ui(locale);
+async function Faq({ locale }: { locale: string }) {
+  const messages = (await getMessages()) as unknown as LiveMessages;
+  const faq = messages.Faq;
+  const labels = messages.Ui;
 
   return (
     <section className="container pb-4" aria-labelledby="faq-heading">
@@ -27,7 +29,17 @@ function Faq({ locale }: { locale: string }) {
       </div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(locale)) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faq.items.map((item) => ({
+              "@type": "Question",
+              name: item.question,
+              acceptedAnswer: { "@type": "Answer", text: item.answer },
+            })),
+          }),
+        }}
       />
     </section>
   );

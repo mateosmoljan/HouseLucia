@@ -10,6 +10,8 @@ type DataObject = {
   // You can add more arrays or properties if needed
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
+import { defaultDistanceKm } from "@/lib/cms/fixed";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -82,18 +84,33 @@ export const DistancesDataIT: DataObject = {
   ),
 };
 
-export const getDistancesData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return DistancesDataEn;
-    case "de":
-      return DistancesDataDE;
-    case "hr":
-      return DistancesDataHR;
-    case "it":
-      return DistancesDataIT;
-    default:
-      // Return default language if specified language is not found
-      return DistancesDataEn;
+export const getDistancesData = (
+  language: string,
+  source?: SiteMessages & { DistanceKm?: number[] }
+): DataObject => {
+  const kmSame = !source?.DistanceKm || source.DistanceKm === defaultDistanceKm;
+  const live = editedSlice(language, source, "Distances");
+  if ((!live && kmSame) || !source) {
+    switch (language) {
+      case "de":
+        return DistancesDataDE;
+      case "hr":
+        return DistancesDataHR;
+      case "it":
+        return DistancesDataIT;
+      default:
+        return DistancesDataEn;
+    }
   }
+  const places = source.Distances.place;
+  const kilometres = source.DistanceKm ?? defaultDistanceKm;
+  return {
+    locations: Distances.map((location, index) => ({
+      ...location,
+      distance: kilometres[index] ?? location.distance,
+      place: places[index],
+      button: source.Distances.button,
+      title: source.Distances.title,
+    })),
+  };
 };

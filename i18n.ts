@@ -1,14 +1,14 @@
-import {notFound} from 'next/navigation';
-import {getRequestConfig} from 'next-intl/server';
- 
-// Can be imported from a shared config
-const locales = ['en', 'de', 'hr', 'it'];
- 
-export default getRequestConfig(async ({locale}) => {
-  // Validate that the incoming `locale` parameter is valid
-  if (!locales.includes(locale as any)) notFound();
- 
+import { notFound } from "next/navigation";
+import { getRequestConfig } from "next-intl/server";
+import type { AbstractIntlMessages } from "next-intl";
+import { loadLocaleContent } from "@/lib/cms/content";
+
+const locales = ["en", "de", "hr", "it"];
+
+export default getRequestConfig(async ({ locale }) => {
+  if (!locales.includes(locale as string)) notFound();
+
   return {
-    messages: (await import(`@/messages/${locale}.json`)).default
+    messages: (await loadLocaleContent(locale as string)) as unknown as AbstractIntlMessages,
   };
 });

@@ -11,6 +11,7 @@ import { getTitleData } from "@/lib/title";
 import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import { useLocale, useTranslations } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 
 export async function generateMetadata({
   params: { locale },
@@ -22,9 +23,10 @@ export async function generateMetadata({
 
 function Pricelist() {
   const localeActive = useLocale();
-  const TitleData = getTitleData(localeActive);
-  const PricelistData = getPricelistData(localeActive);
-  const PaymentConditionsData = getPaymentConditionsData(localeActive);
+  const messages = useSiteMessages();
+  const TitleData = getTitleData(localeActive, messages);
+  const PricelistData = getPricelistData(localeActive, messages);
+  const PaymentConditionsData = getPaymentConditionsData(localeActive, messages);
   const p = useTranslations("Pricelist.list");
   const t = useTranslations("How_Reserve");
   return (

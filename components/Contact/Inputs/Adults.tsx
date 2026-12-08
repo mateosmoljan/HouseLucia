@@ -7,12 +7,14 @@ import {
   SelectChangeEvent,
 } from "@mui/material";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import React from "react";
 
 function Adults() {
   const [adults, setAdults] = React.useState("");
   const localeActive = useLocale();
-  const ContactData = getContactData(localeActive);
+  const messages = useSiteMessages();
+  const ContactData = getContactData(localeActive, messages);
 
   const handleChange = (event: SelectChangeEvent) => {
     setAdults(event.target.value as string);
@@ -21,12 +23,12 @@ function Adults() {
   return (
     <FormControl fullWidth>
       <InputLabel id="demo-simple-select-label" className="!font-bold">
-        Adults
+        {messages.Fixed.contact.adults}
       </InputLabel>
       <Select
         required
         labelId="demo-simple-select-label"
-        label="Adults"
+        label={messages.Fixed.contact.adults}
         className="w-full bg-white "
         id="demo-simple-select"
         name="adults"

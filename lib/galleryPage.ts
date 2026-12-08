@@ -18,7 +18,7 @@ type GalleryAlt = {
   towels: string;
 };
 
-const alts: Record<string, GalleryAlt> = {
+export const galleryAltCopy: Record<string, GalleryAlt> = {
   en: {
     kitchen:
       "House Lucia kitchen with white cabinets, a wooden worktop, oven and gas hob",
@@ -74,7 +74,7 @@ const alts: Record<string, GalleryAlt> = {
 };
 
 export function getGalleryPageImages(locale: string) {
-  const copy = alts[locale] ?? alts.en;
+  const copy = galleryAltCopy[locale] ?? galleryAltCopy.en;
   const images = PropertyGalleryLib.images.map((image) => ({ ...image }));
   const replacements: { index: number; src: StaticImageData; alt: string }[] =
     [

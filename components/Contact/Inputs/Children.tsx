@@ -7,12 +7,14 @@ import {
   SelectChangeEvent,
 } from "@mui/material";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import React from "react";
 
 function Children() {
   const [children, setChildren] = React.useState("");
   const localeActive = useLocale();
-  const ContactData = getContactData(localeActive);
+  const messages = useSiteMessages();
+  const ContactData = getContactData(localeActive, messages);
 
   const handleChange = (event: SelectChangeEvent) => {
     setChildren(event.target.value as string);
@@ -21,7 +23,7 @@ function Children() {
   return (
     <FormControl fullWidth>
       <InputLabel id="demo-simple-select-label" className="!font-Bold">
-        Children
+        {messages.Fixed.contact.children}
       </InputLabel>
       <Select
         required
@@ -31,7 +33,7 @@ function Children() {
         size="small"
         name="children"
         value={children}
-        label="Children"
+        label={messages.Fixed.contact.children}
         onChange={handleChange}
       >
         <MenuItem value={1}>0</MenuItem>

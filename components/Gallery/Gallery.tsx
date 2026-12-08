@@ -13,17 +13,19 @@ import { useShowcaseGallery2Context } from "./ShowcaseGallery2";
 import { useGalleryContext } from "../PropertyGallery/PropertyGallery";
 import { useFourGalleryContext } from "./FourGallery";
 import { useLocale } from "next-intl";
+import { useSiteMessages } from "@/lib/cms/useSiteMessages";
 import { lightboxLabels } from "@/lib/lightboxLabels";
 
 type Props = {
   initIndex: number;
-  library: { src: StaticImageData; alt: string }[];
+  library: { src: StaticImageData | string; alt: string; width?: number; height?: number }[];
   onClose?: () => void;
 };
 
 function Gallery({ initIndex, library, onClose }: Props) {
   const locale = useLocale();
-  const labels = lightboxLabels(locale);
+  const messages = useSiteMessages();
+  const labels = lightboxLabels(locale, messages);
   const { setFourGalleryContext } = useFourGalleryContext();
   const { setOpenIndex } = useGlobalContext();
   const { setOpenIndexPropertyGallery } = usePropertyGalleryContext();
@@ -170,7 +172,9 @@ function Gallery({ initIndex, library, onClose }: Props) {
                       src={image.src}
                       alt={image.alt}
                       sizes="100vw"
-                      placeholder="blur"
+                      {...(typeof image.src === "string"
+                        ? { width: image.width || 1600, height: image.height || 1067 }
+                        : { placeholder: "blur" as const })}
                       className="object-contain max-h-[85vh] max-w-[95vw] w-auto h-auto m-auto"
                     />
                   </div>

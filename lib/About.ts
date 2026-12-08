@@ -7,6 +7,7 @@ type TitleData = {
   guest_access_des: string;
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -50,18 +51,26 @@ export const TitleDataIT: TitleData = {
   guest_access_des: itData.About.guest_access.des,
 };
 
-export const getAboutData = (language: string): TitleData => {
-  switch (language) {
-    case "en":
-      return TitleDataEn;
-    case "de":
-      return TitleDataDE;
-    case "hr":
-      return TitleDataHR;
-    case "it":
-      return TitleDataIT;
-    default:
-      // Return default language if specified language is not found
-      return TitleDataEn;
+export const getAboutData = (language: string, source?: SiteMessages): TitleData => {
+  const live = editedSlice(language, source, "About");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return TitleDataDE;
+      case "hr":
+        return TitleDataHR;
+      case "it":
+        return TitleDataIT;
+      default:
+        return TitleDataEn;
+    }
   }
+  return {
+    des: live.About.des,
+    the_space_title: live.About.the_space.title,
+    the_space_des: live.About.the_space.des,
+    the_space_des2: live.About.the_space.des2,
+    guest_access_title: live.About.guest_access.title,
+    guest_access_des: live.About.guest_access.des,
+  };
 };

@@ -20,6 +20,7 @@ type DataObject = {
   data: TitleData[];
 };
 
+import { editedSlice, type SiteMessages } from "@/lib/cms/bundled";
 import enData from "@/messages/en.json";
 import deData from "@/messages/de.json";
 import hrData from "@/messages/hr.json";
@@ -151,18 +152,40 @@ export const FeaturesDataIT: DataObject = {
   ],
 };
 
-export const getFeaturesTitleData = (language: string): DataObject => {
-  switch (language) {
-    case "en":
-      return FeaturesDataEn;
-    case "de":
-      return FeaturesDataDE;
-    case "hr":
-      return FeaturesDataHR;
-    case "it":
-      return FeaturesDataIT;
-    default:
-      // Return default language if specified language is not found
-      return FeaturesDataEn;
+export const getFeaturesTitleData = (language: string, source?: SiteMessages): DataObject => {
+  const live = editedSlice(language, source, "Villa_Features");
+  if (!live) {
+    switch (language) {
+      case "de":
+        return FeaturesDataDE;
+      case "hr":
+        return FeaturesDataHR;
+      case "it":
+        return FeaturesDataIT;
+      default:
+        return FeaturesDataEn;
+    }
   }
+  const features = live.Villa_Features;
+  return {
+    data: [
+      createFeaturesTitle(
+        features.title,
+        features.title2,
+        features.title3,
+        features.title4,
+        features.title5,
+        features.title6,
+        features.title7,
+        features.title8,
+        features.title9,
+        features.title10,
+        features.title11,
+        features.title12,
+        features.title13,
+        features.title14,
+        features.button
+      ),
+    ],
+  };
 };
