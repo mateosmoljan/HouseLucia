@@ -17,7 +17,6 @@ export default function LoginForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          email: form.get("email"),
           password: form.get("password"),
         }),
       });
@@ -42,18 +41,7 @@ export default function LoginForm() {
         <img src="/assets/images/logo.png" alt="House Lucia" className="h-12 w-12 object-contain" />
         <h1 className="mt-4 text-2xl font-semibold tracking-tight">Prijava</h1>
         <p className="mt-1 text-sm text-zinc-500">Samo za domaćina. Nema javne registracije.</p>
-        <label className="mt-6 block text-sm font-medium" htmlFor="email">
-          E-mail
-        </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="username"
-          required
-          className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-base"
-        />
-        <label className="mt-4 block text-sm font-medium" htmlFor="password">
+        <label className="mt-6 block text-sm font-medium" htmlFor="password">
           Lozinka
         </label>
         <input

@@ -8,7 +8,8 @@ type Status = {
   databaseReachable: boolean;
   blob: boolean;
   auth: boolean;
-  hostEmail: string;
+  passwordHash: boolean;
+  sessionSecret: boolean;
 };
 
 export default function SettingsPanel() {
@@ -41,9 +42,8 @@ export default function SettingsPanel() {
   }
 
   const rows = [
-    ["HOST_EMAIL", status?.auth ? "Postavljeno" : "Nedostaje"],
-    ["HOST_PASSWORD_HASH", status?.auth ? "Postavljeno" : "Nedostaje"],
-    ["SESSION_SECRET", status?.auth ? "Postavljeno" : "Nedostaje"],
+    ["HOST_PASSWORD_HASH", status?.passwordHash ? "Postavljeno" : "Nedostaje"],
+    ["SESSION_SECRET", status?.sessionSecret ? "Postavljeno" : "Nedostaje"],
     ["DATABASE_URL", status?.database ? "Postavljeno" : "Nedostaje"],
     ["BLOB_READ_WRITE_TOKEN", status?.blob ? "Postavljeno" : "Nedostaje"],
   ];
@@ -64,7 +64,6 @@ export default function SettingsPanel() {
           </div>
         ))}
       </div>
-      {status?.hostEmail && <p className="text-sm text-zinc-600">E-mail domaćina: {status.hostEmail}</p>}
       <section className="rounded-2xl border border-zinc-200 bg-white p-4 text-sm leading-6 text-zinc-700">
         <h2 className="font-semibold text-zinc-900">Što vlasnik klikne na Vercelu</h2>
         <ol className="mt-2 list-decimal space-y-2 pl-5">
@@ -72,7 +71,7 @@ export default function SettingsPanel() {
           <li>Create Database, odaberi Neon, plan Free, i poveži ga s projektom. To postavlja DATABASE_URL.</li>
           <li>U Storage odaberi Blob, Create Store, i poveži ga s projektom. To postavlja BLOB_READ_WRITE_TOKEN.</li>
           <li>
-            Settings, Environment Variables: dodaj HOST_EMAIL, HOST_PASSWORD_HASH i SESSION_SECRET za Production i Preview.
+            Settings, Environment Variables: dodaj HOST_PASSWORD_HASH i SESSION_SECRET za Production i Preview. Prijava je samo lozinkom.
             Hash lozinke: <code>node scripts/hash-host-password.mjs</code>
           </li>
           <li>Redeploy preview. Zatim se prijavi na /admin i ovdje klikni Uvezi izvorni sadržaj.</li>

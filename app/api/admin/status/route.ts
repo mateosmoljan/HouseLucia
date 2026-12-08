@@ -15,7 +15,8 @@ export async function GET() {
     databaseReachable: databaseConfigured() ? docs.length >= 0 && (await probe()) : false,
     blob: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
     auth: authConfigured(),
-    hostEmail: process.env.HOST_EMAIL ?? "",
+    passwordHash: Boolean(process.env.HOST_PASSWORD_HASH),
+    sessionSecret: Boolean(process.env.SESSION_SECRET),
     documents: docs.map((doc) => ({
       id: doc.id,
       updatedAt: doc.updated_at,

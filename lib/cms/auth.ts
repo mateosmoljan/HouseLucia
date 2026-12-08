@@ -10,14 +10,10 @@ const MAX_ATTEMPTS = 5;
 
 const memoryAttempts = new Map<string, { count: number; reset: number }>();
 
-export type HostSession = { email: string; exp: number };
+export type HostSession = { role: "host"; exp: number };
 
 export function authConfigured() {
-  return Boolean(
-    process.env.HOST_EMAIL &&
-      process.env.HOST_PASSWORD_HASH &&
-      process.env.SESSION_SECRET
-  );
+  return Boolean(process.env.HOST_PASSWORD_HASH && process.env.SESSION_SECRET);
 }
 
 export function clientIp(request: Request) {
@@ -43,9 +39,9 @@ function sign(body: string) {
   return createHmac("sha256", secret).update(body).digest("base64url");
 }
 
-export function createSessionToken(email: string) {
+export function createSessionToken() {
   const body = Buffer.from(
-    JSON.stringify({ email, exp: Date.now() + MAX_AGE_SECONDS * 1000 })
+    JSON.stringify({ role: "host", exp: Date.now() + MAX_AGE_SECONDS * 1000 })
   ).toString("base64url");
   return `${body}.${sign(body)}`;
 }
@@ -60,10 +56,9 @@ export function readSessionToken(token: string | undefined | null): HostSession 
   if (left.length !== right.length || !timingSafeEqual(left, right)) return null;
   try {
     const payload = JSON.parse(Buffer.from(body, "base64url").toString("utf8")) as HostSession;
-    if (!payload.email || typeof payload.exp !== "number" || payload.exp < Date.now()) {
+    if (payload.role !== "host" || typeof payload.exp !== "number" || payload.exp < Date.now()) {
       return null;
     }
-    if (payload.email.toLowerCase() !== process.env.HOST_EMAIL?.toLowerCase()) return null;
     return payload;
   } catch {
     return null;
@@ -128,20 +123,15 @@ export async function clearLoginFailures(ip: string) {
   await dbQuery("DELETE FROM login_attempts WHERE ip = $1", [ip]);
 }
 
-export async function verifyHost(email: string, password: string) {
+export async function verifyHost(password: string) {
   if (!authConfigured()) return "unconfigured" as const;
-  if (!email || !password || password.length > 200 || email.length > 200) {
+  if (!password || password.length > 200) return "invalid" as const;
+  try {
+    const passwordMatch = await bcrypt.compare(password, process.env.HOST_PASSWORD_HASH!);
+    return passwordMatch ? ("ok" as const) : ("invalid" as const);
+  } catch {
     return "invalid" as const;
   }
-  const emailMatch =
-    email.trim().toLowerCase() === process.env.HOST_EMAIL!.trim().toLowerCase();
-  let passwordMatch = false;
-  try {
-    passwordMatch = await bcrypt.compare(password, process.env.HOST_PASSWORD_HASH!);
-  } catch {
-    passwordMatch = false;
-  }
-  return emailMatch && passwordMatch ? ("ok" as const) : ("invalid" as const);
 }
 
 export function newSecret() {

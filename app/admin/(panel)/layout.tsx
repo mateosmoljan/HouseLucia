@@ -7,5 +7,5 @@ export const dynamic = "force-dynamic";
 export default function PanelLayout({ children }: { children: React.ReactNode }) {
   const session = getSession();
   if (!session) redirect("/admin/login");
-  return <AdminShell email={session.email}>{children}</AdminShell>;
+  return <AdminShell>{children}</AdminShell>;
 }

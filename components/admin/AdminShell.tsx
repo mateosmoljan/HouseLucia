@@ -22,13 +22,7 @@ export function useAdminDirty() {
   return useContext(DirtyContext);
 }
 
-export default function AdminShell({
-  email,
-  children,
-}: {
-  email: string;
-  children: React.ReactNode;
-}) {
+export default function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -85,7 +79,6 @@ export default function AdminShell({
         >
           Pogledaj stranicu
         </a>
-        <p className="truncate px-3 text-xs text-zinc-500">{email}</p>
         <button
           type="button"
           onClick={logout}

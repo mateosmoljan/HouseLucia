@@ -8,7 +8,6 @@ type Status = {
   databaseReachable: boolean;
   blob: boolean;
   auth: boolean;
-  hostEmail: string;
   documents: { id: string; updatedAt: string }[];
 };
 
@@ -85,9 +84,6 @@ export default function Overview() {
           Uredi slike
         </Link>
       </div>
-      {status?.hostEmail && (
-        <p className="text-xs text-zinc-500">Domaćin: {status.hostEmail}</p>
-      )}
     </div>
   );
 }

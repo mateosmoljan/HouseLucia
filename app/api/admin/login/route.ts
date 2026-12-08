@@ -20,7 +20,7 @@ export async function POST(request: Request) {
   }
   if (!authConfigured()) {
     return NextResponse.json(
-      { error: "Prijava nije konfigurirana. Postavite HOST_EMAIL, HOST_PASSWORD_HASH i SESSION_SECRET." },
+      { error: "Prijava nije konfigurirana. Postavite HOST_PASSWORD_HASH i SESSION_SECRET." },
       { status: 503 }
     );
   }
@@ -33,15 +33,15 @@ export async function POST(request: Request) {
     );
   }
 
-  const body = (await request.json().catch(() => null)) as { email?: string; password?: string } | null;
-  const result = await verifyHost(body?.email ?? "", body?.password ?? "");
+  const body = (await request.json().catch(() => null)) as { password?: string } | null;
+  const result = await verifyHost(body?.password ?? "");
   if (result !== "ok") {
     await recordLoginFailure(ip);
-    return NextResponse.json({ error: "E-mail ili lozinka nisu ispravni." }, { status: 401 });
+    return NextResponse.json({ error: "Lozinka nije ispravna." }, { status: 401 });
   }
 
   await clearLoginFailures(ip);
   const response = NextResponse.json({ ok: true });
-  response.headers.set("Set-Cookie", sessionCookie(createSessionToken(body!.email!.trim())));
+  response.headers.set("Set-Cookie", sessionCookie(createSessionToken()));
   return response;
 }
