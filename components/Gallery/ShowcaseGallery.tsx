@@ -3,7 +3,7 @@ import Image from "next/image";
 import { createContext, useContext, useState } from "react";
 import Gallery from "./Gallery";
 import { MdPhotoCamera } from "react-icons/md";
-import { PropertyGalleryLib } from "@/lib/property_gallery";
+import { getGalleryPageImages } from "@/lib/galleryPage";
 import { useLocale } from "next-intl";
 import { getTitleData } from "@/lib/title";
 
@@ -30,6 +30,7 @@ function ShowcaseGallery() {
 
   const localeActive = useLocale();
   const TitleData = getTitleData(localeActive);
+  const images = getGalleryPageImages(localeActive);
 
   return (
     <section>
@@ -46,11 +47,11 @@ function ShowcaseGallery() {
           value={{ openIndexPropertyGallery, setOpenIndexPropertyGallery }}
         >
           <div className="w-full flex flex-col sm:flex-row gap-3 sm:h-96 ">
-            {PropertyGalleryLib.images.length > 0 && (
+            {images.length > 0 && (
               <div className=" rounded-md sm:w-1/2 w-full">
                 <Image
-                  src={PropertyGalleryLib.images[0].src}
-                  alt={PropertyGalleryLib.images[0].alt}
+                  src={images[0].src}
+                  alt={images[0].alt}
                   sizes="(max-width: 640px) 100vw, 50vw"
                   placeholder="blur"
                   className="cursor-pointer object-cover rounded-md block w-full h-full hover:opacity-90"
@@ -59,7 +60,7 @@ function ShowcaseGallery() {
               </div>
             )}
             <div className="grid grid-cols-2 sm:w-1/2 w-full gap-3">
-              {PropertyGalleryLib.images.slice(1, 5).map((image, index) => (
+              {images.slice(1, 5).map((image, index) => (
                 <div
                   key={index}
                   className="w-full h-full rounded-md flex relative"
@@ -90,7 +91,7 @@ function ShowcaseGallery() {
 
           {openIndexPropertyGallery && (
             <Gallery
-              library={PropertyGalleryLib.images}
+              library={images}
               initIndex={activeIndex}
             />
           )}
