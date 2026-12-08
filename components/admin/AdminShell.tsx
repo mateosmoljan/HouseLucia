@@ -106,11 +106,7 @@ export default function AdminShell({ children }: { children: React.ReactNode }) 
               <Menu size={22} />
             </button>
             <p className="min-w-0 flex-1 text-sm font-semibold leading-tight">Upravljanje</p>
-            <Link
-              href="/hr"
-              target="_blank"
-              className="inline-flex min-h-11 items-center rounded-lg px-2 text-sm font-medium leading-tight text-[#755B3E]"
-            >
+            <Link href="/hr" target="_blank" className="admin-action admin-action-primary">
               Pogledaj stranicu
             </Link>
           </header>

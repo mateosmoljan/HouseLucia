@@ -50,7 +50,7 @@ export default function Overview() {
           href="/hr"
           target="_blank"
           rel="noreferrer"
-          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#755B3E] px-4 text-sm font-semibold text-white sm:w-auto"
+          className="admin-action admin-action-primary"
         >
           Pogledaj stranicu
         </a>
@@ -83,10 +83,10 @@ export default function Overview() {
         </ul>
       </div>
       <div className="flex flex-wrap gap-3 text-sm">
-        <Link href="/admin/tekstovi" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 font-medium sm:w-auto">
+        <Link href="/admin/tekstovi" className="admin-action admin-action-secondary">
           Uredi tekstove
         </Link>
-        <Link href="/admin/slike" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 font-medium sm:w-auto">
+        <Link href="/admin/slike" className="admin-action admin-action-secondary">
           Uredi slike
         </Link>
       </div>
