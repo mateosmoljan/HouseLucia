@@ -32,9 +32,9 @@ export default function Overview() {
   }, []);
 
   const cards = [
-    ["Baza", status?.databaseReachable ? "Spojena" : status?.database ? "Nedostupna" : "Nije postavljena"],
-    ["Blob", status?.blob ? "Spojen" : "Nije postavljen"],
-    ["Prijava", status?.auth ? "Spremna" : "Nedostaju varijable"],
+    ["Baza", status?.databaseReachable ? "spojena" : "nije spojena"],
+    ["Slike", status?.blob ? "spremanje radi" : "spremanje još ne radi"],
+    ["Prijava", status?.auth ? "radi" : "nije spremna"],
   ];
 
   return (
@@ -50,16 +50,22 @@ export default function Overview() {
           href="/hr"
           target="_blank"
           rel="noreferrer"
-          className="rounded-lg bg-[#755B3E] px-4 py-2 text-sm font-semibold text-white"
+          className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#755B3E] px-4 text-sm font-semibold text-white sm:w-auto"
         >
           Pogledaj stranicu
         </a>
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
-        {cards.map(([label, value]) => (
-          <div key={label} className="rounded-2xl border border-zinc-200 bg-white p-4">
-            <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">{label}</p>
-            <p className="mt-2 text-lg font-semibold">{value}</p>
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
+        {cards.map(([label, value], index) => (
+          <div
+            key={label}
+            className={`min-w-0 rounded-2xl border border-zinc-200 bg-white p-4 ${
+              index === cards.length - 1 ? "col-span-2 lg:col-span-1" : ""
+            }`}
+          >
+            <p className="break-words text-base font-semibold leading-snug">
+              {label}: {value}
+            </p>
           </div>
         ))}
       </div>
@@ -67,9 +73,9 @@ export default function Overview() {
         <div className="border-b border-zinc-100 px-4 py-3 text-sm font-semibold">Javne stranice</div>
         <ul>
           {pages.map(([label, href]) => (
-            <li key={href} className="flex items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3 last:border-0">
+            <li key={href} className="flex min-h-11 items-center justify-between gap-3 border-b border-zinc-100 px-4 py-2 last:border-0">
               <span className="text-sm">{label}</span>
-              <a href={href} target="_blank" rel="noreferrer" className="text-sm font-medium text-[#755B3E]">
+              <a href={href} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center text-sm font-medium text-[#755B3E]">
                 Otvori
               </a>
             </li>
@@ -77,10 +83,10 @@ export default function Overview() {
         </ul>
       </div>
       <div className="flex flex-wrap gap-3 text-sm">
-        <Link href="/admin/tekstovi" className="rounded-lg border border-zinc-300 bg-white px-4 py-2 font-medium">
+        <Link href="/admin/tekstovi" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 font-medium sm:w-auto">
           Uredi tekstove
         </Link>
-        <Link href="/admin/slike" className="rounded-lg border border-zinc-300 bg-white px-4 py-2 font-medium">
+        <Link href="/admin/slike" className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-zinc-300 bg-white px-4 font-medium sm:w-auto">
           Uredi slike
         </Link>
       </div>

@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { writeDoc } from "@/lib/cms/db";
 import { databaseConfigured } from "@/lib/cms/db";
 import { requireHost, requireHostRead } from "@/lib/cms/guard";
-import { editorMedia, mediaCollections, staticMediaCatalog, withSizes, type MediaDocument } from "@/lib/cms/media";
+import { withoutBrokenItems } from "@/lib/cms/gallery-save.mjs";
+import { editorMedia, mediaCollections, staticMediaCatalog, withSizes, type MediaCollectionId, type MediaDocument } from "@/lib/cms/media";
 import { revalidatePublicSite } from "@/lib/cms/revalidate";
 
 export const runtime = "nodejs";
@@ -21,7 +22,7 @@ export async function PUT(request: Request) {
   if (denied) return denied;
   if (!databaseConfigured()) {
     return NextResponse.json(
-      { error: "Baza nije spojena. Povežite besplatnu bazu u Vercelu." },
+      { error: "Baza nije spojena." },
       { status: 503 }
     );
   }
@@ -29,8 +30,14 @@ export async function PUT(request: Request) {
   if (!body?.collections) {
     return NextResponse.json({ error: "Nedostaju fotografije." }, { status: 400 });
   }
+  const collections = {} as MediaDocument["collections"];
+  for (const key of Object.keys(body.collections) as MediaCollectionId[]) {
+    const collection = body.collections[key];
+    if (!collection?.items) continue;
+    collections[key] = { ...collection, items: withoutBrokenItems(collection.items) };
+  }
   try {
-    await writeDoc("media", body);
+    await writeDoc("media", { collections });
     revalidatePublicSite();
     return NextResponse.json({ ok: true });
   } catch {

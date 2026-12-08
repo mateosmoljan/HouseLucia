@@ -50,12 +50,12 @@ export default function LoginForm() {
           type="password"
           autoComplete="current-password"
           required
-          className="mt-1 w-full rounded-lg border border-zinc-300 px-3 py-2 text-base"
+          className="mt-1 min-h-11 w-full rounded-lg border border-zinc-300 px-3 text-base"
         />
         <button
           type="submit"
           disabled={pending}
-          className="mt-6 w-full rounded-lg bg-[#755B3E] px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-60"
+          className="mt-6 inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#755B3E] px-4 text-sm font-semibold text-white disabled:opacity-60"
         >
           {pending ? "Prijava…" : "Prijavi se"}
         </button>

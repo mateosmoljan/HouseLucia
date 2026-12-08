@@ -16,7 +16,7 @@ const nextConfig = {
     ],
   },
   experimental: {
-    serverComponentsExternalPackages: ["@neondatabase/serverless", "pg", "sharp"],
+    serverComponentsExternalPackages: ["@neondatabase/serverless", "@vercel/blob", "pg", "sharp", "undici"],
   },
   compress: true,
   poweredByHeader: false,

@@ -111,12 +111,12 @@ export default function TextEditor() {
           <h1 className="text-2xl font-semibold tracking-tight">Tekstovi</h1>
           <p className="mt-1 text-sm text-zinc-500">Četiri jezika jedan pored drugoga. Na telefonu odaberite jezik.</p>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
           <a
             href={page.href}
             target="_blank"
             rel="noreferrer"
-            className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-300 bg-white px-3 text-sm font-medium"
           >
             Pogledaj stranicu
           </a>
@@ -124,7 +124,7 @@ export default function TextEditor() {
             type="button"
             onClick={save}
             disabled={pending || !dirty}
-            className="rounded-lg bg-[#755B3E] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#755B3E] px-4 text-sm font-semibold text-white disabled:opacity-50"
           >
             {pending ? "Spremanje…" : "Spremi"}
           </button>
@@ -132,16 +132,16 @@ export default function TextEditor() {
       </div>
       {!database && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Baza još nije spojena. Tekstove možete pregledati, a spremanje će raditi nakon povezivanja Neona.
+          Baza nije spojena. Tekstove možete pregledati, a spremanje će raditi kad baza bude spojena.
         </p>
       )}
-      <div className="flex gap-2 overflow-x-auto pb-1">
+      <div className="flex flex-wrap gap-2">
         {textPages.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setPageId(item.id)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-sm ${
+            className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm ${
               item.id === page.id ? "bg-[#755B3E] text-white" : "bg-white text-zinc-700 ring-1 ring-zinc-200"
             }`}
           >
@@ -151,15 +151,17 @@ export default function TextEditor() {
       </div>
       {"note" in page && page.note && <p className="text-sm text-zinc-500">{page.note}</p>}
       <div className="flex flex-wrap items-center gap-2">
-        <div className="flex rounded-lg bg-white p-1 ring-1 ring-zinc-200 lg:hidden">
+        <div className="grid w-full grid-cols-4 gap-1 rounded-lg bg-white p-1 ring-1 ring-zinc-200 lg:hidden" aria-label="Jezik teksta">
           {contentLocales.map((locale) => (
             <button
               key={locale}
               type="button"
               onClick={() => setLang(locale)}
-              className={`rounded-md px-3 py-1 text-sm font-medium ${lang === locale ? "bg-[#755B3E] text-white" : ""}`}
+              className={`inline-flex min-h-11 items-center justify-center rounded-md text-sm font-medium ${
+                lang === locale ? "bg-[#755B3E] text-white" : ""
+              }`}
             >
-              {locale.toUpperCase()}
+              {locale === "hr" ? "HR" : locale === "en" ? "EN" : locale === "it" ? "IT" : "DE"}
             </button>
           ))}
         </div>
@@ -167,7 +169,7 @@ export default function TextEditor() {
           value={query}
           onChange={(event) => setQuery(event.target.value)}
           placeholder="Pretraži polja"
-          className="min-w-[12rem] flex-1 rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm"
+          className="min-h-11 w-full min-w-0 rounded-lg border border-zinc-300 bg-white px-3 text-base"
         />
       </div>
       {groups.map((group) => (
@@ -203,7 +205,7 @@ export default function TextEditor() {
                             value={String(getAtPath(locales[locale], path) ?? "")}
                             rows={long ? 4 : 2}
                             onChange={(event) => update(locale, path, event.target.value, numeric)}
-                            className="w-full rounded-lg border border-zinc-200 px-2 py-1.5 text-sm"
+                            className="min-h-11 w-full max-w-full rounded-lg border border-zinc-200 px-2 py-1.5 text-base"
                           />
                         </label>
                       ))}

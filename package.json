@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npm run partytown && next build",
+    "build": "node --test lib/cms/gallery-save.test.mjs && npm run partytown && next build",
+    "test": "node --test lib/cms/gallery-save.test.mjs",
     "partytown": "partytown copylib public/~partytown",
     "start": "next start",
     "hash-password": "node scripts/hash-host-password.mjs",
@@ -24,6 +25,7 @@
     "@mui/x-date-pickers": "^6.19.5",
     "@mui/x-date-pickers-pro": "^6.19.5",
     "@neondatabase/serverless": "^1.2.2",
+    "@vercel/blob": "^2.9.0",
     "bcryptjs": "^3.0.3",
     "clsx": "^2.0.0",
     "date-fns": "^3.3.1",

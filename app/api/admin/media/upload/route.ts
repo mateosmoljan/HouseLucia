@@ -1,8 +1,10 @@
+import { put } from "@vercel/blob";
 import { randomUUID } from "crypto";
 import fs from "fs";
 import path from "path";
 import sharp from "sharp";
 import { NextResponse } from "next/server";
+import { mediaPathname } from "@/lib/cms/gallery-save.mjs";
 import { requireHost } from "@/lib/cms/guard";
 
 export const runtime = "nodejs";
@@ -10,37 +12,25 @@ export const dynamic = "force-dynamic";
 
 const MAX_BYTES = 12_000_000;
 
-async function storeFile(filename: string, data: Buffer, contentType: string) {
+async function storeFile(id: string, extension: "webp" | "avif", data: Buffer, contentType: string) {
+  const pathname = mediaPathname(id, extension);
   const token = process.env.BLOB_READ_WRITE_TOKEN;
   if (token) {
-    const response = await fetch(
-      `https://vercel.com/api/blob/?pathname=${encodeURIComponent(filename)}`,
-      {
-        method: "PUT",
-        headers: {
-          authorization: `Bearer ${token}`,
-          "x-api-version": "7",
-          "x-content-type": contentType,
-          "x-vercel-blob-access": "public",
-          "x-add-random-suffix": "0",
-          "content-length": String(data.length),
-        },
-        body: new Uint8Array(data),
-      }
-    );
-    if (!response.ok) throw new Error("blob-upload");
-    const payload = (await response.json()) as { url?: string };
-    if (!payload.url) throw new Error("blob-upload");
-    return payload.url;
+    const blob = await put(pathname, data, {
+      access: "public",
+      contentType,
+      addRandomSuffix: false,
+      token,
+    });
+    if (!blob.url) throw new Error("blob-upload");
+    return blob.url;
   }
-  if (process.env.VERCEL) {
-    throw new Error("blob-missing");
-  }
+  if (process.env.VERCEL) throw new Error("blob-missing");
   const dir = path.join(process.cwd(), "public", "cms-uploads");
   fs.mkdirSync(dir, { recursive: true });
-  const base = path.basename(filename);
-  fs.writeFileSync(path.join(dir, base), data);
-  return `/cms-uploads/${base}`;
+  const filename = `${id}.${extension}`;
+  fs.writeFileSync(path.join(dir, filename), data);
+  return `/cms-uploads/${filename}`;
 }
 
 export async function POST(request: Request) {
@@ -72,8 +62,8 @@ export async function POST(request: Request) {
     const avif = await resized.clone().avif({ quality: 50 }).toBuffer();
     const saved = await sharp(webp).metadata();
     const id = randomUUID();
-    const src = await storeFile(`house-lucia/${id}.webp`, webp, "image/webp");
-    const avifSrc = await storeFile(`house-lucia/${id}.avif`, avif, "image/avif");
+    const src = await storeFile(id, "webp", webp, "image/webp");
+    const avifSrc = await storeFile(id, "avif", avif, "image/avif");
     return NextResponse.json({
       src,
       avifSrc,
@@ -85,7 +75,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error: missing
-          ? "Vercel Blob nije spojen. U projektu otvorite Storage, stvorite Blob spremište i povežite ga."
+          ? "Spremanje slika još ne radi. Spojite spremište slika u projektu."
           : "Obrada fotografije nije uspjela.",
       },
       { status: missing ? 503 : 500 }

@@ -42,10 +42,10 @@ export default function SettingsPanel() {
   }
 
   const rows = [
-    ["Lozinka domaćina", status?.passwordHash ? "Postavljeno" : "Nedostaje"],
-    ["Tajna sesije", status?.sessionSecret ? "Postavljeno" : "Nedostaje"],
-    ["Baza podataka", status?.database ? "Postavljeno" : "Nedostaje"],
-    ["Spremište fotografija", status?.blob ? "Postavljeno" : "Nedostaje"],
+    ["Lozinka", status?.passwordHash ? "postavljena" : "nedostaje"],
+    ["Tajna sesije", status?.sessionSecret ? "postavljena" : "nedostaje"],
+    ["Baza", status?.databaseReachable ? "spojena" : "nije spojena"],
+    ["Slike", status?.blob ? "spremanje radi" : "spremanje još ne radi"],
   ];
 
   return (
@@ -53,34 +53,31 @@ export default function SettingsPanel() {
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">Postavke</h1>
         <p className="mt-1 text-sm text-zinc-500">
-          Lozinka se ne mijenja ovdje. Nova lozinka ide u varijablu lozinke na Vercelu.
+          Lozinka se ne mijenja ovdje. Nova lozinka upisuje se u tajne postavke projekta.
         </p>
       </div>
       <div className="rounded-2xl border border-zinc-200 bg-white">
         {rows.map(([label, value]) => (
-          <div key={label} className="flex items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3 last:border-0">
+          <div key={label} className="flex min-h-11 items-center justify-between gap-3 border-b border-zinc-100 px-4 py-3 last:border-0">
             <p className="text-sm font-medium">{label}</p>
             <span className="text-sm text-zinc-600">{value}</span>
           </div>
         ))}
       </div>
       <section className="rounded-2xl border border-zinc-200 bg-white p-4 text-sm leading-6 text-zinc-700">
-        <h2 className="font-semibold text-zinc-900">Što vlasnik klikne na Vercelu</h2>
+        <h2 className="font-semibold text-zinc-900">Kako spojiti spremanje</h2>
         <ol className="mt-2 list-decimal space-y-2 pl-5">
-          <li>Otvori projekt house-lucia, pa Storage.</li>
-          <li>Create Database, odaberi Neon, plan Free, i poveži ga s projektom. To spaja bazu.</li>
-          <li>U Storage odaberi Blob, Create Store, i poveži ga s projektom. To spaja spremište fotografija.</li>
-          <li>
-            U postavkama okoline dodaj lozinku domaćina i tajnu sesije za pregled i produkciju. Prijava je samo lozinkom.
-          </li>
-          <li>Redeploy preview. Zatim se prijavi na /admin i ovdje klikni Uvezi izvorni sadržaj.</li>
+          <li>U projektu spojite besplatnu bazu. Ovdje tada piše: Baza: spojena.</li>
+          <li>Na istom mjestu spojite spremište slika. Ovdje tada piše: Slike: spremanje radi.</li>
+          <li>U tajne postavke upišite lozinku domaćina i tajnu sesije, pa ponovno objavite pregled.</li>
+          <li>Prijavite se i ovdje kliknite Uvezi izvorni sadržaj.</li>
         </ol>
       </section>
       <button
         type="button"
         onClick={seed}
         disabled={pending || !status?.databaseReachable}
-        className="rounded-lg bg-[#755B3E] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+        className="inline-flex min-h-11 w-full items-center justify-center rounded-lg bg-[#755B3E] px-4 text-sm font-semibold text-white disabled:opacity-50 sm:w-auto"
       >
         {pending ? "Uvoz…" : "Uvezi izvorni sadržaj"}
       </button>

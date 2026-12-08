@@ -33,7 +33,7 @@ export async function PUT(request: Request) {
   if (denied) return denied;
   if (!databaseConfigured()) {
     return NextResponse.json(
-      { error: "Baza nije spojena. Povežite besplatnu bazu u Vercelu." },
+      { error: "Baza nije spojena." },
       { status: 503 }
     );
   }

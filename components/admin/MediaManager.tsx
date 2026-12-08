@@ -14,6 +14,7 @@ import { CSS } from "@dnd-kit/utilities";
 import { GripVertical, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { contentLocales, sameValue, type ContentLocale } from "@/lib/cms/bundled";
+import { acceptedUpload } from "@/lib/cms/gallery-save.mjs";
 import { useAdminDirty } from "@/components/admin/AdminShell";
 import type { MediaCollection, MediaItem } from "@/lib/cms/media";
 
@@ -36,17 +37,17 @@ function SortableCard({
   return (
     <article ref={setNodeRef} style={style} className="rounded-2xl border border-zinc-200 bg-white p-3">
       <div className="flex items-center justify-between gap-2">
-        <button type="button" className="cursor-grab rounded p-1 text-zinc-500" aria-label="Povuci" {...attributes} {...listeners}>
-          <GripVertical size={16} />
+        <button type="button" className="inline-flex h-11 w-11 cursor-grab items-center justify-center rounded-lg text-zinc-500" aria-label="Povuci" {...attributes} {...listeners}>
+          <GripVertical size={18} />
         </button>
-        <button type="button" onClick={onDelete} className="rounded p-1 text-red-700" aria-label="Obriši">
-          <Trash2 size={16} />
+        <button type="button" onClick={onDelete} className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-red-700" aria-label="Obriši">
+          <Trash2 size={18} />
         </button>
       </div>
       <div className="relative mt-2 aspect-[3/2] overflow-hidden rounded-lg bg-zinc-100">
         <img src={item.src} alt="" className="h-full w-full object-cover" />
       </div>
-      <label className="mt-3 inline-flex cursor-pointer rounded-lg border border-zinc-300 px-3 py-1.5 text-xs font-medium text-zinc-800">
+      <label className="mt-3 inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-zinc-300 px-3 text-sm font-medium text-zinc-800">
         Zamijeni
         <input
           type="file"
@@ -72,7 +73,7 @@ function SortableCard({
             <input
               value={item.alt[locale] || ""}
               onChange={(event) => onAlt(locale, event.target.value)}
-              className="mt-1 w-full rounded-lg border border-zinc-200 px-2 py-1 text-sm text-zinc-900"
+              className="mt-1 min-h-11 w-full rounded-lg border border-zinc-200 px-2 text-base text-zinc-900"
             />
           </label>
         ))}
@@ -134,7 +135,9 @@ export default function MediaManager() {
     const response = await fetch("/api/admin/media/upload", { method: "POST", body: form });
     const body = await response.json().catch(() => ({}));
     if (!response.ok) throw new Error(body.error || "Prijenos nije uspio.");
-    return body as { src: string; avifSrc?: string; width: number; height: number };
+    const uploaded = acceptedUpload(body);
+    if (!uploaded) throw new Error("Prijenos nije uspio.");
+    return uploaded;
   }
 
   async function addFiles(files: FileList | null) {
@@ -144,14 +147,13 @@ export default function MediaManager() {
       const added: MediaItem[] = [];
       for (const file of Array.from(files)) {
         const stored = await upload(file);
-        const alt = { hr: "", en: "", it: "", de: "" };
         added.push({
           id: crypto.randomUUID(),
           src: stored.src,
           avifSrc: stored.avifSrc,
           width: stored.width,
           height: stored.height,
-          alt,
+          alt: { hr: "", en: "", it: "", de: "" },
         });
       }
       updateItems([...current.items, ...added]);
@@ -222,31 +224,31 @@ export default function MediaManager() {
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight">Slike</h1>
-          <p className="mt-1 max-w-2xl text-sm text-zinc-500">
-            Povucite fotografije za novi redoslijed. Prijenos smanjuje sliku i sprema WebP i AVIF. Okvir na stranici i dalje reže fotografiju s object-fit: cover.
+          <p className="mt-1 max-w-2xl text-sm leading-6 text-zinc-500">
+            Povucite fotografije za novi redoslijed. Prijenos smanjuje sliku. Na stranici fotografija ostaje izrezana u istom okviru.
           </p>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <a href={info?.href || "/hr"} target="_blank" rel="noreferrer" className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium">
+        <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
+          <a href={info?.href || "/hr"} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center justify-center rounded-lg border border-zinc-300 bg-white px-3 text-sm font-medium">
             Pogledaj stranicu
           </a>
-          <button type="button" onClick={save} disabled={!dirty || pending} className="rounded-lg bg-[#755B3E] px-4 py-2 text-sm font-semibold text-white disabled:opacity-50">
+          <button type="button" onClick={save} disabled={!dirty || pending} className="inline-flex min-h-11 items-center justify-center rounded-lg bg-[#755B3E] px-4 text-sm font-semibold text-white disabled:opacity-50">
             {pending ? "Radim…" : "Spremi"}
           </button>
         </div>
       </div>
       {!database && (
         <p className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
-          Baza nije spojena, pa se redoslijed još ne može spremiti. Prijenos na Vercel treba i Blob spremište.
+          Baza nije spojena, pa se redoslijed još ne može spremiti. Spremanje slika još ne radi.
         </p>
       )}
-      <div className="flex gap-2 overflow-x-auto">
+      <div className="flex flex-wrap gap-2">
         {meta.map((item) => (
           <button
             key={item.id}
             type="button"
             onClick={() => setActive(item.id)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-sm ${
+            className={`inline-flex min-h-11 items-center rounded-full px-3 text-sm ${
               item.id === active ? "bg-[#755B3E] text-white" : "bg-white ring-1 ring-zinc-200"
             }`}
           >
@@ -256,11 +258,11 @@ export default function MediaManager() {
       </div>
       {info && <p className="text-sm text-zinc-500">{info.description}</p>}
       <div className="flex flex-wrap gap-2">
-        <label className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm font-medium">
+        <label className="inline-flex min-h-11 w-full cursor-pointer items-center justify-center rounded-lg border border-zinc-300 bg-white px-3 text-sm font-medium sm:w-auto">
           Dodaj fotografije
           <input type="file" accept="image/*" multiple className="sr-only" onChange={(event) => addFiles(event.target.files)} />
         </label>
-        <button type="button" onClick={restore} className="rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm">
+        <button type="button" onClick={restore} className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-zinc-300 bg-white px-3 text-sm sm:w-auto">
           Vrati izvorni redoslijed
         </button>
         {defaults && (
@@ -271,7 +273,7 @@ export default function MediaManager() {
       </div>
       <DndContext sensors={sensors} collisionDetection={closestCenter} onDragEnd={onDragEnd}>
         <SortableContext items={current.items.map((item) => item.id)} strategy={rectSortingStrategy}>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
             {current.items.map((item) => (
               <SortableCard
                 key={item.id}
